@@ -8,6 +8,7 @@ Gra o budowie infrastruktury na prawdziwej mapie: gminy (a za granicą większe 
 - Czas liczony dniami, transport ma czas przejazdu i kolejki.
 - Prawy klik (albo przytrzymanie na telefonie) na gminie → „Droga / Kolej / Autostrada stąd do…” → wybór celu → gra wyznacza najtańszą trasę i buduje ją odcinkami.
 - Przy autostradzie jest tryb „Przyłącz do…”: lista węzłów na istniejących i budowanych autostradach, posortowana od najtańszego dojazdu (nowy odcinek kończy się w pierwszym węźle, nie jedzie dalej po istniejącej autostradzie).
+- Autostrady mają własną, ciągłą linię z węzłami przy gminach i numery w stylu kraju (A w PL i AT, D w ČS, M w HU i ZSRR). Przy budowie trasy wybierasz: nowa autostrada albo przedłużenie istniejącej.
 
 ## Uruchomienie
 
