@@ -10,7 +10,7 @@ Zbiór gier przeglądarkowych. Każda gra ma swój folder.
 
 W folderze [`launcher/`](launcher/) jest launcher gry w Electronie. Pobierzesz go z zakładki **Releases** → wydanie **launcher**:
 
-- `DrogiTowarzyszu-…-nsis.exe` – instalator (skrót na pulpicie i w menu Start),
+- `DrogiTowarzyszu-Setup.exe` – instalator (skrót na pulpicie i w menu Start),
 - `DrogiTowarzyszu-portable.exe` – wersja bez instalacji.
 
 Launcher przy każdym starcie sprawdza w tym repozytorium najnowszą wersję `drogi-towarzyszu/index.html`, pobiera ją i uruchamia grę. Pokazuje też listę ostatnich zmian. Bez internetu uruchamia ostatnią pobraną wersję. Zapis gry zostaje na komputerze także po aktualizacjach.

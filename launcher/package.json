@@ -18,19 +18,36 @@
   "build": {
     "appId": "pl.pepula.drogitowarzyszu",
     "productName": "Drogi Towarzyszu",
-    "files": ["main.js", "preload.js", "launcher.html", "game/**"],
-    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "launcher.html",
+      "game/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
     "win": {
-      "target": ["nsis", "portable"],
-      "artifactName": "DrogiTowarzyszu-${version}-${arch}-${target}.${ext}"
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "Drogi Towarzyszu"
+      "shortcutName": "Drogi Towarzyszu",
+      "artifactName": "DrogiTowarzyszu-Setup.exe"
     },
-    "portable": { "artifactName": "DrogiTowarzyszu-portable.exe" },
-    "linux": { "target": ["AppImage"], "category": "Game" }
+    "portable": {
+      "artifactName": "DrogiTowarzyszu-portable.exe"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    }
   }
 }

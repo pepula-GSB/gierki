@@ -38,7 +38,7 @@ jobs:
           name: Drogi Towarzyszu – launcher
           body: |
             Launcher gry Drogi Towarzyszu na Windows.
-            - **DrogiTowarzyszu-…-nsis.exe** – instalator (skrót na pulpicie, menu Start)
+            - **DrogiTowarzyszu-Setup.exe** – instalator (skrót na pulpicie, menu Start)
             - **DrogiTowarzyszu-portable.exe** – wersja bez instalacji
 
             Gry nie trzeba pobierać od nowa: launcher przy każdym starcie sam ściąga najnowszą wersję z tego repozytorium.
