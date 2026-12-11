@@ -583,7 +583,7 @@ const RAW=[
 ['tbn','Tatabánya','Ű',47.585,18.4,75,1,'Pomnik Turula',{wegiel:5,wapien:1}],
 ['oro','Oroszlány','Ű',47.49,18.31,20,1,'',{wegiel:3}],
 ['dor','Dorog','Ű',47.72,18.73,12,1,'',{wegiel:2}],
-['esz','Esztergom','Ű',47.79,18.74,30,1.6,'Bazylika na wzgórzu',{winogrona:.3}],
+['esz','Esztergom','Ű',47.765,18.75,30,1.6,'Bazylika na wzgórzu',{winogrona:.3}],
 ['lbt','Lábatlan','Ű',47.75,18.5,5,1,'',{wapien:1.5,drewno:.3}],
 ['kis','Kisbér','Ű',47.5,18.03,6,1.1,'Stadnina koni',{zboze:.6,mleko:.2}],
 ['kmn','Komárno','Ǩ',47.763,18.128,32,1.3,'Twierdza, Plac Europy',{zboze:.4,ryby:.3}],
@@ -808,7 +808,7 @@ const RAW=[
 ['tpky','Topoľčianky','Ɲ',48.42,18.42,3,1.4,'Stadnina, zamek',{zboze:.3,winogrona:.3}],
 ['nzam','Nové Zámky','Ꞑ',47.985,18.16,30,1.2,'Resztki twierdzy',{zboze:.6,buraki:.6}],
 ['sura','Šurany','Ꞑ',48.09,18.19,10,1,'',{buraki:1,zboze:.5}],
-['stur','Štúrovo','Ꞑ',47.8,18.72,11,1.3,'Widok na bazylikę w Ostrzyhomiu',{winogrona:.4,zboze:.3}],
+['stur','Štúrovo','Ꞑ',47.835,18.70,11,1.3,'Widok na bazylikę w Ostrzyhomiu',{winogrona:.4,zboze:.3}],
 ['dvor','Dvory nad Žitavou','Ꞑ',47.99,18.28,5,1,'',{zboze:.7,buraki:.5}],
 ['palr','Palárikovo','Ꞑ',48.04,18.06,4,1.2,'Bażanciarnia',{zboze:.6,buraki:.4}],
 ['levc','Levice','Ꝉ',48.215,18.6,30,1.3,'Zamek Levice',{zboze:.5,winogrona:.3}],
@@ -2651,7 +2651,7 @@ T.forEach((t,i)=>{let P=BOX.map(v=>({x:v[0],y:v[1],e:-1}));T.forEach((u,j)=>{if(
 const ctT=t=>'ḰḱḲḳḴḵḶṒṓṔṕṖṗṘṙṚṛṜṝṞṟṠṡṢṣṤṥṦṧṨṩṪṫṬṭṮṯṰṱṲṳṴṵ'.includes(t.p)||['grlz','drez','lpsk','kmst','zwck','plau'].includes(t.id)?'DD':'ḇḈḉḊḋḌḍḎḏḐḑ'.includes(t.p)||['czrv','smbr2','uzhg'].includes(t.id)?'SU':'ÄËŸÏǠȀȂȄȆȈḀḁḂḃ'.includes(t.p)||t.id==='wie'?'AT':'ŐŰḄ'.includes(t.p)||t.id==='gyr'?'HU':czP(t.p)||t.id==='bts'||t.id==='kosc'||t.id==='brnm'||t.id==='cbud'||t.id==='prah'||t.id==='pard'||t.id==='hrkr'||t.id==='plzn2'?'ČS':'PL';const ADJ=new Set(),PB=[];
 T.forEach((t,i)=>{const P=t.ce;for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length];if(a.e<0)continue;let ins=false;for(let s=0;s<=6;s++){const q=s/6;if(inArea(a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q,grp(t))){ins=true;break}}if(!ins)continue;const j=a.e;ADJ.add(Math.min(i,j)+'|'+Math.max(i,j));if(i<j&&(T[j].p!==t.p||T[j].id!==t.id&&t.p==='M'))PB.push([a.x,a.y,b.x,b.y,ctT(T[j])!==ctT(t),grp(t)])}});
 const SKR=SKP.concat([SKP[0]]);for(let k=0;k<SKR.length-1;k++){const [ax,ay]=SKR[k],[bx,by]=SKR[k+1];{const ll=Math.hypot(bx-ax,by-ay)||1,nx=-(by-ay)/ll*.7,ny=(bx-ax)/ll*.7,mx0=(ax+bx)/2,my0=(ay+by)/2;if(!inPoly(mx0+nx,my0+ny,REG)||!inPoly(mx0-nx,my0-ny,REG))continue}{const mx=(ax+bx)/2,my=(ay+by)/2;let nb=null,nd=Infinity;for(const t of T)if(!grp(t)){const d=Math.hypot(t.x-mx,t.y-my);if(d<nd){nd=d;nb=t}}PB.push([ax,ay,bx,by,!czP(nb.p),-1])}const L=Math.hypot(bx-ax,by-ay),n=Math.ceil(L/.4);for(let q=0;q<=n;q++){const x=ax+(bx-ax)*q/n,y=ay+(by-ay)*q/n;let a=-1,b=-1,da=Infinity,db=Infinity;T.forEach((t,i)=>{const d=Math.hypot(t.x-x,t.y-y);if(grp(t)){if(d<db){db=d;b=i}}else if(d<da){da=d;a=i}});if(a>=0&&b>=0)ADJ.add(Math.min(a,b)+'|'+Math.max(a,b))}}
-N.forEach((n,k)=>{if(n.ext)for(const id of n.adj)ADJ.add(IX[id]+'|'+k)});
+N.forEach((n,k)=>{if(n.ext)for(const id of n.adj)ADJ.add(IX[id]+'|'+k)});for(const [a,b] of [['boga','zgw']])if(a in IX&&b in IX)ADJ.add(Math.min(IX[a],IX[b])+'|'+Math.max(IX[a],IX[b]));
 const LK=[...ADJ].map(s=>{const [i,j]=s.split('|').map(Number);const A=N[i],B=N[j];let cl=0,pe=elev(A.x,A.y);for(let q=1;q<=24;q++){const e=elev(A.x+(B.x-A.x)*q/24,A.y+(B.y-A.y)*q/24);cl+=Math.abs(e-pe);pe=e}return{i,j,len:Math.hypot(A.x-B.x,A.y-B.y)*1.2,climb:cl,road:0,rail:0,inv:0,job:null,v:0,rv:0,vc:0,rvc:0,pax:0}});
 const DEI=new Set(['bav','regb','hof']),DDI=new Set(['ctbs','spre','grlz','thur','hall','dess','brln','drez','lpsk','kmst','zwck','plau']),SUI=new Set(['ztsr','lwow','drhb','wolyn','kowl','brzs','czrv','smbr2','uzhg']),ATS=new Set(['spl','wnt','krems','linz','grz','regb','hof']),HUP=new Set(['Ő','Ű','Ḅ']),HUI=new Set(['gyr','szf','bpst','pap','mis2','sat','ozd','vac','salg','zala']),ATP=new Set(['Ä','Ë','Ÿ','Ï','Ǡ','Ȁ','Ȃ','Ȅ','Ȇ','Ȉ','Ḁ','ḁ','Ḃ','ḃ']);N.forEach(n=>{if(ATS.has(n.id))n.west=1});const CN=n=>DEI.has(n.id)?'DE':DDI.has(n.id)||'ḰḱḲḳḴḵḶṒṓṔṕṖṗṘṙṚṛṜṝṞṟṠṡṢṣṤṥṦṧṨṩṪṫṬṭṮṯṰṱṲṳṴṵ'.includes(n.p)?'DD':SUI.has(n.id)||'ḇḈḉḊḋḌḍḎḏḐḑ'.includes(n.p)?'SU':n.west||ATP.has(n.p)||n.id==='wie'?'AT':HUP.has(n.p)||HUI.has(n.id)?'HU':isCZ(n)?'ČS':'PL';const isCZ=n=>czP(n.p)||['kosc','brnm','cbud','prah','pard','hrkr','bts','plzn','plzn2','raka','usti2','clip','prch'].includes(n.id);N.forEach(n=>n.cn=CN(n));LK.forEach(L=>{L.bord=N[L.i].cn!==N[L.j].cn});
 const CT=n=>n.cn;const N2={};N.forEach(n=>N2[n.n]=n);
