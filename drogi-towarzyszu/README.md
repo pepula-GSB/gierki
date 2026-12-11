@@ -10,6 +10,7 @@ Gra o budowie infrastruktury na prawdziwej mapie: gminy (a za granicą większe 
 - Przy autostradzie jest tryb „Przyłącz do…”: lista węzłów na istniejących i budowanych autostradach, posortowana od najtańszego dojazdu (nowy odcinek kończy się w pierwszym węźle, nie jedzie dalej po istniejącej autostradzie).
 - Autostrady mają własną, ciągłą linię z węzłami przy gminach i numery w stylu kraju (A w PL i AT, D w ČS, M w HU i ZSRR). Przy budowie trasy wybierasz: nowa autostrada albo przedłużenie istniejącej.
 - Kapitał obywateli: dochody zależą od kraju, epoki i lokalnej gospodarki, oszczędności rosną przy pustych półkach i topnieją w hiperinflacji około 1990 roku. Im zamożniej, tym inne potrzeby (mięso, AGD, elektronika, motocykle, wino, podróże). Tryb mapy „Zamożność”.
+- Lotniska (3 poziomy, historyczne lotniska z 1970 na start): dalekie podróże samolotem, turystyka i zachodni turyści, opłaty lotniskowe, fracht drogich towarów (elektronika, optyka, srebro).
 
 ## Uruchomienie
 
