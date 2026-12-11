@@ -1,0 +1,36 @@
+{
+  "name": "drogi-towarzyszu-launcher",
+  "productName": "Drogi Towarzyszu",
+  "version": "1.0.0",
+  "description": "Launcher gry Drogi Towarzyszu – sam pobiera najnowszą wersję z GitHuba",
+  "main": "main.js",
+  "author": "pepula-GSB",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --publish never",
+    "dist:linux": "electron-builder --linux AppImage --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "pl.pepula.drogitowarzyszu",
+    "productName": "Drogi Towarzyszu",
+    "files": ["main.js", "preload.js", "launcher.html", "game/**"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": ["nsis", "portable"],
+      "artifactName": "DrogiTowarzyszu-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Drogi Towarzyszu"
+    },
+    "portable": { "artifactName": "DrogiTowarzyszu-portable.exe" },
+    "linux": { "target": ["AppImage"], "category": "Game" }
+  }
+}

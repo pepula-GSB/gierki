@@ -1,0 +1,46 @@
+name: Launcher Drogi Towarzyszu
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'launcher/**'
+      - '.github/workflows/launcher.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Dołącz aktualną grę do instalatora (wersja offline)
+        shell: bash
+        run: mkdir -p launcher/game && cp drogi-towarzyszu/index.html launcher/game/index.html
+      - name: Zbuduj instalator i wersję przenośną
+        working-directory: launcher
+        run: |
+          npm install
+          npx electron-builder --win nsis portable --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DrogiTowarzyszu-windows
+          path: launcher/dist/*.exe
+      - name: Opublikuj w wydaniu "launcher"
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: launcher
+          name: Drogi Towarzyszu – launcher
+          body: |
+            Launcher gry Drogi Towarzyszu na Windows.
+            - **DrogiTowarzyszu-…-nsis.exe** – instalator (skrót na pulpicie, menu Start)
+            - **DrogiTowarzyszu-portable.exe** – wersja bez instalacji
+
+            Gry nie trzeba pobierać od nowa: launcher przy każdym starcie sam ściąga najnowszą wersję z tego repozytorium.
+          files: launcher/dist/*.exe
+          make_latest: true
