@@ -23,7 +23,7 @@
       "preload.js",
       "launcher.html",
       "game/**",
-      "bg.jpg"
+      "side.jpg"
     ],
     "directories": {
       "output": "dist"
