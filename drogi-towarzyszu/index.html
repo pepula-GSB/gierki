@@ -4527,7 +4527,7 @@ function SLOTS(){const r={};for(let k=1;k<=SLN;k++){try{const x=JSON.parse(local
 function mmLoadData(d){try{localStorage.setItem(SKEY,d);sessionStorage.setItem('dt-skipmenu','1')}catch(e){}location.reload()}
 function MAINMENU(){const B=document.getElementById('boot');B.classList.remove('done');B.classList.add('menu');if(!B.dataset.bg){B.dataset.bg=String(1+(Math.random()*2|0));B.classList.add('bg'+B.dataset.bg)}st.sp=0;ui();
   let mm=B.querySelector('.mm');if(!mm){mm=document.createElement('div');mm.className='mm';B.appendChild(mm);mm.addEventListener('click',mmClick)}
-  const has=!!st.home;let h=`<h1>Drogi Towarzyszu<small>1970 – 1992</small></h1>`;
+  const has=!!st.home;let h=`<h1>Drogi Towarzyszu<small>1970</small></h1>`;
   if(mmView==='main'){
     if(has)h+=`<button class="mb pri" data-mm="go">Kontynuuj<span>${MMN[st.m][0].toUpperCase()+MMN[st.m].slice(1)} ${st.y} · start: ${N[HOME()].n} · ${f1(st.cash)} mln zł</span></button>`;
     h+=`<button class="mb ${has?'':'pri'}" data-mm="new">${mmConfirm?'Na pewno? Obecna gra przepadnie':'Nowa gra'}<span>${mmConfirm?'Kliknij jeszcze raz – niezapisany postęp zniknie':'Styczeń 1970 · wybierasz miasto startowe'}</span></button>`;

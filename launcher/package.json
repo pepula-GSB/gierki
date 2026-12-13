@@ -1,7 +1,7 @@
 {
   "name": "drogi-towarzyszu-launcher",
   "productName": "Drogi Towarzyszu",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Launcher gry Drogi Towarzyszu – sam pobiera najnowszą wersję z GitHuba",
   "main": "main.js",
   "author": "pepula-GSB",
