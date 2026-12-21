@@ -1,0 +1,23 @@
+# Rust Basin, 26x22. M rock spire, b dry brush (encounters), c clay path, t tar pit, R rock, B bones
+MMMMMMMMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMMMMMMMMMMMMM
+MMrrrrrrrrMMMMrrrrrrrrrrMM
+MMrbbbbbrrMMMMrrbbbbbbrrMM
+MMrbbbbbrrrrrrrrbbbbbbrrMM
+MMrbbbbbrrRrrrrrbbbbbbrBMM
+MMrrrrrrrrrrccrrrrrrrrrrMM
+MMrrrrBrrrrrccrrrrttttrrMM
+MMMMrrrrrrrrccrrrtttttrrMM
+MMMMrrrrrrrrccrrrtttttrrMM
+MMrrrrrrrrrrccrrrrttttrrMM
+MMrrrrRrrrrrccrrrrrrrrrrMM
+ccccccccccccccrrbbbbbbrrMM
+ccccccccccccccrrbbbbbbrrMM
+MMrrrrrrrrrrrrrrbbbbbbrrMM
+MMrrrrrrrrrrrrrrbbbbbbrrMM
+MMrttttrrrbbbbrrrrrrrrrrMM
+MMrttttrrrbbbbrrrrrrrrrrMM
+MMrrttrrrrbbbbrrrBMMMMMMMM
+MMrrrrrrRrrrrrrrrrMMMMMMMM
+MMMMMMMMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMMMMMMMMMMMMM

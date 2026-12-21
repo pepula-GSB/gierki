@@ -1,0 +1,10 @@
+{
+  "FernHollow": {"rate": 14, "slots": [
+    ["MOSSIB", 3, 4], ["MOSSIB", 3, 5], ["MOSSIB", 4, 5], ["MOSSIB", 4, 5],
+    ["TARBBLE", 3, 4], ["MOSSIB", 5, 6], ["SCREAM_TAIL", 5, 6], ["SCREAM_TAIL", 5, 6],
+    ["SCREAM_TAIL", 6, 7], ["MOSSIB", 6, 6], ["SCREAM_TAIL", 7, 7], ["SCREAM_TAIL", 7, 7]]},
+  "RustBasin": {"rate": 12, "slots": [
+    ["TARBBLE", 4, 5], ["TARBBLE", 4, 6], ["TARBBLE", 5, 6], ["TARBBLE", 5, 6],
+    ["MOSSIB", 5, 6], ["TARBBLE", 6, 7], ["SANDY_SHOCKS", 6, 7], ["SANDY_SHOCKS", 6, 7],
+    ["SANDY_SHOCKS", 7, 8], ["TARBBLE", 7, 7], ["SANDY_SHOCKS", 8, 8], ["SANDY_SHOCKS", 8, 8]]}
+}

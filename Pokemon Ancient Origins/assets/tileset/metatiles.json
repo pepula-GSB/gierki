@@ -1,0 +1,452 @@
+{
+ "grass": {
+  "id": 640,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "flowers": {
+  "id": 641,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "fern": {
+  "id": 642,
+  "behavior": "MB_TALL_GRASS",
+  "solid": false
+ },
+ "rust": {
+  "id": 643,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "brush": {
+  "id": 644,
+  "behavior": "MB_CAVE",
+  "solid": false
+ },
+ "path0": {
+  "id": 645,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay0": {
+  "id": 646,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water0": {
+  "id": 647,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar0": {
+  "id": 648,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path1": {
+  "id": 649,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay1": {
+  "id": 650,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water1": {
+  "id": 651,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar1": {
+  "id": 652,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path2": {
+  "id": 653,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay2": {
+  "id": 654,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water2": {
+  "id": 655,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar2": {
+  "id": 656,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path3": {
+  "id": 657,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay3": {
+  "id": 658,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water3": {
+  "id": 659,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar3": {
+  "id": 660,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path4": {
+  "id": 661,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay4": {
+  "id": 662,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water4": {
+  "id": 663,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar4": {
+  "id": 664,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path5": {
+  "id": 665,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay5": {
+  "id": 666,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water5": {
+  "id": 667,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar5": {
+  "id": 668,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path6": {
+  "id": 669,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay6": {
+  "id": 670,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water6": {
+  "id": 671,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar6": {
+  "id": 672,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path7": {
+  "id": 673,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay7": {
+  "id": 674,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water7": {
+  "id": 675,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar7": {
+  "id": 676,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path8": {
+  "id": 677,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay8": {
+  "id": 678,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water8": {
+  "id": 679,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar8": {
+  "id": 680,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path9": {
+  "id": 681,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay9": {
+  "id": 682,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water9": {
+  "id": 683,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar9": {
+  "id": 684,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path10": {
+  "id": 685,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay10": {
+  "id": 686,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water10": {
+  "id": 687,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar10": {
+  "id": 688,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path11": {
+  "id": 689,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay11": {
+  "id": 690,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water11": {
+  "id": 691,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar11": {
+  "id": 692,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path12": {
+  "id": 693,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay12": {
+  "id": 694,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water12": {
+  "id": 695,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar12": {
+  "id": 696,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path13": {
+  "id": 697,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay13": {
+  "id": 698,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water13": {
+  "id": 699,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar13": {
+  "id": 700,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path14": {
+  "id": 701,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay14": {
+  "id": 702,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water14": {
+  "id": 703,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar14": {
+  "id": 704,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "path15": {
+  "id": 705,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "clay15": {
+  "id": 706,
+  "behavior": "MB_NORMAL",
+  "solid": false
+ },
+ "water15": {
+  "id": 707,
+  "behavior": "MB_POND_WATER",
+  "solid": true
+ },
+ "tar15": {
+  "id": 708,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "tree0": {
+  "id": 709,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "tree1": {
+  "id": 710,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "tree2": {
+  "id": 711,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "tree3": {
+  "id": 712,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "spire0": {
+  "id": 713,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "spire1": {
+  "id": 714,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "spire2": {
+  "id": 715,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "spire3": {
+  "id": 716,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "hut0": {
+  "id": 717,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "hut1": {
+  "id": 718,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "hut2": {
+  "id": 719,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "hut3": {
+  "id": 720,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "hut4": {
+  "id": 721,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "hut5": {
+  "id": 722,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "hut6": {
+  "id": 723,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "hut7": {
+  "id": 724,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "hut8": {
+  "id": 725,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "rock": {
+  "id": 726,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "fire": {
+  "id": 727,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "slab": {
+  "id": 728,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ },
+ "ribs": {
+  "id": 729,
+  "behavior": "MB_NORMAL",
+  "solid": true
+ }
+}

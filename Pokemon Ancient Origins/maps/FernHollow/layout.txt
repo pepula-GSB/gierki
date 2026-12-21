@@ -1,0 +1,25 @@
+# Fern Hollow, 30x24. T tree, f fern (encounters), p path, w water, H hut, F fire, S carved slab
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TT........TTTT..........TTTTTT
+TT.ffffff.TTTT.ffffffff.TTTTTT
+TT.ffffff...,..ffffffff...TTTT
+TT.ffffff......ffffffff...TTTT
+TT.ffffff..pp..ffffffff.,.TTTT
+TT...,.....pp.............TTTT
+TTTT.......pp.....TTTT....TTTT
+TTTT..,....pp.....TTTT....TTTT
+TT.........pp...........ffffTT
+TT.HHH.....pp....HHH....ffffTT
+TT.HHH.,...pp....HHH.,..ffffTT
+TT.HHH.....pp....HHH....ffffTT
+TT..pppppppppppppppppppppppppp
+TT..pppppppppppppppppppppppppp
+TT.........pp........S......TT
+TT.........pp...............TT
+TT.wwwww...pp...F.......,...TT
+TT.wwwwwww.pp...............TT
+TT.wwwwwww........TTTT......TT
+TT..wwwww..,......TTTT......TT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT

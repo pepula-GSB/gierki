@@ -1,0 +1,12 @@
+{
+  "constant": "TARBBLE", "name": "Tarbble", "category": "Tar Pit",
+  "stats": {"hp": 78, "attack": 50, "defense": 62, "speed": 40, "sp_attack": 84, "sp_defense": 66},
+  "types": ["FIRE", "POISON"], "abilities": ["FLAME_BODY", "NONE", "STICKY_HOLD"],
+  "catch_rate": 120, "exp_yield": 122, "evs": {"SpAttack": 1}, "gender": "PERCENT_FEMALE(50)",
+  "egg_cycles": 20, "friendship": 50, "growth": "MEDIUM_FAST", "egg_groups": ["AMORPHOUS"],
+  "body_color": "PURPLE", "height": 9, "weight": 640, "shadow": "L", "icon_palette": "auto",
+  "dex": ["Gas from the deep earth burns inside", "the bubbles on its head. When all three", "pop at once, everyone in the basin", "knows to look for higher ground."],
+  "evolutions": [],
+  "learnset": [[1, "SMOG"], [1, "EMBER"], [5, "MUD_SLAP"], [9, "ACID"], [13, "CLEAR_SMOG"], [17, "FLAME_BURST"], [21, "ACID_ARMOR"], [25, "SLUDGE"], [30, "LAVA_PLUME"], [35, "SLUDGE_BOMB"], [40, "FLAMETHROWER"], [46, "GUNK_SHOT"]],
+  "teachable": ["FLAMETHROWER", "FIRE_BLAST", "OVERHEAT", "SLUDGE_BOMB", "TOXIC", "SUNNY_DAY", "PROTECT", "REST", "SLEEP_TALK", "SUBSTITUTE", "FACADE", "ROCK_TOMB"]
+}

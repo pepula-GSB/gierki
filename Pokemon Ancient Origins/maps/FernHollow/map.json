@@ -1,0 +1,19 @@
+{
+  "id": "MAP_FERN_HOLLOW", "name": "FernHollow", "layout": "LAYOUT_FERN_HOLLOW",
+  "music": "MUS_RG_ROUTE3", "region": "REGION_KANTO", "region_map_section": "MAPSEC_FERN_HOLLOW",
+  "requires_flash": false, "weather": "WEATHER_SUNNY", "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true, "allow_escaping": false, "allow_running": true, "show_map_name": true,
+  "floor_number": 0, "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [{"map": "MAP_RUST_BASIN", "offset": 2, "direction": "right"}],
+  "object_events": [
+    {"local_id": "LOCALID_FERN_HOLLOW_ELDER", "type": "object", "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN_FRLG", "x": 13, "y": 17, "elevation": 3, "movement_type": "MOVEMENT_TYPE_FACE_LEFT", "movement_range_x": 0, "movement_range_y": 0, "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0", "script": "FernHollow_EventScript_Elder", "flag": "0"},
+    {"local_id": "LOCALID_FERN_HOLLOW_TRADER", "type": "object", "graphics_id": "OBJ_EVENT_GFX_HIKER_FRLG", "x": 21, "y": 13, "elevation": 3, "movement_type": "MOVEMENT_TYPE_FACE_DOWN", "movement_range_x": 0, "movement_range_y": 0, "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0", "script": "FernHollow_EventScript_Trader", "flag": "0"},
+    {"local_id": "LOCALID_FERN_HOLLOW_CHILD", "type": "object", "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG", "x": 7, "y": 16, "elevation": 3, "movement_type": "MOVEMENT_TYPE_WANDER_AROUND", "movement_range_x": 2, "movement_range_y": 1, "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0", "script": "FernHollow_EventScript_Child", "flag": "0"},
+    {"local_id": "LOCALID_FERN_HOLLOW_MOSSIB", "type": "object", "graphics_id": "OBJ_EVENT_GFX_SPECIES(MOSSIB)", "x": 9, "y": 18, "elevation": 3, "movement_type": "MOVEMENT_TYPE_WANDER_AROUND", "movement_range_x": 1, "movement_range_y": 1, "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0", "script": "FernHollow_EventScript_Mossib", "flag": "0"}
+  ],
+  "warp_events": [], "coord_events": [],
+  "bg_events": [
+    {"type": "sign", "x": 21, "y": 16, "elevation": 0, "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY", "script": "FernHollow_EventScript_Slab"},
+    {"type": "sign", "x": 16, "y": 18, "elevation": 0, "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY", "script": "FernHollow_EventScript_Fire"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "constant": "MOSSIB", "name": "Mossib", "category": "Moss Crawler",
+  "stats": {"hp": 55, "attack": 52, "defense": 68, "speed": 38, "sp_attack": 58, "sp_defense": 54},
+  "types": ["GRASS", "ROCK"], "abilities": ["OVERGROW", "NONE", "STURDY"],
+  "catch_rate": 45, "exp_yield": 64, "evs": {"Defense": 1}, "gender": "PERCENT_FEMALE(50)",
+  "egg_cycles": 20, "friendship": 70, "growth": "MEDIUM_SLOW", "egg_groups": ["BUG", "GRASS"],
+  "body_color": "GRAY", "height": 5, "weight": 142, "shadow": "M", "icon_palette": "auto",
+  "dex": ["It grows a garden on its shell and", "never strays far from damp ferns. The", "red knobs on its stalks glow when rain", "is only an hour away."],
+  "evolutions": [["LEVEL", 18, "BRYOLITH"]],
+  "learnset": [[1, "TACKLE"], [1, "HARDEN"], [4, "ABSORB"], [7, "ROCK_THROW"], [10, "MEGA_DRAIN"], [13, "BULLDOZE"], [16, "SYNTHESIS"], [20, "ANCIENT_POWER"], [24, "GIGA_DRAIN"], [28, "IRON_DEFENSE"], [32, "ROCK_SLIDE"], [36, "ENERGY_BALL"], [41, "STONE_EDGE"]],
+  "teachable": ["GIGA_DRAIN", "SOLAR_BEAM", "BULLET_SEED", "SUNNY_DAY", "PROTECT", "REST", "SLEEP_TALK", "SUBSTITUTE", "FACADE", "TOXIC", "ROCK_TOMB", "SANDSTORM", "DIG", "ROCK_SMASH"]
+}

@@ -1,0 +1,12 @@
+{
+  "constant": "BRYOLITH", "name": "Bryolith", "category": "Living Crag",
+  "stats": {"hp": 85, "attack": 88, "defense": 108, "speed": 46, "sp_attack": 86, "sp_defense": 82},
+  "types": ["GRASS", "ROCK"], "abilities": ["OVERGROW", "NONE", "STURDY"],
+  "catch_rate": 45, "exp_yield": 178, "evs": {"Defense": 2}, "gender": "PERCENT_FEMALE(50)",
+  "egg_cycles": 20, "friendship": 70, "growth": "MEDIUM_SLOW", "egg_groups": ["BUG", "GRASS"],
+  "body_color": "GRAY", "height": 17, "weight": 1860, "shadow": "L", "icon_palette": "auto",
+  "dex": ["Camps are pitched beside sleeping ones", "because they do not wake for storms.", "Each walk it takes leaves a line of", "young ferns that lasts for years."],
+  "evolutions": [],
+  "learnset": [[1, "TACKLE"], [1, "HARDEN"], [1, "ABSORB"], [1, "ROCK_THROW"], [10, "MEGA_DRAIN"], [13, "BULLDOZE"], [16, "SYNTHESIS"], [22, "ANCIENT_POWER"], [27, "GIGA_DRAIN"], [32, "IRON_DEFENSE"], [37, "ROCK_SLIDE"], [42, "ENERGY_BALL"], [48, "STONE_EDGE"], [54, "WOOD_HAMMER"]],
+  "teachable": ["GIGA_DRAIN", "SOLAR_BEAM", "BULLET_SEED", "SUNNY_DAY", "PROTECT", "REST", "SLEEP_TALK", "SUBSTITUTE", "FACADE", "TOXIC", "ROCK_TOMB", "SANDSTORM", "DIG", "ROCK_SMASH", "EARTHQUAKE", "HYPER_BEAM", "STRENGTH"]
+}
