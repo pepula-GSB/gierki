@@ -1,0 +1,1705 @@
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_100"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveTick")
+   bOverrideFunction=True
+   NodePosX=0
+   NodePosY=0
+   NodeGuid=308DB7F3A7F73A509223442011A4E932
+   CustomProperties Pin (PinId=26020260393D1C6B7E37C4E8D353844F,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_100 773CCC893D8A2F473AD62D0E578DDD60,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3DEF612EC0CF2ADBF1E79AFF2EF06AC7,PinName="DeltaSeconds",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="float",LinkedTo=(K2Node_CallFunction_108 A17F733BDE49E30672087D2F1610A5F8,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_100"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerCharacter")
+   NodePosX=-1900
+   NodePosY=300
+   NodeGuid=8EBD13FFB8FD20DD8DA963C935EA1D62
+   CustomProperties Pin (PinId=E106B0063A4798C6CFC97EF2E044F066,PinName="PlayerIndex",PinType.PinCategory="int",DefaultValue="0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7943E2FA81F2DEA8C6A741308BFA35FD,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Character'",LinkedTo=(K2Node_VariableGet_100 0426F458258186D1A8F572E169873467,K2Node_VariableGet_101 2163F38407890FA1509821331A0CAB83,K2Node_VariableGet_102 49ECA81DF0E6F6F9B658264B27B5B9C7,K2Node_CallFunction_103 5B979C9974F005A8896A1F33F4199E3D,K2Node_CallFunction_106 DD94DA57BFB734D296508E4965AF4280,K2Node_CallFunction_107 567CBEFB6665CB0C6326E3AF71715104,K2Node_CallFunction_139 C99BF177444983B8DD1311FC898B8460,K2Node_CallFunction_141 1CD33CD39F5D6E502412757DAF2D114D,K2Node_CallFunction_145 D7F5675A87A81A0D46EDB539243545A6,K2Node_CallFunction_208 2963AEFC97F7ACF880CA8A1CCC8FC575,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_101"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerController")
+   NodePosX=-1900
+   NodePosY=500
+   NodeGuid=E7CF5760071D74155158861348564651
+   CustomProperties Pin (PinId=0C707714D7D2FAD9D6CF40944F9550B0,PinName="PlayerIndex",PinType.PinCategory="int",DefaultValue="0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D7FD3A7AC78F34FD1AFD8DAC4867E647,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.PlayerController'",LinkedTo=(K2Node_CallFunction_147 5BBCC0569E10911806006FC96C89B464,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_100"
+   VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="CharacterMovement")
+   SelfContextInfo=NotSelfContext
+   NodePosX=-1600
+   NodePosY=350
+   NodeGuid=BDE8FECD3B10EB2743499FC17300EA50
+   CustomProperties Pin (PinId=0426F458258186D1A8F572E169873467,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Character'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3B51B32025C490E7B062DFDDF647B95A,PinName="CharacterMovement",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",LinkedTo=(K2Node_CallFunction_143 103340CF6C1208BD9A360E10C1E9B343,K2Node_CallFunction_146 613935E9E1AC5391BD37D0F1AE429116,K2Node_CallFunction_207 7D819C42B1D92A9C526C0429E8C3CE2D,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_101"
+   VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="Mesh")
+   SelfContextInfo=NotSelfContext
+   NodePosX=-1600
+   NodePosY=450
+   NodeGuid=6A0BA7BE01B620BEFF76FE50819A971B
+   CustomProperties Pin (PinId=2163F38407890FA1509821331A0CAB83,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Character'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=905AB0C206D45F8AAEB2D2F459C54B16,PinName="Mesh",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",LinkedTo=(K2Node_CallFunction_142 3F2478729ED1944F341173422BFB562A,K2Node_CallFunction_209 91F5A35923D8E7C07700B07EB7D43FDD,K2Node_CallFunction_211 60157970C3C6244DE2B821057F171361,K2Node_CallFunction_212 A41BBB52F84E98A67E1F6A09CAFD2925,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_102"
+   VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="CapsuleComponent")
+   SelfContextInfo=NotSelfContext
+   NodePosX=-1600
+   NodePosY=550
+   NodeGuid=017E6DB83863581D9F0016A66EC055DF
+   CustomProperties Pin (PinId=49ECA81DF0E6F6F9B658264B27B5B9C7,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Character'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0B1913DEB71CC36B0583ED3E411AB6C6,PinName="CapsuleComponent",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.CapsuleComponent'",LinkedTo=(K2Node_CallFunction_102 43081497036EF34682576018369F9995,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_102"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CapsuleComponent'",MemberName="GetScaledCapsuleHalfHeight")
+   NodePosX=-1300
+   NodePosY=550
+   NodeGuid=C5E65B159C4F595C2B9F7C275C4011AC
+   CustomProperties Pin (PinId=43081497036EF34682576018369F9995,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.CapsuleComponent'",LinkedTo=(K2Node_VariableGet_102 0B1913DEB71CC36B0583ED3E411AB6C6,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2D5DEBDE1F394AF8FF6F266B01CEE774,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="float",LinkedTo=(K2Node_CallFunction_105 B40CEC95EDA7F156A79A1BFEEC37943E,K2Node_CallFunction_130 D2916843C9F1CBB986ED5886B1599EB5,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_103"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="K2_GetActorLocation")
+   NodePosX=-1600
+   NodePosY=200
+   NodeGuid=CCC746B97B5EE20B165C2B43BD5088E7
+   CustomProperties Pin (PinId=5B979C9974F005A8896A1F33F4199E3D,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=EA1B264B0C06824C54E9AEDD3FEA98AB,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_104 9EB9E11750F07B2956635459A43ADC5F,K2Node_CallFunction_149 A3D0FCA3E03907306101AC0F208BFD84,K2Node_CallFunction_150 8B7CC4BF64B8F4AFD30542F5AAFD8DE2,K2Node_CallFunction_154 EBCF4151068B2D65E0C212C2A372A788,K2Node_CallFunction_157 420476BF220782C83488AEEE07B3BB78,K2Node_VariableSet_108 25127F621960AC5AD7F75A0CEAA9D261,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_104"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+   NodePosX=-400
+   NodePosY=1050
+   NodeGuid=0379029D497AF70097499A726D6FF06D
+   CustomProperties Pin (PinId=9EB9E11750F07B2956635459A43ADC5F,PinName="InVec",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_103 EA1B264B0C06824C54E9AEDD3FEA98AB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F1EC44CB6FE3BA95E0BE3A982E272192,PinName="X",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_183 ADAC9C66FBB38087E1E97A58E48B088F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=14CBB528577675CAAB9A8DD8B60FEF7C,PinName="Y",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_183 EF4636E59E69D86044B558A7831328BE,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2BDEB0A3303BB6497EFF08678FAF7A7D,PinName="Z",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_105 F09699CD0ACAA2A8AFBC08428F255822,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_105"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-400
+   NodePosY=1200
+   NodeGuid=D5522831BDB085248D2444C19BD22695
+   CustomProperties Pin (PinId=F09699CD0ACAA2A8AFBC08428F255822,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_104 2BDEB0A3303BB6497EFF08678FAF7A7D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B40CEC95EDA7F156A79A1BFEEC37943E,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_102 2D5DEBDE1F394AF8FF6F266B01CEE774,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=4B07E5B8794923B82C3B7B7A93682AF3,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableSet_102 65428A49F9B5A8249DE5E91D419A2981,K2Node_CallFunction_161 1B13C95D5642F698B8012FAC14D8FBF7,K2Node_CallFunction_163 7BD30DE53C2FAA50577B9B4ACBEC3EE8,K2Node_CallFunction_173 6CAECF74A467A07CF84006BCE1243C76,K2Node_VariableSet_107 28D8E64E311812E97566DB0A4E5A326E,K2Node_CallFunction_202 B41E71A841B2723798F698AEE86E82B1,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_106"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="GetActorForwardVector")
+   NodePosX=-1600
+   NodePosY=100
+   NodeGuid=2E3BDDC42048035F223124973D416DB6
+   CustomProperties Pin (PinId=DD94DA57BFB734D296508E4965AF4280,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=C751D11BB5AA90348ECE2780941D30A0,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_148 9F0C826A3C87F6781E8EE7C0FFEDA36E,K2Node_CallFunction_155 E87D6BD304E10E8900AE7C3861FB94EA,K2Node_VariableSet_103 FE2E1E731DBA3195666068716A682732,K2Node_CallFunction_156 317B9CA399997A82B8865749A0444E3E,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_107"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="IsValid")
+   NodePosX=-1300
+   NodePosY=100
+   NodeGuid=23B5A5AF445D764D5737153EB40DF954
+   CustomProperties Pin (PinId=567CBEFB6665CB0C6326E3AF71715104,PinName="Object",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8C5F73792E56792FD7FC62E9B9173E2D,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_100 7B393060DD07244DC4CAB5A034B4EF01,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_100"
+   NodePosX=680
+   NodePosY=0
+   NodeGuid=1FB42CF48E0925747C8897CFC1B32843
+   CustomProperties Pin (PinId=773CCC893D8A2F473AD62D0E578DDD60,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_Event_100 26020260393D1C6B7E37C4E8D353844F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7B393060DD07244DC4CAB5A034B4EF01,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_107 8C5F73792E56792FD7FC62E9B9173E2D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9C58C6D6BC9D258A0398C02B4FE5874D,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_101 C8887DAD9A840624E11F0DB71B2CC6BF,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0A5ADD44ECAECF9C969F041C0C6CF2CA,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_103"
+   VariableReference=(MemberName="Trwa",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-1080
+   NodeGuid=B1E3B85857DE2181C119512617BC4259
+   CustomProperties Pin (PinId=97EA66A0BE790C07B0C4364E77FDE59D,PinName="Trwa",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_101 FA20E72B49FEFE56DC85DF55CFD289D8,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_101"
+   NodePosX=1060
+   NodePosY=0
+   NodeGuid=917036F5D570F9E4550CAA28EEADB303
+   CustomProperties Pin (PinId=C8887DAD9A840624E11F0DB71B2CC6BF,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_100 9C58C6D6BC9D258A0398C02B4FE5874D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=FA20E72B49FEFE56DC85DF55CFD289D8,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_VariableGet_103 97EA66A0BE790C07B0C4364E77FDE59D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A268B8D4620A7144775582F417CD5617,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_100 923333ECC049491EE1EFC76FB261E4F6,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=139141BBC30EF289D36D2B60C4EE0123,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_103 657FAD5A96137EE0528B9824D6076BDA,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_104"
+   VariableReference=(MemberName="Czas",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-300
+   NodeGuid=A4F80F54FF1492A2A039F6C1A7010BE0
+   CustomProperties Pin (PinId=4CECC34952FCAEC014442251106E5A26,PinName="Czas",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_108 0707E2A549E512C7BB1A6291EA5F2C65,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_108"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-400
+   NodePosY=1350
+   NodeGuid=3EAE6152C8E5AB77A297AA4BFE2EA4B3
+   CustomProperties Pin (PinId=0707E2A549E512C7BB1A6291EA5F2C65,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_104 4CECC34952FCAEC014442251106E5A26,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A17F733BDE49E30672087D2F1610A5F8,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_Event_100 3DEF612EC0CF2ADBF1E79AFF2EF06AC7,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D3ED04A5721494B219DBCFBAD1E16937,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableSet_100 1CDAD382EC6B15FDBD652052BAE6B501,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_100"
+   VariableReference=(MemberName="Czas",bSelfContext=True)
+   NodePosX=1440
+   NodePosY=0
+   NodeGuid=888C772D7FFADBEFB6025076DF7BABC0
+   CustomProperties Pin (PinId=923333ECC049491EE1EFC76FB261E4F6,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_101 A268B8D4620A7144775582F417CD5617,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=37C95C4C307174AD38FAB4B5D63285C3,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_139 97CC61C8620821B215196034C87FF2A9,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1CDAD382EC6B15FDBD652052BAE6B501,PinName="Czas",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_108 D3ED04A5721494B219DBCFBAD1E16937,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_105"
+   VariableReference=(MemberName="Czas",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-480
+   NodeGuid=761C10C1493971AE948581B5E4B9DCCD
+   CustomProperties Pin (PinId=58A94AD285A48FDB9869511AC9ED7411,PinName="Czas",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_109 8DFEEC8EFAC60F5AFE8B9D9964D995C3,K2Node_CallFunction_111 F160C446D20ACDD0FE52863AA4E1BF3F,K2Node_CallFunction_135 4386EA75D4150C35D3BAFC5C151A8996,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_109"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-400
+   NodePosY=1500
+   NodeGuid=BD2A632AFB38FF4C76747F57F17A179B
+   CustomProperties Pin (PinId=8DFEEC8EFAC60F5AFE8B9D9964D995C3,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_105 58A94AD285A48FDB9869511AC9ED7411,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2D210E03CDFED3CE5669F98AFE48B787,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="1.33333333",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=AB0D0FD9E4A0633416F1F02E81A7E3C8,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_110 45B7D3DD811E13F24DBCF7BADFDB4061,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_110"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="FClamp")
+   NodePosX=-400
+   NodePosY=1650
+   NodeGuid=B1977A72F5C850A506A6E26CD1C067F8
+   CustomProperties Pin (PinId=45B7D3DD811E13F24DBCF7BADFDB4061,PinName="Value",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_109 AB0D0FD9E4A0633416F1F02E81A7E3C8,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=AD1D6CBA9CBA928BA9C1AEBF21CAE1FF,PinName="Min",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="0.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=02C0CAE555B55CF2A612CD1822797346,PinName="Max",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="1.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=C0B12869807822ABC64BA15C918F12CD,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_114 07BC3C9B71A0A3950299BE95CB0F0BC2,K2Node_CallFunction_123 686C5B53B9BA41DA7487755508519A5F,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_111"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-400
+   NodePosY=1800
+   NodeGuid=E3846016AE06142830317825AE7AB023
+   CustomProperties Pin (PinId=F160C446D20ACDD0FE52863AA4E1BF3F,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_105 58A94AD285A48FDB9869511AC9ED7411,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=EF07A7924F7246EEC6DBF90AF2CD5464,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="0.750000",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9096B8735292401A94217E60F4442361,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_112 546EC18AC191B74D546959DB593ACD88,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_112"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-400
+   NodePosY=1950
+   NodeGuid=4C2C0B11B9C197A84E6FC5231C9A0609
+   CustomProperties Pin (PinId=546EC18AC191B74D546959DB593ACD88,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_111 9096B8735292401A94217E60F4442361,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E29B100881D06F2A7A9161E8F9CD7599,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="1.05263158",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=68E6E519D36FFF1434A19F9BCBB8171A,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_113 859EA3C59E086071B91F305F50A16DF2,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_113"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="FClamp")
+   NodePosX=-400
+   NodePosY=2100
+   NodeGuid=10E96B33E668B1395B513A8E164F4E60
+   CustomProperties Pin (PinId=859EA3C59E086071B91F305F50A16DF2,PinName="Value",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_112 68E6E519D36FFF1434A19F9BCBB8171A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6532D6E90535D9AEB38B6F30F0370AB3,PinName="Min",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="0.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1547FE2DDF5B75C4B849DB671FC86480,PinName="Max",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="1.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=DC9A5B606B732EB08EA7DF8090ECD543,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_116 C8143379B01F404655734D68F00DACD0,K2Node_CallFunction_118 BD3C5750DFF0873263D9E3240BD96CF4,K2Node_CallFunction_119 1A1BAEA57B6837C896DF96F9428D11EA,K2Node_CallFunction_126 B6070E84D59C82A059DEDBF9EBCA366A,K2Node_CallFunction_128 E0DDEC8259B3EEABFC5DCBB32C97F339,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_114"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-620
+   NodePosY=900
+   NodeGuid=2961889CE03BBD2C0F72D88CCE355B3B
+   CustomProperties Pin (PinId=07BC3C9B71A0A3950299BE95CB0F0BC2,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_110 C0B12869807822ABC64BA15C918F12CD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=67FA872C599A83881F3A193023922E43,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="12.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2D2FFA6FA447499FF03DDCDDC2B67ABF,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_115 8F0506C71436860B0CDCC506FF1D0F34,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_115"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-620
+   NodePosY=1050
+   NodeGuid=521822AD472C29C2C50C5DCDBD6AAE3B
+   CustomProperties Pin (PinId=BCA36C2E02DD4DBFE4A9E1CC7ED2A8AA,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="-42.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8F0506C71436860B0CDCC506FF1D0F34,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_114 2D2FFA6FA447499FF03DDCDDC2B67ABF,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1C0E0A42CA3EC2E6B1E33461473738EF,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_117 ABC951C88D829753171727E1C91374F3,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_116"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-620
+   NodePosY=1200
+   NodeGuid=CF0DF2717D39FC3A7FA17CB09A191D17
+   CustomProperties Pin (PinId=C8143379B01F404655734D68F00DACD0,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_113 DC9A5B606B732EB08EA7DF8090ECD543,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=DD809CB8BF18830A91371CF561CD2885,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="135.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=656C9449940D1BD5D8FA8BBFAB0A670A,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_117 B898CBDD42212581DF23A44C89C2F730,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_117"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-620
+   NodePosY=1350
+   NodeGuid=EAC46CE498EE908DC28D43D2E067A770
+   CustomProperties Pin (PinId=ABC951C88D829753171727E1C91374F3,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_115 1C0E0A42CA3EC2E6B1E33461473738EF,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B898CBDD42212581DF23A44C89C2F730,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_116 656C9449940D1BD5D8FA8BBFAB0A670A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D32C2B4B1B62CD7088B46BC3C70A51CF,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_131 29C6C9CAF902DE02D9A8A85FE5DD10C2,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_118"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-620
+   NodePosY=1500
+   NodeGuid=734E05A4B7B806D148AE4D7D68FE8862
+   CustomProperties Pin (PinId=74FC4BAEA124A99DE4A7B95C18598C78,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="1.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=BD3C5750DFF0873263D9E3240BD96CF4,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_113 DC9A5B606B732EB08EA7DF8090ECD543,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2D264D3077921728024311513158645B,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_119 02E11AE0325FB26C074F4C629DC2D350,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_119"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-620
+   NodePosY=1650
+   NodeGuid=6EC58F5DA2A6B6F3ED7BEDEAC780425A
+   CustomProperties Pin (PinId=1A1BAEA57B6837C896DF96F9428D11EA,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_113 DC9A5B606B732EB08EA7DF8090ECD543,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=02E11AE0325FB26C074F4C629DC2D350,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_118 2D264D3077921728024311513158645B,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=40465CBEF90DA94FB3285E778B39AA3C,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_120 AA89097837EF50319F94FE5026458243,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_120"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-620
+   NodePosY=1800
+   NodeGuid=A671AF94AA8889A606746B005ED8F9F8
+   CustomProperties Pin (PinId=AA89097837EF50319F94FE5026458243,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_119 40465CBEF90DA94FB3285E778B39AA3C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7BDBD3411B51C401CF6D216131FD740E,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="110.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=C234CC3FF56D6D254CBACDEA0325125D,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_125 AE9D74BF638EEE23AB64A15E88D53DA0,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_106"
+   VariableReference=(MemberName="Punkt",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-360
+   NodeGuid=5AB6D2A21B1ECC0BE6F0D455920BD2CA
+   CustomProperties Pin (PinId=FD6879C50A0433101185043DF6902356,PinName="Punkt",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_121 A4714DF79437C0F9EDC437DDD54E8050,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_121"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+   NodePosX=-620
+   NodePosY=1950
+   NodeGuid=4BD401A6257E52F533DE6DB845621DA9
+   CustomProperties Pin (PinId=A4714DF79437C0F9EDC437DDD54E8050,PinName="InVec",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_106 FD6879C50A0433101185043DF6902356,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=EAEE6CA5E1EF42F51B4A034A352459F3,PinName="X",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F579EC53A3E2F803794EC6D21DBDDDA3,PinName="Y",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B06D13B6B2E0E5116FF799C2AC24F393,PinName="Z",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_122 F7B37517263FBAEA2FBABFD03C9FE772,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_122"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-620
+   NodePosY=2100
+   NodeGuid=CE41DF511CAC8D3F175E74A48325B9F7
+   CustomProperties Pin (PinId=F7B37517263FBAEA2FBABFD03C9FE772,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_121 B06D13B6B2E0E5116FF799C2AC24F393,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A8616CC34B35F5498227DC40A1891F96,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="-200.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7F8363F8BD4F75749CA06FA69AFFE688,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_124 BA6F799138EC34F9B34652F5E14A1440,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_123"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-840
+   NodePosY=900
+   NodeGuid=9D78D46A974268E5CDE1E339C3A21537
+   CustomProperties Pin (PinId=686C5B53B9BA41DA7487755508519A5F,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_110 C0B12869807822ABC64BA15C918F12CD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=19614336673B3234D9E099E1FA9C91D0,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="105.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=DA0F7278545ECB310FED202993262A2D,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_124 E11FDD9A80B5DDC8E6F36E6D19939F3E,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_124"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-840
+   NodePosY=1050
+   NodeGuid=203B1F6DB3F703508016270823215E86
+   CustomProperties Pin (PinId=BA6F799138EC34F9B34652F5E14A1440,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_122 7F8363F8BD4F75749CA06FA69AFFE688,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E11FDD9A80B5DDC8E6F36E6D19939F3E,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_123 DA0F7278545ECB310FED202993262A2D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=584CB49C91F185571CF4E8A571BC85CB,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_125 CBCAD62BEDB5EE8903DA002934378905,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_125"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-840
+   NodePosY=1200
+   NodeGuid=46A94B27086DA2C1A7BF10C7C918F2A6
+   CustomProperties Pin (PinId=CBCAD62BEDB5EE8903DA002934378905,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_124 584CB49C91F185571CF4E8A571BC85CB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=AE9D74BF638EEE23AB64A15E88D53DA0,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_120 C234CC3FF56D6D254CBACDEA0325125D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=381309BB09D93EFEA7C1450CBF483638,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_127 92FDCDE798A5C9207C89C11EF9318EAC,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_126"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-840
+   NodePosY=1350
+   NodeGuid=4A3C40A1795EBD593FF6B79CBBCA2F61
+   CustomProperties Pin (PinId=B6070E84D59C82A059DEDBF9EBCA366A,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_113 DC9A5B606B732EB08EA7DF8090ECD543,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=03B500027409DA4216DBAF2D41BD64A8,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="10.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7AFDE7D0CAEF43059CAD9FBB09FF9897,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_127 FAD3D92C78E546BDC76168F6FA76AB93,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_127"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-840
+   NodePosY=1500
+   NodeGuid=EBD1E4C0EAC46CAAC48F4272E615B7FC
+   CustomProperties Pin (PinId=92FDCDE798A5C9207C89C11EF9318EAC,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_125 381309BB09D93EFEA7C1450CBF483638,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=FAD3D92C78E546BDC76168F6FA76AB93,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_126 7AFDE7D0CAEF43059CAD9FBB09FF9897,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7189F932D7FAFE06D31E32BDDE3C284B,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_129 C85B99B261AF8DD580206EC16663F058,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_107"
+   VariableReference=(MemberName="StartZ",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-840
+   NodeGuid=9BB2D61BCBC095A5ECCAB36E9E396BF5
+   CustomProperties Pin (PinId=EC3BF0C375A62A5443A1C726ECFC9214,PinName="StartZ",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_128 5F3CD0DE168A0B5C4AF9A805F3862A2C,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_108"
+   VariableReference=(MemberName="KoniecZ",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-900
+   NodeGuid=1B667F98BD09802231E1F90B2FE38F77
+   CustomProperties Pin (PinId=9717233A08ECEA8702D0DD0582316740,PinName="KoniecZ",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_128 4E9F169F9A4C380684B1FC3D94C29070,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_128"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Lerp")
+   NodePosX=-840
+   NodePosY=1650
+   NodeGuid=BC25A87DBF8F0FD46B7F10E5B31ED9B2
+   CustomProperties Pin (PinId=5F3CD0DE168A0B5C4AF9A805F3862A2C,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_107 EC3BF0C375A62A5443A1C726ECFC9214,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=4E9F169F9A4C380684B1FC3D94C29070,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_108 9717233A08ECEA8702D0DD0582316740,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E0DDEC8259B3EEABFC5DCBB32C97F339,PinName="Alpha",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_113 DC9A5B606B732EB08EA7DF8090ECD543,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E708483B0256A0BABA8994154CC96025,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_129 E0C60CA5B3150946E981CF10B7DD0453,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_129"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="FMax")
+   NodePosX=-840
+   NodePosY=1800
+   NodeGuid=9B2328533C20255A73EF96217383E3EC
+   CustomProperties Pin (PinId=C85B99B261AF8DD580206EC16663F058,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_127 7189F932D7FAFE06D31E32BDDE3C284B,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E0C60CA5B3150946E981CF10B7DD0453,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_128 E708483B0256A0BABA8994154CC96025,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=FEFBA33CDEF57829CD4B11FFF2ACAE8A,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_130 43785F609C69B159059B665A41998533,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_130"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-840
+   NodePosY=1950
+   NodeGuid=96CAAB0C2AC4A4F6E648C93F61353CCC
+   CustomProperties Pin (PinId=43785F609C69B159059B665A41998533,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_129 FEFBA33CDEF57829CD4B11FFF2ACAE8A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D2916843C9F1CBB986ED5886B1599EB5,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_102 2D5DEBDE1F394AF8FF6F266B01CEE774,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D0A38B025519217F2E01E8D123E9CE8C,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_134 2929D8A0E3C5A9B05A0922A5FB383366,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_109"
+   VariableReference=(MemberName="Punkt",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-1140
+   NodeGuid=22080C9EADB2B02C96F064FDA944210E
+   CustomProperties Pin (PinId=774B419F50A3860255CD865A9D35AD11,PinName="Punkt",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_132 5A014407FBB0BEB3DCE26719D557C1FF,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_110"
+   VariableReference=(MemberName="Kier",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-300
+   NodeGuid=DF4B8F00C992B54BF8E7F70A9EEB247B
+   CustomProperties Pin (PinId=8EEC694D6A14A10FBD013822EA6B8EE7,PinName="Kier",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_131 E8507DDE1182540AD238F67CB52AEEF9,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_131"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_VectorFloat")
+   NodePosX=-840
+   NodePosY=2100
+   NodeGuid=BECE146E9B41E6915ECF848149818B24
+   CustomProperties Pin (PinId=E8507DDE1182540AD238F67CB52AEEF9,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_110 8EEC694D6A14A10FBD013822EA6B8EE7,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=29C6C9CAF902DE02D9A8A85FE5DD10C2,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_117 D32C2B4B1B62CD7088B46BC3C70A51CF,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6DD617B0575A82A380516D7FF70A831C,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_132 4BFA6C6412FB0FAB21011A6A1B663E72,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_132"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_VectorVector")
+   NodePosX=-1060
+   NodePosY=900
+   NodeGuid=BE5250B5A13890056B944EF4CC276133
+   CustomProperties Pin (PinId=5A014407FBB0BEB3DCE26719D557C1FF,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_109 774B419F50A3860255CD865A9D35AD11,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=4BFA6C6412FB0FAB21011A6A1B663E72,PinName="B",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_131 6DD617B0575A82A380516D7FF70A831C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=43F96A36FD051C78A6DD2100AA142BA7,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_133 114B7B75D67CA7E88AA4D80807D64EC0,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_133"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+   NodePosX=-1060
+   NodePosY=1050
+   NodeGuid=FCB013F7491E2A8074C445B92CE458D3
+   CustomProperties Pin (PinId=114B7B75D67CA7E88AA4D80807D64EC0,PinName="InVec",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_132 43F96A36FD051C78A6DD2100AA142BA7,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D7DC5F06799C43835B42E723A9024E6E,PinName="X",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_134 B64890C09F1AF394CEE31E852A71BC8A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=15F3664C81CC086150BAD99F2487B11A,PinName="Y",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_134 3C3B9C33F03015615FADD7FF991C77BE,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=CBE64F3F33909A29B5F4455A7F9B7ECB,PinName="Z",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_111"
+   VariableReference=(MemberName="Start",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-540
+   NodeGuid=72F6FFEA50050434A876A7274F87A1E7
+   CustomProperties Pin (PinId=83DCD530BD67FC40559E85D1E66F58FD,PinName="Start",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_138 813E8E1A9B881F20EC112AD63C144FF1,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_134"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+   NodePosX=-1060
+   NodePosY=1200
+   NodeGuid=B9A25E8C608B65087D777250AF282F5A
+   CustomProperties Pin (PinId=B64890C09F1AF394CEE31E852A71BC8A,PinName="X",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_133 D7DC5F06799C43835B42E723A9024E6E,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3C3B9C33F03015615FADD7FF991C77BE,PinName="Y",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_133 15F3664C81CC086150BAD99F2487B11A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2929D8A0E3C5A9B05A0922A5FB383366,PinName="Z",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_130 D0A38B025519217F2E01E8D123E9CE8C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=176EE2CF6BD1A02B1B45CECE0DEF2A80,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_138 08C7EB3596491B37C784FD01778B707A,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_112"
+   VariableReference=(MemberName="Czas0",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-660
+   NodeGuid=4A7CF5FEF2CDB80190F4AFBE35199398
+   CustomProperties Pin (PinId=4EA15F1AC03A583EB359B2622755ED37,PinName="Czas0",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_135 8945B703A464135958FE2E8E9DA42495,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_135"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-1060
+   NodePosY=1350
+   NodeGuid=E1946F60E8FF7E5E8BD4D545949AEDDD
+   CustomProperties Pin (PinId=4386EA75D4150C35D3BAFC5C151A8996,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_105 58A94AD285A48FDB9869511AC9ED7411,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8945B703A464135958FE2E8E9DA42495,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_112 4EA15F1AC03A583EB359B2622755ED37,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=32FAF57BDE7A446D4F3AA774F1E40E0A,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_136 DFD279B3A0BD68EBE6DA7063BB6866B1,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_136"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-1060
+   NodePosY=1500
+   NodeGuid=99CB132D1E47EBB7F13D1A756E3EFF5B
+   CustomProperties Pin (PinId=DFD279B3A0BD68EBE6DA7063BB6866B1,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_135 32FAF57BDE7A446D4F3AA774F1E40E0A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F3FBC44684984DC2AA6F2BA18BF70CD4,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="5.5",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1D241B3B322DCF66F278EFDE07640069,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_137 2755D8C66A335A5B14E50ED2B0537205,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_137"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="FClamp")
+   NodePosX=-1060
+   NodePosY=1650
+   NodeGuid=0044A9A0E976C80A783D2542121D3F32
+   CustomProperties Pin (PinId=2755D8C66A335A5B14E50ED2B0537205,PinName="Value",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_136 1D241B3B322DCF66F278EFDE07640069,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3E622B78D88C23B3723A9D017373E139,PinName="Min",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="0.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=CDC6CC35BA5EE823045CAEA762DF1534,PinName="Max",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="1.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A876AFB0D4F9BDF6B5771369CDD463B8,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_138 6C015AA930999D747CA4E1711618E3DF,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_138"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="VLerp")
+   NodePosX=-1060
+   NodePosY=1800
+   NodeGuid=EE99DCE41344074615C3F73C06D6C891
+   CustomProperties Pin (PinId=813E8E1A9B881F20EC112AD63C144FF1,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_111 83DCD530BD67FC40559E85D1E66F58FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=08C7EB3596491B37C784FD01778B707A,PinName="B",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_134 176EE2CF6BD1A02B1B45CECE0DEF2A80,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6C015AA930999D747CA4E1711618E3DF,PinName="Alpha",PinType.PinCategory="real",PinType.PinSubCategory="float",LinkedTo=(K2Node_CallFunction_137 A876AFB0D4F9BDF6B5771369CDD463B8,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F4482C68C8C2A1550EF772293EDCDB67,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_139 9A0A975EF5325B95AC16FE5E5805B7D5,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_139"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="K2_SetActorLocation")
+   NodePosX=1820
+   NodePosY=0
+   NodeGuid=BF06823868D23DB7FC9312CA98F218B8
+   CustomProperties Pin (PinId=97CC61C8620821B215196034C87FF2A9,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_100 37C95C4C307174AD38FAB4B5D63285C3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0AD17A5A70C5758B3F93236C9B0569AB,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_102 1C2693A44C01F9C4B7445DFB136E66EB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=C99BF177444983B8DD1311FC898B8460,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9A0A975EF5325B95AC16FE5E5805B7D5,PinName="NewLocation",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_138 F4482C68C8C2A1550EF772293EDCDB67,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=41A8D8911F0A65F3C0033923E286F095,PinName="bSweep",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=91EAD603DD68902CE395E4081E708533,PinName="bTeleport",PinType.PinCategory="bool",DefaultValue="true",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_113"
+   VariableReference=(MemberName="Czas",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-1020
+   NodeGuid=405417C6574095FE9931477009FB837F
+   CustomProperties Pin (PinId=31300910A3DA54E67208458E71873C0B,PinName="Czas",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_140 F38904589AB478580E0334559A667FE5,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_140"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+   NodePosX=-1060
+   NodePosY=1950
+   NodeGuid=290FA38A2A2F39619C4D3F50965ABC74
+   CustomProperties Pin (PinId=F38904589AB478580E0334559A667FE5,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_113 31300910A3DA54E67208458E71873C0B,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0F25159327525E18654BBE2FE7F161A4,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="1.700000",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=4C1CC8A6428D9C2FCA31BDD9DC536904,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_102 C06D1539CD6C3B8E8F30A0D783CFAA8E,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_102"
+   NodePosX=2200
+   NodePosY=0
+   NodeGuid=B6DE9BF13EB84A2822349E005FEF0EC6
+   CustomProperties Pin (PinId=1C2693A44C01F9C4B7445DFB136E66EB,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_139 0AD17A5A70C5758B3F93236C9B0569AB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=C06D1539CD6C3B8E8F30A0D783CFAA8E,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_140 4C1CC8A6428D9C2FCA31BDD9DC536904,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=AE63C179F8541DC790F028CB94895758,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_101 6E35CE89973F558344CE058D92E704E3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=CF4573F1611308282CF762D1306B97F3,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_101"
+   VariableReference=(MemberName="Trwa",bSelfContext=True)
+   NodePosX=2580
+   NodePosY=0
+   NodeGuid=1C6254C3E354F9316B9B161D81671B1D
+   CustomProperties Pin (PinId=6E35CE89973F558344CE058D92E704E3,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_102 AE63C179F8541DC790F028CB94895758,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6AF4ADC78195BAD31E1CBE98B2373CB5,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_141 C84BE70C1240949647D5691BCB5E96DD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B72D0542C82F4859E0F6F13E19C92686,PinName="Trwa",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_141"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="SetActorEnableCollision")
+   NodePosX=2960
+   NodePosY=0
+   NodeGuid=B2F41C7FC15CC94BA535BE0F96CB8D27
+   CustomProperties Pin (PinId=C84BE70C1240949647D5691BCB5E96DD,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_101 6AF4ADC78195BAD31E1CBE98B2373CB5,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B8C8016B0180BD1594D3DB4DD028B85B,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_142 A4D8838BA000B9F5DB2D855C41F3816C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1CD33CD39F5D6E502412757DAF2D114D,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=5D43ED6516EF1462B14137814C17D3E4,PinName="bNewActorEnableCollision",PinType.PinCategory="bool",DefaultValue="true",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_142"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="SetAnimationMode")
+   NodePosX=3340
+   NodePosY=0
+   NodeGuid=30ADAE3A037AA382A0E9190BD10A0CD4
+   CustomProperties Pin (PinId=A4D8838BA000B9F5DB2D855C41F3816C,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_141 B8C8016B0180BD1594D3DB4DD028B85B,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6F7F729DD04131C1084470FD88A4C126,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_143 A955D99A09AC00B777FA4A9728CAE2BC,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3F2478729ED1944F341173422BFB562A,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",LinkedTo=(K2Node_VariableGet_101 905AB0C206D45F8AAEB2D2F459C54B16,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=4CEF65D80AEC78809551B89B4DB3FCA6,PinName="InAnimationMode",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.EAnimationMode'",DefaultValue="AnimationBlueprint",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0B537FE21C5D529EB0D5ABD42FED86CD,PinName="bForceInitAnimScriptInstance",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_143"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+   NodePosX=3720
+   NodePosY=0
+   NodeGuid=CCF1404FD1AA29417D96846519655163
+   CustomProperties Pin (PinId=A955D99A09AC00B777FA4A9728CAE2BC,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_142 6F7F729DD04131C1084470FD88A4C126,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=BF38BD225C1CAF70F794EC4BF9CFA417,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_145 9B74A0AAF414E0E2CDCED3E7720BB7FA,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=103340CF6C1208BD9A360E10C1E9B343,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",LinkedTo=(K2Node_VariableGet_100 3B51B32025C490E7B062DFDDF647B95A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F6E5E96F406E4E6B371BA98F82D1C8E5,PinName="NewMovementMode",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.EMovementMode'",DefaultValue="MOVE_Falling",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6201E3383622B05F47B471EDF1CD6CFC,PinName="NewCustomMode",PinType.PinCategory="byte",DefaultValue="0",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_114"
+   VariableReference=(MemberName="Kier",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-540
+   NodeGuid=D6BD74CE6AA05B042CD237B57DD948BF
+   CustomProperties Pin (PinId=78BAEDA0C79C7B935456C066F5BA019D,PinName="Kier",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_144 D7DDEAF618E4704365BD0315DD22CE85,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_144"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_VectorFloat")
+   NodePosX=-1060
+   NodePosY=2100
+   NodeGuid=1424ABEA40C842EFBC628A55DCF9B180
+   CustomProperties Pin (PinId=D7DDEAF618E4704365BD0315DD22CE85,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_114 78BAEDA0C79C7B935456C066F5BA019D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=BE017A66A7223211DFBBB044FC987EC5,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="130.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A0E4E814913B779C915F95A894525CB3,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_145 8BBF0E2C2EF6168BD79DE170B349E459,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_145"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="LaunchCharacter")
+   NodePosX=4100
+   NodePosY=0
+   NodeGuid=B6483DFCCCB1E18072453F9C7ABA047B
+   CustomProperties Pin (PinId=9B74A0AAF414E0E2CDCED3E7720BB7FA,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_143 BF38BD225C1CAF70F794EC4BF9CFA417,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=69DA82F1F3CA41D4066ACE08FB2127C9,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D7F5675A87A81A0D46EDB539243545A6,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Character'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8BBF0E2C2EF6168BD79DE170B349E459,PinName="LaunchVelocity",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_144 A0E4E814913B779C915F95A894525CB3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=007A59A0C0931057E45B0179E409CAA7,PinName="bXYOverride",PinType.PinCategory="bool",DefaultValue="true",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3D20F6414BF4314F700F065F1EE30FEC,PinName="bZOverride",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_146"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.NavMovementComponent'",MemberName="IsMovingOnGround")
+   NodePosX=0
+   NodePosY=600
+   NodeGuid=BE4F4EF21145F0596729DA97B568BFBC
+   CustomProperties Pin (PinId=613935E9E1AC5391BD37D0F1AE429116,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.NavMovementComponent'",LinkedTo=(K2Node_VariableGet_100 3B51B32025C490E7B062DFDDF647B95A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=263D524846B35F38FB4D2746FF89624B,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_103 BFC150BD3D7F32BF40EB87A55CB43C77,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_103"
+   NodePosX=4480
+   NodePosY=0
+   NodeGuid=4DADF8B0DC8F07F0EB6743DC42B6C04D
+   CustomProperties Pin (PinId=657FAD5A96137EE0528B9824D6076BDA,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_101 139141BBC30EF289D36D2B60C4EE0123,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=BFC150BD3D7F32BF40EB87A55CB43C77,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_146 263D524846B35F38FB4D2746FF89624B,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=074C439608DE0F40635BA46F1B07CBED,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_102 551BA858526A3F9248AF8349342FB6BB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D8BCE5B11EF6111C99C80F6D6E2312F2,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_104 980460DBBCF457658758E553DF25B852,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_102"
+   VariableReference=(MemberName="ZiemiaZ",bSelfContext=True)
+   NodePosX=4860
+   NodePosY=0
+   NodeGuid=8D0AF880655B74B109CFE9669D08CB93
+   CustomProperties Pin (PinId=551BA858526A3F9248AF8349342FB6BB,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_103 074C439608DE0F40635BA46F1B07CBED,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3421A78C33A5D5C471236FBD22C78674,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_104 980460DBBCF457658758E553DF25B852,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=65428A49F9B5A8249DE5E91D419A2981,PinName="ZiemiaZ",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_105 4B07E5B8794923B82C3B7B7A93682AF3,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_147"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PlayerController'",MemberName="WasInputKeyJustPressed")
+   NodePosX=0
+   NodePosY=700
+   NodeGuid=3FA1A8A0870F329EB284E1FAE5C560B2
+   CustomProperties Pin (PinId=5BBCC0569E10911806006FC96C89B464,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.PlayerController'",LinkedTo=(K2Node_CallFunction_101 D7FD3A7AC78F34FD1AFD8DAC4867E647,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1D50E39AF5AFF9975D4244988A72A5B8,PinName="Key",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/InputCore.Key'",DefaultValue="SpaceBar",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=DF5FDEB3ED2999CBD30D155AD375F8E1,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_104 386EDDC45507E454AF6341E7E04793DB,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_104"
+   NodePosX=5240
+   NodePosY=0
+   NodeGuid=536F60F645C2B5B6E6A29C8DE1849FEC
+   CustomProperties Pin (PinId=980460DBBCF457658758E553DF25B852,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_102 3421A78C33A5D5C471236FBD22C78674,K2Node_IfThenElse_103 D8BCE5B11EF6111C99C80F6D6E2312F2,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=386EDDC45507E454AF6341E7E04793DB,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_147 DF5FDEB3ED2999CBD30D155AD375F8E1,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6751D1A154BAAA398445A3D19B9ADE50,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_150 D650A48529F938B271BED4587A148210,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E0D69F1D4490857DBFF888DDECECC8A8,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_148"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_VectorFloat")
+   NodePosX=-1280
+   NodePosY=900
+   NodeGuid=0132092B60E538243CCDAFF19D2442CF
+   CustomProperties Pin (PinId=9F0C826A3C87F6781E8EE7C0FFEDA36E,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_106 C751D11BB5AA90348ECE2780941D30A0,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A0922F8DBE162EE4D0A1A0F256FED929,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="95.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=FC218DE436EE34433BB32F1692661E36,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_149 E56BB3C98294531F626D0437350DB240,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_149"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_VectorVector")
+   NodePosX=-1280
+   NodePosY=1050
+   NodeGuid=BBA98F0CA88F0FC6E55A4BD500EAA794
+   CustomProperties Pin (PinId=A3D0FCA3E03907306101AC0F208BFD84,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_103 EA1B264B0C06824C54E9AEDD3FEA98AB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E56BB3C98294531F626D0437350DB240,PinName="B",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_148 FC218DE436EE34433BB32F1692661E36,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=18F99CE77C5C50B9B3DFF9AED659D294,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_150 81B3B3A96100635F9363D894B6302523,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_150"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="CapsuleTraceSingle")
+   NodePosX=5620
+   NodePosY=0
+   NodeGuid=E3B22CEC534C8EE6CBE2B61083C48739
+   CustomProperties Pin (PinId=D650A48529F938B271BED4587A148210,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_104 6751D1A154BAAA398445A3D19B9ADE50,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=FB88052C9A01A2A2FFCC1E3FEF9D5277,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_105 1F2B7C0A22460351C0FD4BF542852B97,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8B7CC4BF64B8F4AFD30542F5AAFD8DE2,PinName="Start",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_103 EA1B264B0C06824C54E9AEDD3FEA98AB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=81B3B3A96100635F9363D894B6302523,PinName="End",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_149 18F99CE77C5C50B9B3DFF9AED659D294,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8ADA540B5B2F708C96AE99102DBDAD11,PinName="Radius",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="15.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9BA94E03DD238499392CD169C3024002,PinName="HalfHeight",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="55.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=BD714075A8DF6E7691D7E199839A1EEE,PinName="TraceChannel",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.ETraceTypeQuery'",DefaultValue="TraceTypeQuery1",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6EFCF0A3A66BD8282BD98B5DEF3A4382,PinName="bTraceComplex",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=18D592B440B5252AB543BB98F9D9FF3B,PinName="DrawDebugType",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.EDrawDebugTrace'",DefaultValue="None",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=AE07022DC0375474EA6FA02EDF56C192,PinName="bIgnoreSelf",PinType.PinCategory="bool",DefaultValue="true",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=EC1443A697B07B85050FEE2C920E9085,PinName="OutHit",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'",LinkedTo=(K2Node_CallFunction_151 500A7860E41637B0881FF81407FE4FDA,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=21BB21C4044C89B35CCD01552AFBD34A,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_153 07D54CCC893E4D63664D0A4FE964FBB6,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_151"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="BreakHitResult")
+   NodePosX=5620
+   NodePosY=350
+   NodeGuid=032555886A92CBCBD22AB97750F2C96B
+   CustomProperties Pin (PinId=500A7860E41637B0881FF81407FE4FDA,PinName="Hit",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'",LinkedTo=(K2Node_CallFunction_150 EC1443A697B07B85050FEE2C920E9085,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E86354629A0B1F6CC724D2A565ED7B82,PinName="bInitialOverlap",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_152 BBB4AE8E36DB0B3411EDD937A37D0744,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=953D5BB6E0F13314A0459A58714B9F91,PinName="Location",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8A37058D5FC893721097BA5DBCB2E130,PinName="ImpactPoint",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_154 BD14E57153E6B5AE8BE0087AFF80B4F1,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_152"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Not_PreBool")
+   NodePosX=-1280
+   NodePosY=1200
+   NodeGuid=86DCA839F7ABDF43B51B6924A1FA82CB
+   CustomProperties Pin (PinId=BBB4AE8E36DB0B3411EDD937A37D0744,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_151 E86354629A0B1F6CC724D2A565ED7B82,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=4305488A28F987C4CFC960AAF1686A2F,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_153 5D0BDA61FBDB89F5BF274E2625C38378,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_153"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BooleanAND")
+   NodePosX=-1280
+   NodePosY=1350
+   NodeGuid=4F54AB78F1BA452FD35BDE9EBA35D920
+   CustomProperties Pin (PinId=07D54CCC893E4D63664D0A4FE964FBB6,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_150 21BB21C4044C89B35CCD01552AFBD34A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=5D0BDA61FBDB89F5BF274E2625C38378,PinName="B",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_152 4305488A28F987C4CFC960AAF1686A2F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=01093D7FADAA2474CD56618032EB06BD,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_105 8532AD3DE3EB53AE34BD9410CA972E26,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_105"
+   NodePosX=6000
+   NodePosY=0
+   NodeGuid=332EAEA4069DEF4B57DAB2364DD89FF1
+   CustomProperties Pin (PinId=1F2B7C0A22460351C0FD4BF542852B97,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_150 FB88052C9A01A2A2FFCC1E3FEF9D5277,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8532AD3DE3EB53AE34BD9410CA972E26,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_153 01093D7FADAA2474CD56618032EB06BD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=17A20056AC4ACFE01CEC5267E459698C,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_103 2D2FF0735E4D28C0C9917C381CDDF42A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=5B8A5312283B5AAD9F08BB76A476ECC0,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_154"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_VectorVector")
+   NodePosX=-1280
+   NodePosY=1500
+   NodeGuid=05CF30DCD6FF2D7467E1C21027A3AA74
+   CustomProperties Pin (PinId=BD14E57153E6B5AE8BE0087AFF80B4F1,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_151 8A37058D5FC893721097BA5DBCB2E130,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=EBCF4151068B2D65E0C212C2A372A788,PinName="B",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_103 EA1B264B0C06824C54E9AEDD3FEA98AB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F23B96BD85D60B6FF22B7DE050FD698A,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_155 B5D65A6B69D1219F06B01BF07946C962,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_155"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Dot_VectorVector")
+   NodePosX=-1280
+   NodePosY=1650
+   NodeGuid=C54D14FCC25C0BB8B93EE0C919B8EC0C
+   CustomProperties Pin (PinId=B5D65A6B69D1219F06B01BF07946C962,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_154 F23B96BD85D60B6FF22B7DE050FD698A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E87D6BD304E10E8900AE7C3861FB94EA,PinName="B",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_106 C751D11BB5AA90348ECE2780941D30A0,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6EDD96765ACF58A21CA85698A5640A14,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_156 A8A949F1F8473DC8E0C7BAB67BC9F2C2,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_103"
+   VariableReference=(MemberName="Kier",bSelfContext=True)
+   NodePosX=6380
+   NodePosY=0
+   NodeGuid=52FA9D09C974449A5D9FF7B4FD937870
+   CustomProperties Pin (PinId=2D2FF0735E4D28C0C9917C381CDDF42A,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_105 17A20056AC4ACFE01CEC5267E459698C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6A9B24D8BE6461BE58FA4C83AB83C51A,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_104 146A7420965A456DFFB26FF6EB5FD32E,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=FE2E1E731DBA3195666068716A682732,PinName="Kier",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_106 C751D11BB5AA90348ECE2780941D30A0,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_156"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_VectorFloat")
+   NodePosX=-1280
+   NodePosY=1800
+   NodeGuid=4AC70FBF34360BAF3B3467467D6B2B14
+   CustomProperties Pin (PinId=317B9CA399997A82B8865749A0444E3E,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_106 C751D11BB5AA90348ECE2780941D30A0,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A8A949F1F8473DC8E0C7BAB67BC9F2C2,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_155 6EDD96765ACF58A21CA85698A5640A14,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=BF6C630985CEC409AA6F029C5DC7EB8D,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_157 D1C2DC8E2FD3D317A3A167F331B9B110,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_157"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_VectorVector")
+   NodePosX=-1280
+   NodePosY=1950
+   NodeGuid=CFAD050130E4B4A786C3F6EED70E0A9C
+   CustomProperties Pin (PinId=420476BF220782C83488AEEE07B3BB78,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_103 EA1B264B0C06824C54E9AEDD3FEA98AB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D1C2DC8E2FD3D317A3A167F331B9B110,PinName="B",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_156 BF6C630985CEC409AA6F029C5DC7EB8D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3498C6581BBCC1643F5EBAF52CB07110,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableSet_104 0E56CD77DDCD53E801E4B259487B3FDC,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_104"
+   VariableReference=(MemberName="Start",bSelfContext=True)
+   NodePosX=6760
+   NodePosY=0
+   NodeGuid=CF2BA2597A859C84ED3C836601B48D84
+   CustomProperties Pin (PinId=146A7420965A456DFFB26FF6EB5FD32E,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_103 6A9B24D8BE6461BE58FA4C83AB83C51A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=298E259A8FD4A02E18BAB30F7D5E8A36,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_165 AABD73C109F36D04D6554FDBFFC045BA,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0E56CD77DDCD53E801E4B259487B3FDC,PinName="Start",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_157 3498C6581BBCC1643F5EBAF52CB07110,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_115"
+   VariableReference=(MemberName="Start",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-900
+   NodeGuid=68EC8742FF06F9A384B4DA07EC3650A9
+   CustomProperties Pin (PinId=4D2E17AE6D47ADC3A63AB5E4BC5E337D,PinName="Start",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_159 6A010B2AF0964952BEEB121A4C20668A,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_116"
+   VariableReference=(MemberName="Kier",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-960
+   NodeGuid=5A4194220A694DF70AC9871C837DEA02
+   CustomProperties Pin (PinId=FB8099F9000F4F0D1A2C03B705A3BEAC,PinName="Kier",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_158 416AE95FB9D29A842C351AAE090AA9C2,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_158"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_VectorFloat")
+   NodePosX=-1280
+   NodePosY=2100
+   NodeGuid=954DAED8702BF03E1AF07666772320BC
+   CustomProperties Pin (PinId=416AE95FB9D29A842C351AAE090AA9C2,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_116 FB8099F9000F4F0D1A2C03B705A3BEAC,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2A605B4D7317550D5851235107E91734,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="6.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7362C9F05EE1C6AEAC320B5F84B300BE,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_159 BE4ADBAEC14099CA3E631318F44BF0FC,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_159"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_VectorVector")
+   NodePosX=-1500
+   NodePosY=900
+   NodeGuid=744860B76088B0D276BD1FF2A7804B8D
+   CustomProperties Pin (PinId=6A010B2AF0964952BEEB121A4C20668A,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_115 4D2E17AE6D47ADC3A63AB5E4BC5E337D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=BE4ADBAEC14099CA3E631318F44BF0FC,PinName="B",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_158 7362C9F05EE1C6AEAC320B5F84B300BE,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D887B092F3B0057B257611138986A7DA,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_160 90A037573B2979E22D3DC8E9B3B41D13,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_160"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+   NodePosX=-1500
+   NodePosY=1050
+   NodeGuid=8ABC8A7DDADDCE1927B10D4F681EDC57
+   CustomProperties Pin (PinId=90A037573B2979E22D3DC8E9B3B41D13,PinName="InVec",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_159 D887B092F3B0057B257611138986A7DA,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=270D1F2B2551C061351F062C23DF16E5,PinName="X",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_162 4E86A004D2C490690C457CD2429CCFF5,K2Node_CallFunction_164 ED3D1FDDA295AB0657AD1616E1B6A599,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=ACA202C563C5984EE37339CE1A94F40D,PinName="Y",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_162 D32E179695D8A1ECF7537DF747E3635B,K2Node_CallFunction_164 D65F95048176A1720C05C7DE409E8AC2,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8921CCE23568BDB17FEB59139B959778,PinName="Z",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_161"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-1500
+   NodePosY=1200
+   NodeGuid=E92265BF4011CE564D7ECCCACC13A9CF
+   CustomProperties Pin (PinId=1B13C95D5642F698B8012FAC14D8FBF7,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_105 4B07E5B8794923B82C3B7B7A93682AF3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7EED3737E1279DDA5CBE8A80752B6EAB,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="255.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1BF305CFD2609E010A3327C3E425BC61,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_162 129FA7BE3B9FDF7E7807060B88D88EDB,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_162"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+   NodePosX=-1500
+   NodePosY=1350
+   NodeGuid=2253FF460B726F56BE9549D68B80F467
+   CustomProperties Pin (PinId=4E86A004D2C490690C457CD2429CCFF5,PinName="X",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_160 270D1F2B2551C061351F062C23DF16E5,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D32E179695D8A1ECF7537DF747E3635B,PinName="Y",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_160 ACA202C563C5984EE37339CE1A94F40D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=129FA7BE3B9FDF7E7807060B88D88EDB,PinName="Z",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_161 1BF305CFD2609E010A3327C3E425BC61,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A38ABF5E43632C4AF69E9A758A783FF1,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_165 8061E29B8DCF755BBC5134B5551158DC,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_163"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-1500
+   NodePosY=1500
+   NodeGuid=20BFAB340350E569BE75D09480AB7CAE
+   CustomProperties Pin (PinId=7BD30DE53C2FAA50577B9B4ACBEC3EE8,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_105 4B07E5B8794923B82C3B7B7A93682AF3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=33FBAD28303930423DCE7B87C8187F5A,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="40.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=90838F82705C0F5F0E1A9295023AE37F,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_164 D8B1A7C9A9989C41D5C55E9B54C77BCB,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_164"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+   NodePosX=-1500
+   NodePosY=1650
+   NodeGuid=1D6FD3556358B83116D8E677A17B0204
+   CustomProperties Pin (PinId=ED3D1FDDA295AB0657AD1616E1B6A599,PinName="X",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_160 270D1F2B2551C061351F062C23DF16E5,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D65F95048176A1720C05C7DE409E8AC2,PinName="Y",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_160 ACA202C563C5984EE37339CE1A94F40D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D8B1A7C9A9989C41D5C55E9B54C77BCB,PinName="Z",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_163 90838F82705C0F5F0E1A9295023AE37F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9A0DF7352AF27B3BEC4D9B2649C48D8C,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_165 8B04312027B0B4C69D01F9E67EB9694C,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_165"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="SphereTraceSingle")
+   NodePosX=7140
+   NodePosY=0
+   NodeGuid=3755A0FA819A0FDD62683261EE8F493D
+   CustomProperties Pin (PinId=AABD73C109F36D04D6554FDBFFC045BA,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_104 298E259A8FD4A02E18BAB30F7D5E8A36,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E8FE492151BB532C88E64C2522CE1AAF,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_106 2BE99C8EDD87E2804938074318EC8116,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8061E29B8DCF755BBC5134B5551158DC,PinName="Start",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_162 A38ABF5E43632C4AF69E9A758A783FF1,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8B04312027B0B4C69D01F9E67EB9694C,PinName="End",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_164 9A0DF7352AF27B3BEC4D9B2649C48D8C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=82AA7D1DB594536C88CCA97DD46858C4,PinName="Radius",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="14.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8DD696262B4F58B1B988DD312EB87661,PinName="TraceChannel",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.ETraceTypeQuery'",DefaultValue="TraceTypeQuery1",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2C6DEFC782EA1C14533516171CA6F1FF,PinName="bTraceComplex",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=93F2E6C6B848E78D350102A3A2ED2FCE,PinName="DrawDebugType",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.EDrawDebugTrace'",DefaultValue="None",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0667F05EDD94E99B9C05E0B03D044912,PinName="bIgnoreSelf",PinType.PinCategory="bool",DefaultValue="true",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9D84498A7915EF5C275AEF47E6D9756F,PinName="OutHit",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'",LinkedTo=(K2Node_CallFunction_166 CBD8D2D210FB4AE0E87AD3CCB8356B49,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A829D3272C7EDF241D7069D91EAED64D,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_170 493018D3FF3487B20EAF3A9D6E033E8E,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_166"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="BreakHitResult")
+   NodePosX=7140
+   NodePosY=350
+   NodeGuid=8560E5DEC1C1319251EC8AEA2AA4C1EA
+   CustomProperties Pin (PinId=CBD8D2D210FB4AE0E87AD3CCB8356B49,PinName="Hit",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'",LinkedTo=(K2Node_CallFunction_165 9D84498A7915EF5C275AEF47E6D9756F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=90E16695B764458BC965D28A9FD618D5,PinName="bInitialOverlap",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_169 8BF4B215B2CE6EBCE753597F56BFD391,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=C784D4A825A900F4360EE8FF05325A64,PinName="Location",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F2732DF1702B62BD45E432CC3DA63CCF,PinName="ImpactPoint",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_167 9A76AFAFCC785EDDF4D9AF9AD9B89BED,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_167"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+   NodePosX=-1500
+   NodePosY=1800
+   NodeGuid=5924B7E38E4D4FD48CE1458B640B6085
+   CustomProperties Pin (PinId=9A76AFAFCC785EDDF4D9AF9AD9B89BED,PinName="InVec",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_166 F2732DF1702B62BD45E432CC3DA63CCF,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2DD920500310FB939235AACD63A0DF81,PinName="X",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=32E1E9F431F477C1610CAC738A725F88,PinName="Y",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1E9118D6EE8D98C0146D05504A07ADA2,PinName="Z",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_171 1AF26B6879C3873C07BE5F7CB6642776,K2Node_CallFunction_173 06F459E72AAAF630EFC02BEEFFFC19E4,K2Node_CallFunction_177 816B99500951331B11375B00B2CFD86C,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_117"
+   VariableReference=(MemberName="Start",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-720
+   NodeGuid=5EF2A84366B7BD1F9A015744BA09947B
+   CustomProperties Pin (PinId=863B0647650A3CA5C0B42E5349ADCE2D,PinName="Start",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_168 F903D124EEB367B802DA22F0AC19589B,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_168"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+   NodePosX=-1500
+   NodePosY=1950
+   NodeGuid=B4FE61BA0CA3F6BAD44E863C87515E2C
+   CustomProperties Pin (PinId=F903D124EEB367B802DA22F0AC19589B,PinName="InVec",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_117 863B0647650A3CA5C0B42E5349ADCE2D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=04F3F53696FEB1C5D9B596840FA82C73,PinName="X",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_177 DD67BF8CD06A2D19B5F97BAA62314DD8,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3BABBCB2204B707BABB1EA21A97DED52,PinName="Y",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_177 1296E28E0B02F9B9CA3C821475072991,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6A352BAA5556F7FAA49F1A0C1A1959CB,PinName="Z",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_169"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Not_PreBool")
+   NodePosX=-1500
+   NodePosY=2100
+   NodeGuid=0F7C9F2D1299AE801CCAFC4B4F12317C
+   CustomProperties Pin (PinId=8BF4B215B2CE6EBCE753597F56BFD391,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_166 90E16695B764458BC965D28A9FD618D5,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7B9C7018A9981CE6D99CB13AF7F32874,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_170 F03C69A5709F2FFE2299E801EF2645CF,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_170"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BooleanAND")
+   NodePosX=-1720
+   NodePosY=900
+   NodeGuid=534EDF857B7354F5FBC624CD7F48BB70
+   CustomProperties Pin (PinId=493018D3FF3487B20EAF3A9D6E033E8E,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_165 A829D3272C7EDF241D7069D91EAED64D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F03C69A5709F2FFE2299E801EF2645CF,PinName="B",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_169 7B9C7018A9981CE6D99CB13AF7F32874,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=CFB83B51847FFDD139C4A69B7861A253,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_176 40300A5083987BCB386DB1381CE8BE7E,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_118"
+   VariableReference=(MemberName="ZiemiaZ",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-960
+   NodeGuid=D61CA09E5C6E0A6C4DF83ED636252960
+   CustomProperties Pin (PinId=B27889E9A4D743B0699A42CF1AF491E3,PinName="ZiemiaZ",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_171 BE4D287BE8948E1D14B554CC959E77A7,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_171"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-1720
+   NodePosY=1050
+   NodeGuid=F1A7385BF2D9B29019060016029B366B
+   CustomProperties Pin (PinId=1AF26B6879C3873C07BE5F7CB6642776,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_167 1E9118D6EE8D98C0146D05504A07ADA2,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=BE4D287BE8948E1D14B554CC959E77A7,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_118 B27889E9A4D743B0699A42CF1AF491E3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=22BD0827B05E14A36C0F0EEB9F348C0F,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_172 BF55D14ABBE927264B874157E21A9BCF,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_172"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Less_DoubleDouble")
+   NodePosX=-1720
+   NodePosY=1200
+   NodeGuid=A9E870A54FC124A08AB35669DE021408
+   CustomProperties Pin (PinId=BF55D14ABBE927264B874157E21A9BCF,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_171 22BD0827B05E14A36C0F0EEB9F348C0F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A47425B8F4FA2FFD9014A9AF7534CDD4,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="235.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1730D5F31483DF50B070EC20F241ECC7,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_175 5F3D55CDDBCC6EFC129797B489B372B0,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_173"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-1720
+   NodePosY=1350
+   NodeGuid=74866D61BAE39429FABDAB62FD9D3F1F
+   CustomProperties Pin (PinId=06F459E72AAAF630EFC02BEEFFFC19E4,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_167 1E9118D6EE8D98C0146D05504A07ADA2,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6CAECF74A467A07CF84006BCE1243C76,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_105 4B07E5B8794923B82C3B7B7A93682AF3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E8238FEA58A43B182CBE9B9EC7EC0E6A,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_174 A90699292D21CA43ADB4BC9E494CE8BA,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_174"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+   NodePosX=-1720
+   NodePosY=1500
+   NodeGuid=6FEAB3794E6A071EB3F12042826E1A5F
+   CustomProperties Pin (PinId=A90699292D21CA43ADB4BC9E494CE8BA,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_173 E8238FEA58A43B182CBE9B9EC7EC0E6A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1B4473B51D2E50EE2D0FBE961F19DDA5,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="45.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3EBFCC5AD1ED67D0C6132DF12B655B75,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_175 9CB0ACFD7091178E6F971DEEFC863CF1,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_175"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BooleanAND")
+   NodePosX=-1720
+   NodePosY=1650
+   NodeGuid=1D210260D4397AC72524A02AB3903C9D
+   CustomProperties Pin (PinId=5F3D55CDDBCC6EFC129797B489B372B0,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_172 1730D5F31483DF50B070EC20F241ECC7,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9CB0ACFD7091178E6F971DEEFC863CF1,PinName="B",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_174 3EBFCC5AD1ED67D0C6132DF12B655B75,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8AEFFE12E57C14C07E63B3EE2D384F49,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_176 B32610491FEB507EEE579CACD84649A4,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_176"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BooleanAND")
+   NodePosX=-1720
+   NodePosY=1800
+   NodeGuid=02F738FA731877F9538E6AA0CA0CEC77
+   CustomProperties Pin (PinId=40300A5083987BCB386DB1381CE8BE7E,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_170 CFB83B51847FFDD139C4A69B7861A253,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B32610491FEB507EEE579CACD84649A4,PinName="B",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_175 8AEFFE12E57C14C07E63B3EE2D384F49,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=CECB183AA6C87DF2C36BE434449F2AEE,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_106 3BD582688DF447DA03EA03A5BF63C6F3,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_106"
+   NodePosX=7520
+   NodePosY=0
+   NodeGuid=F818D5D5379DD7E909DC3E8BDF8D5D1A
+   CustomProperties Pin (PinId=2BE99C8EDD87E2804938074318EC8116,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_165 E8FE492151BB532C88E64C2522CE1AAF,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3BD582688DF447DA03EA03A5BF63C6F3,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_176 CECB183AA6C87DF2C36BE434449F2AEE,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=EE54A2FB23B766921E5B43EAC70EECA3,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_105 E9F438066B5E91E81E4B84E1694AFE93,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=55FA5B5389E92693DA486B25D8DA96DC,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_177"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+   NodePosX=-1720
+   NodePosY=1950
+   NodeGuid=E962E46CFB06FD5A37D33EBECAD0329C
+   CustomProperties Pin (PinId=DD67BF8CD06A2D19B5F97BAA62314DD8,PinName="X",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_168 04F3F53696FEB1C5D9B596840FA82C73,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1296E28E0B02F9B9CA3C821475072991,PinName="Y",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_168 3BABBCB2204B707BABB1EA21A97DED52,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=816B99500951331B11375B00B2CFD86C,PinName="Z",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_167 1E9118D6EE8D98C0146D05504A07ADA2,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=FF5158C637BA51052EDE50E3900A5991,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableSet_105 F0252D643AA534E10D554C375A1328EE,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_105"
+   VariableReference=(MemberName="Punkt",bSelfContext=True)
+   NodePosX=7900
+   NodePosY=0
+   NodeGuid=CCB8439D2A6A5122A388E4B60A8DA6CB
+   CustomProperties Pin (PinId=E9F438066B5E91E81E4B84E1694AFE93,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_106 EE54A2FB23B766921E5B43EAC70EECA3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=551C7248A3437784985BC58BB2CF28E1,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_186 258717478105467C73264D5A0485BDB1,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F0252D643AA534E10D554C375A1328EE,PinName="Punkt",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_177 FF5158C637BA51052EDE50E3900A5991,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_119"
+   VariableReference=(MemberName="Punkt",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-660
+   NodeGuid=913AD3F4ACCF4BE12A3F3F4FAD4302CB
+   CustomProperties Pin (PinId=A433B32E10AEB8536501AD12C7337F27,PinName="Punkt",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_178 BF9739E7BA2270EA318EC65A956D2DFD,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_178"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+   NodePosX=-1720
+   NodePosY=2100
+   NodeGuid=EF82005605836A19DD21FEBC23E14CDC
+   CustomProperties Pin (PinId=BF9739E7BA2270EA318EC65A956D2DFD,PinName="InVec",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_119 A433B32E10AEB8536501AD12C7337F27,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A54EB01906BE29C23BB4E19EA0E251B7,PinName="X",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=C0BB766AA474CFA60AF313C5151B199E,PinName="Y",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=72138ADBA22858409CE06226C9544031,PinName="Z",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_182 4A52374D492798324D9EE7801516CFB7,K2Node_CallFunction_184 EB3502D118A639897F6A12109C152707,K2Node_CallFunction_189 475CE7BCCF73E99DEDB442ED1CC3BCEC,K2Node_CallFunction_199 39C4790CA68CF276C38FA309C45D26FF,K2Node_CallFunction_202 511F93BA516B63C5EC239716C3CB8FB1,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_120"
+   VariableReference=(MemberName="Start",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-780
+   NodeGuid=D4967C90FD4199CEB179BF57EDB28241
+   CustomProperties Pin (PinId=1B61E901B340F22E30CEB8F5FC1E7D83,PinName="Start",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_180 E47A6F429C4E75DCB743EBB0304E3EDC,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_121"
+   VariableReference=(MemberName="Kier",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-840
+   NodeGuid=90C304D610202F080C559B86E95EE1BD
+   CustomProperties Pin (PinId=01B87F6AF507C6DCCE24A40A6D114E2B,PinName="Kier",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_179 A86360131C76409C19EB75293CD3202F,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_179"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_VectorFloat")
+   NodePosX=-1940
+   NodePosY=900
+   NodeGuid=050C39E871EB80BA1C922807BEF7B6B4
+   CustomProperties Pin (PinId=A86360131C76409C19EB75293CD3202F,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_121 01B87F6AF507C6DCCE24A40A6D114E2B,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=4FBEC2CF072703A66473ECDC63EE91BD,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="105.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=5F79522188A4D9A2926159FF915596C1,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_180 9B2FA4B5B300108F15EDDABC782A5F70,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_180"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_VectorVector")
+   NodePosX=-1940
+   NodePosY=1050
+   NodeGuid=D9B9580F4D12F0E279C62A8B5E66E2E3
+   CustomProperties Pin (PinId=E47A6F429C4E75DCB743EBB0304E3EDC,PinName="A",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_VariableGet_120 1B61E901B340F22E30CEB8F5FC1E7D83,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9B2FA4B5B300108F15EDDABC782A5F70,PinName="B",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_179 5F79522188A4D9A2926159FF915596C1,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=80585BB7CC866C0A639433D6CA5B8112,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_181 CA116597197D7B2FE089D037AEFD5DA9,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_181"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+   NodePosX=-1940
+   NodePosY=1200
+   NodeGuid=20AF426865D9DBA931F61985B5D4922B
+   CustomProperties Pin (PinId=CA116597197D7B2FE089D037AEFD5DA9,PinName="InVec",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_180 80585BB7CC866C0A639433D6CA5B8112,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=61CA360CAAC42C5B4F65C6A392F454CF,PinName="X",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_185 E1F6ACD1F402415B510DE5D8DED9F1F3,K2Node_CallFunction_190 8CC65BD9FC84850A6E2FE4F6BC95AD20,K2Node_CallFunction_192 BDA05E64152C88E0C2F28C49289019FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8708413A5F2395981976D6E63206BFD5,PinName="Y",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_185 0A7E809785E66065E80E0B2969860D29,K2Node_CallFunction_190 73CE74B36C2458CDB3F05B1C7B90B07F,K2Node_CallFunction_192 1779E13CB6E9C2055B9EE1EC77B11D83,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A5201E1045784DCBA4488046856478F6,PinName="Z",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_182"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-1940
+   NodePosY=1350
+   NodeGuid=2CC6ECE908312DED4874D2582A8BDF29
+   CustomProperties Pin (PinId=4A52374D492798324D9EE7801516CFB7,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_178 72138ADBA22858409CE06226C9544031,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=20C65784C5FA1CBEB1D7584D69F88E73,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="60.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6D778D8BD88E2B4F3B47D228FC5CD268,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_183 32DC8FBDB87AA462192BCCA90763FCCB,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_183"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+   NodePosX=-1940
+   NodePosY=1500
+   NodeGuid=8247DEAA6C053001D6E62D100CAB16C2
+   CustomProperties Pin (PinId=ADAC9C66FBB38087E1E97A58E48B088F,PinName="X",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_104 F1EC44CB6FE3BA95E0BE3A982E272192,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=EF4636E59E69D86044B558A7831328BE,PinName="Y",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_104 14CBB528577675CAAB9A8DD8B60FEF7C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=32DC8FBDB87AA462192BCCA90763FCCB,PinName="Z",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_182 6D778D8BD88E2B4F3B47D228FC5CD268,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=AED31A2D587D3374679482DCD60F997A,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_186 CC24DF5F6049B150CE96647DA00B1A66,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_184"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-1940
+   NodePosY=1650
+   NodeGuid=F1B9C7F79322FF0814938813B99DDDDE
+   CustomProperties Pin (PinId=EB3502D118A639897F6A12109C152707,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_178 72138ADBA22858409CE06226C9544031,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=CA9D31AD6DB9112F9653111BEFF7E5F4,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="60.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E537C85B38C3C706D5CE69A9755EC7A2,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_185 7A7713B1B3F24773E7FC4756496A225D,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_185"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+   NodePosX=-1940
+   NodePosY=1800
+   NodeGuid=69437245E2AB44C998470E9FF6E3CED3
+   CustomProperties Pin (PinId=E1F6ACD1F402415B510DE5D8DED9F1F3,PinName="X",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_181 61CA360CAAC42C5B4F65C6A392F454CF,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0A7E809785E66065E80E0B2969860D29,PinName="Y",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_181 8708413A5F2395981976D6E63206BFD5,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7A7713B1B3F24773E7FC4756496A225D,PinName="Z",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_184 E537C85B38C3C706D5CE69A9755EC7A2,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=55FE6EE8D8A488D89387FF9C9E988454,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_186 B8B5D27D4CD941F1354563AB1DA28C80,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_186"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="CapsuleTraceSingle")
+   NodePosX=8280
+   NodePosY=0
+   NodeGuid=E43671838A047730411F3211E4E4C0E3
+   CustomProperties Pin (PinId=258717478105467C73264D5A0485BDB1,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_105 551C7248A3437784985BC58BB2CF28E1,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2BB70712063BEE7C703B5967F81A3478,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_107 6F07155D3BC58D3C0AE7A6F935CB48E9,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=CC24DF5F6049B150CE96647DA00B1A66,PinName="Start",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_183 AED31A2D587D3374679482DCD60F997A,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B8B5D27D4CD941F1354563AB1DA28C80,PinName="End",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_185 55FE6EE8D8A488D89387FF9C9E988454,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1021AA7F36E7E968CF962ED9F67B586E,PinName="Radius",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="25.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=250EB949DDD69DDEA9382975798775B4,PinName="HalfHeight",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="45.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1BFF871F05B64FD3E721A3F61C0450E8,PinName="TraceChannel",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.ETraceTypeQuery'",DefaultValue="TraceTypeQuery1",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7D080A5D9FA3B3544AF4526C9A631D3A,PinName="bTraceComplex",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=345086D3D6900A046D46F1E309A359E7,PinName="DrawDebugType",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.EDrawDebugTrace'",DefaultValue="None",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=26DB7213987D9FE583F7A7A1C47E6BC7,PinName="bIgnoreSelf",PinType.PinCategory="bool",DefaultValue="true",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=01CA001DEC5F1B7B8B6FCC063E342130,PinName="OutHit",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'",LinkedTo=(K2Node_CallFunction_187 A096849DE8ABF3F6EE6C02F68D178A13,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6E9115A7FFD09528E306D8CA38714B0E,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_188 B737812720B20AE008E1DDDEFE88D5CA,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_187"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="BreakHitResult")
+   NodePosX=8280
+   NodePosY=350
+   NodeGuid=D0F24ED4B1ACEA7ED6D34A9F8405A3FE
+   CustomProperties Pin (PinId=A096849DE8ABF3F6EE6C02F68D178A13,PinName="Hit",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'",LinkedTo=(K2Node_CallFunction_186 01CA001DEC5F1B7B8B6FCC063E342130,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=702E31B89B13B7FC8676D5D88B9A3A79,PinName="bInitialOverlap",Direction="EGPD_Output",PinType.PinCategory="bool",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=689071777003AB6DA67D12EBF10CC048,PinName="Location",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7D203367F79AB407DA1448BB502BFDE9,PinName="ImpactPoint",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_188"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Not_PreBool")
+   NodePosX=-1940
+   NodePosY=1950
+   NodeGuid=ED3AFA212C99D8D11C34EB4CA24C7BE4
+   CustomProperties Pin (PinId=B737812720B20AE008E1DDDEFE88D5CA,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_186 6E9115A7FFD09528E306D8CA38714B0E,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2940AFE8C2CF5A032B32F3F5DBDA9BE9,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_107 5047AC0CD640C73D0000F9A90ED8F43D,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_107"
+   NodePosX=8660
+   NodePosY=0
+   NodeGuid=08C5FD6974C9F3A0D81BCF2D8C179DE8
+   CustomProperties Pin (PinId=6F07155D3BC58D3C0AE7A6F935CB48E9,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_186 2BB70712063BEE7C703B5967F81A3478,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=5047AC0CD640C73D0000F9A90ED8F43D,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_188 2940AFE8C2CF5A032B32F3F5DBDA9BE9,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A4F63F05D62D69B64FE3A67814C01F4C,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_193 8F4CA2A7C65912BC154EC0E83FE8FCB0,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=08F45E66FC9D0D9C9FB4B633CBA40EFE,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_189"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+   NodePosX=-1940
+   NodePosY=2100
+   NodeGuid=4573911F7D19D44904D7BCDB7E9DA25A
+   CustomProperties Pin (PinId=475CE7BCCF73E99DEDB442ED1CC3BCEC,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_178 72138ADBA22858409CE06226C9544031,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A286DF691C6E05788567F88C15437A93,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="100.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=455C286423FF96297E6E5142D8962D8D,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_190 04A1E469A2FBA81CAD5C2334E5296263,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_190"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+   NodePosX=-2160
+   NodePosY=900
+   NodeGuid=56C16C4A9B22BA1ECD31702282034123
+   CustomProperties Pin (PinId=8CC65BD9FC84850A6E2FE4F6BC95AD20,PinName="X",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_181 61CA360CAAC42C5B4F65C6A392F454CF,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=73CE74B36C2458CDB3F05B1C7B90B07F,PinName="Y",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_181 8708413A5F2395981976D6E63206BFD5,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=04A1E469A2FBA81CAD5C2334E5296263,PinName="Z",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_189 455C286423FF96297E6E5142D8962D8D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E01CAFA2B0F0D1A3E1592E1BFBFCB6EB,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_193 93194201E967E7F215781BEA03C46CBD,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_122"
+   VariableReference=(MemberName="ZiemiaZ",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-780
+   NodeGuid=E8518BCF2747F6C658531B22500F9884
+   CustomProperties Pin (PinId=2CCDDACA0BA6135B83921DC572392DE9,PinName="ZiemiaZ",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_191 E67D61CCC1271FA3BD115833E47FC9FC,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_191"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-2160
+   NodePosY=1050
+   NodeGuid=8B3C518FC07E66A3DA7E2C99FF1AA45B
+   CustomProperties Pin (PinId=E67D61CCC1271FA3BD115833E47FC9FC,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_122 2CCDDACA0BA6135B83921DC572392DE9,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1FCBA885B0CEC39DF0AF75A723880DD9,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="300.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7F2026E47098860F991FDD3F4519930F,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_192 469EC63FD9C8EF3BC6973E9FB5FF9355,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_192"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+   NodePosX=-2160
+   NodePosY=1200
+   NodeGuid=AFCA2FF8D3F5F7A079B6205D47CBC5C0
+   CustomProperties Pin (PinId=BDA05E64152C88E0C2F28C49289019FD,PinName="X",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_181 61CA360CAAC42C5B4F65C6A392F454CF,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=1779E13CB6E9C2055B9EE1EC77B11D83,PinName="Y",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_181 8708413A5F2395981976D6E63206BFD5,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=469EC63FD9C8EF3BC6973E9FB5FF9355,PinName="Z",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_191 7F2026E47098860F991FDD3F4519930F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3A1BE740BED6949FB3C05D3AE9933B5C,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_193 834C3D65DEF402F1D5BBCC4D2C0D5D85,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_193"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="CapsuleTraceSingle")
+   NodePosX=9040
+   NodePosY=0
+   NodeGuid=5DFA74945498E1BAB7AE0AFEC8D7BD1F
+   CustomProperties Pin (PinId=8F4CA2A7C65912BC154EC0E83FE8FCB0,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_107 A4F63F05D62D69B64FE3A67814C01F4C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=53A551D71DA6E23DDFBFA8A0BBEEE251,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_108 1A99F1112335D11FA74A119DC42C67AA,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=93194201E967E7F215781BEA03C46CBD,PinName="Start",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_190 E01CAFA2B0F0D1A3E1592E1BFBFCB6EB,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=834C3D65DEF402F1D5BBCC4D2C0D5D85,PinName="End",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_192 3A1BE740BED6949FB3C05D3AE9933B5C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7A7B72F16B6B98A71668B484F265A3BC,PinName="Radius",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="34.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9B9B56F312A9FB791F0D3D2E87324889,PinName="HalfHeight",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="80.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2FCABEFFD9C0BB4A1D0659DE13AF1BEE,PinName="TraceChannel",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.ETraceTypeQuery'",DefaultValue="TraceTypeQuery1",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8EB341DB4250B8FC746848989F8DA27B,PinName="bTraceComplex",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=98F25DAF1390A72EE99FB5393117F325,PinName="DrawDebugType",PinType.PinCategory="byte",PinType.PinSubCategoryObject="/Script/CoreUObject.Enum'/Script/Engine.EDrawDebugTrace'",DefaultValue="None",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F3143AA245AB04300FDA5899C3FD09D4,PinName="bIgnoreSelf",PinType.PinCategory="bool",DefaultValue="true",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D25B79B3D2C9F61F20497BAA0DCD575E,PinName="OutHit",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'",LinkedTo=(K2Node_CallFunction_194 A3C0ACEF5DF240D8556D6CA390C9427E,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=512E333B2B4E28EFDEFE4E57506B83E3,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_198 9C5FF185747BCE943FD42C4FFCCBE0B7,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_194"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="BreakHitResult")
+   NodePosX=9040
+   NodePosY=350
+   NodeGuid=9D440D38321FF4766E89923C48C144F3
+   CustomProperties Pin (PinId=A3C0ACEF5DF240D8556D6CA390C9427E,PinName="Hit",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.HitResult'",LinkedTo=(K2Node_CallFunction_193 D25B79B3D2C9F61F20497BAA0DCD575E,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=DE3874097558BDB5979E029186883D28,PinName="bInitialOverlap",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_197 D1FA7C364195495EAE51233CBA074701,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=EA208F5D444FCDCC8ADABD0B8A817852,PinName="Location",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_195 B5B4A0916B2CEE68BF5DC58536062E44,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=02F42748F4BFBAFC80C50DCA8068405F,PinName="ImpactPoint",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_195"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+   NodePosX=-2160
+   NodePosY=1350
+   NodeGuid=141C5EBA3FAB036EC9775727045D920A
+   CustomProperties Pin (PinId=B5B4A0916B2CEE68BF5DC58536062E44,PinName="InVec",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_194 EA208F5D444FCDCC8ADABD0B8A817852,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A8CDF4547353738562D008A476511A90,PinName="X",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=5B0ED1E9A0BD35919C842AC257AC8463,PinName="Y",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=40EAE39C266BC3AA531CCCFBEEEE6817,PinName="Z",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_196 F9EA963AFAE3401BFA56F424727014C3,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_196"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-2160
+   NodePosY=1500
+   NodeGuid=1111C0E4F88F7E4888429998E92D79C7
+   CustomProperties Pin (PinId=F9EA963AFAE3401BFA56F424727014C3,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_195 40EAE39C266BC3AA531CCCFBEEEE6817,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2F34CE29B170D23450E3944A0037B744,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="80.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=FF2E12C4815921C8A43DF3695E237753,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_200 4EBCEC4180661AD20130DCCD9C04029A,K2Node_VariableSet_106 B197F485662E1FB5531B7177F0276C0F,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_197"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Not_PreBool")
+   NodePosX=-2160
+   NodePosY=1650
+   NodeGuid=615D501BF9832D4D206255CAA1A725AA
+   CustomProperties Pin (PinId=D1FA7C364195495EAE51233CBA074701,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_194 DE3874097558BDB5979E029186883D28,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F7CB65DDA3B23BCA885E4A2B10F0E000,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_198 5B7973C88383A0C033FC6B16EF7E564E,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_198"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BooleanAND")
+   NodePosX=-2160
+   NodePosY=1800
+   NodeGuid=041FD02D8C0EDFE80B3F13930D4FF1AF
+   CustomProperties Pin (PinId=9C5FF185747BCE943FD42C4FFCCBE0B7,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_193 512E333B2B4E28EFDEFE4E57506B83E3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=5B7973C88383A0C033FC6B16EF7E564E,PinName="B",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_197 F7CB65DDA3B23BCA885E4A2B10F0E000,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=424659A0A959AEFB7B812DC6ADE37395,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_201 61226A095B8F53D990EBF7AF3642EEC4,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_199"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-2160
+   NodePosY=1950
+   NodeGuid=48DF19B3438743BBB56EF61AF876B8A8
+   CustomProperties Pin (PinId=39C4790CA68CF276C38FA309C45D26FF,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_178 72138ADBA22858409CE06226C9544031,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0341F72AB6497649F81A6C40AF8E0018,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="35.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F0DFBBE9E1FF9156BE52FCD9408BCCF1,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_200 2B5E846E5834EB05698E10E3A1A7D7D7,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_200"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Less_DoubleDouble")
+   NodePosX=-2160
+   NodePosY=2100
+   NodeGuid=35514AA6EE92F8FBE885B05E05DCB43A
+   CustomProperties Pin (PinId=4EBCEC4180661AD20130DCCD9C04029A,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_196 FF2E12C4815921C8A43DF3695E237753,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2B5E846E5834EB05698E10E3A1A7D7D7,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_199 F0DFBBE9E1FF9156BE52FCD9408BCCF1,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F8BC784AEA1BA1675AD398C83D7BEF3C,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_201 10EB10A87F13F48546837ADF976D3B41,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_201"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BooleanAND")
+   NodePosX=-2380
+   NodePosY=900
+   NodeGuid=2A8D9E2AEF6D465DC56C8B039BD444C2
+   CustomProperties Pin (PinId=61226A095B8F53D990EBF7AF3642EEC4,PinName="A",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_198 424659A0A959AEFB7B812DC6ADE37395,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=10EB10A87F13F48546837ADF976D3B41,PinName="B",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_200 F8BC784AEA1BA1675AD398C83D7BEF3C,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A08B479D45AD0555C8C911F1179CD079,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_108 14D136851C20F368C5FCFB377B4918D3,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_108"
+   NodePosX=9420
+   NodePosY=0
+   NodeGuid=DD4D0CCED4E3C6B0D8679434153B2809
+   CustomProperties Pin (PinId=1A99F1112335D11FA74A119DC42C67AA,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_193 53A551D71DA6E23DDFBFA8A0BBEEE251,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=14D136851C20F368C5FCFB377B4918D3,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_CallFunction_201 A08B479D45AD0555C8C911F1179CD079,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=31CBE5ACFA781355849B9556138BCB49,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_106 50571F1429222B4C21791A4C12C5A48F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3CCD64B477BCA78CF8202593708F7C83,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_106"
+   VariableReference=(MemberName="KoniecZ",bSelfContext=True)
+   NodePosX=9800
+   NodePosY=0
+   NodeGuid=2F7039E6DDC6E04D8270FD4895B8907B
+   CustomProperties Pin (PinId=50571F1429222B4C21791A4C12C5A48F,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_108 31CBE5ACFA781355849B9556138BCB49,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=C8FEE8E6EE291A4C29D831788406773F,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_107 4CF25F8438893F08B2B1D45B83138E4B,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B197F485662E1FB5531B7177F0276C0F,PinName="KoniecZ",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_196 FF2E12C4815921C8A43DF3695E237753,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_107"
+   VariableReference=(MemberName="StartZ",bSelfContext=True)
+   NodePosX=10180
+   NodePosY=0
+   NodeGuid=0C5DEC50074323DB332D98BC5077B737
+   CustomProperties Pin (PinId=4CF25F8438893F08B2B1D45B83138E4B,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_106 C8FEE8E6EE291A4C29D831788406773F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=533EC1DE2369AC218C639158D588C876,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_108 7DC6BD8FDE30D4BDCE52CF0EBD3A97C8,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=28D8E64E311812E97566DB0A4E5A326E,PinName="StartZ",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_105 4B07E5B8794923B82C3B7B7A93682AF3,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_108"
+   VariableReference=(MemberName="Start",bSelfContext=True)
+   NodePosX=10560
+   NodePosY=0
+   NodeGuid=B2196BF15779D54515A04C52A21F232E
+   CustomProperties Pin (PinId=7DC6BD8FDE30D4BDCE52CF0EBD3A97C8,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_107 533EC1DE2369AC218C639158D588C876,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8F08EE2B54A14129769CAB0B70D3CD8F,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_109 001D0FA2A131A48DD7BC480E055EBA27,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=25127F621960AC5AD7F75A0CEAA9D261,PinName="Start",PinType.PinCategory="struct",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector'",LinkedTo=(K2Node_CallFunction_103 EA1B264B0C06824C54E9AEDD3FEA98AB,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_202"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-2380
+   NodePosY=1050
+   NodeGuid=5C16C7F027AA28E96BC11D22282A0B9A
+   CustomProperties Pin (PinId=511F93BA516B63C5EC239716C3CB8FB1,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_178 72138ADBA22858409CE06226C9544031,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B41E71A841B2723798F698AEE86E82B1,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_105 4B07E5B8794923B82C3B7B7A93682AF3,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=553AE808D9F42B4BBA7D1968DF17E8A1,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_203 AB3747E0135F1FC3C0823196A1F23CD0,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_203"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+   NodePosX=-2380
+   NodePosY=1200
+   NodeGuid=AEA937FC9B72DA91E65FB34E1786CF61
+   CustomProperties Pin (PinId=AFF8C155344A0C6A8E8AAECE5034C524,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="200.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=AB3747E0135F1FC3C0823196A1F23CD0,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_202 553AE808D9F42B4BBA7D1968DF17E8A1,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7A4CF4614EF611E3A12D90FD93982F8E,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_204 6F35D32B1AF27866703D6A89AADDA2EE,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_204"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-2380
+   NodePosY=1350
+   NodeGuid=A52B1CD3179478F84F501035C6D7CBA1
+   CustomProperties Pin (PinId=6F35D32B1AF27866703D6A89AADDA2EE,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_203 7A4CF4614EF611E3A12D90FD93982F8E,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B46E2AD744684CB8A73A004AB061501F,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="0.00952381",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=139D741CB8EC447E537E458993574AC7,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_205 51F58ED25358E4B2EB2D7AC62AC6EAC5,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_205"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="FClamp")
+   NodePosX=-2380
+   NodePosY=1500
+   NodeGuid=F6CA19EDD2B273E8234FF1DF30DF42FE
+   CustomProperties Pin (PinId=51F58ED25358E4B2EB2D7AC62AC6EAC5,PinName="Value",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_204 139D741CB8EC447E537E458993574AC7,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0DA5B92DB05ACA5424926A74B6D92425,PinName="Min",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="0.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2B10972C0782188285644737E440AFB3,PinName="Max",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="1.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6921694159669CC3DDF5EC0963BC3310,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_206 EAC062C37FDBA5E9D5CA74A0E25E485D,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_206"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+   NodePosX=-2380
+   NodePosY=1650
+   NodeGuid=41A99D0B96967EA0511D80C63EB14B6F
+   CustomProperties Pin (PinId=EAC062C37FDBA5E9D5CA74A0E25E485D,PinName="A",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_205 6921694159669CC3DDF5EC0963BC3310,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=12BDCC0228D1F8D56D38975753FAF92B,PinName="B",PinType.PinCategory="real",PinType.PinSubCategory="double",DefaultValue="0.750000",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=0DA5C0D456D6568BCC0BCA0571AD4BF3,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableSet_109 442FA2B6E1051E85F6214AB87368720B,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_109"
+   VariableReference=(MemberName="Czas0",bSelfContext=True)
+   NodePosX=10940
+   NodePosY=0
+   NodeGuid=A69996A5D1447A021E5026F02FF78AEA
+   CustomProperties Pin (PinId=001D0FA2A131A48DD7BC480E055EBA27,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_108 8F08EE2B54A14129769CAB0B70D3CD8F,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=27DFFB3A680D201E168DBDD6E3920F44,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_110 3D621D8D2EF2F481D549A1EDBF08BBCE,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=442FA2B6E1051E85F6214AB87368720B,PinName="Czas0",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_206 0DA5C0D456D6568BCC0BCA0571AD4BF3,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_123"
+   VariableReference=(MemberName="Czas0",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-300
+   NodeGuid=3AB34BF816B063BF80513BD49511F6CD
+   CustomProperties Pin (PinId=E313E598F5EC0F9FF4D40803F46FCB49,PinName="Czas0",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableSet_110 CC4CC65CC93DD15BBA854427CD416827,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_110"
+   VariableReference=(MemberName="Czas",bSelfContext=True)
+   NodePosX=11320
+   NodePosY=0
+   NodeGuid=0AC0140FAB8DD6603DCDA67B565B424E
+   CustomProperties Pin (PinId=3D621D8D2EF2F481D549A1EDBF08BBCE,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_109 27DFFB3A680D201E168DBDD6E3920F44,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=BB08EE2656EE01EFD67D31CE5CB2F010,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_111 890E28E52751623C30FDAB93D18B158B,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=CC4CC65CC93DD15BBA854427CD416827,PinName="Czas",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_VariableGet_123 E313E598F5EC0F9FF4D40803F46FCB49,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_111"
+   VariableReference=(MemberName="Trwa",bSelfContext=True)
+   NodePosX=11700
+   NodePosY=0
+   NodeGuid=1C9442A62187D153E653B2023CCBC41A
+   CustomProperties Pin (PinId=890E28E52751623C30FDAB93D18B158B,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_110 BB08EE2656EE01EFD67D31CE5CB2F010,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=C530D25EFE452C91449C3AA03A037C88,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_207 4A373004B7AAFEC1838805BB6D681091,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=839C6BA69827DF63DBE1E1845713A7FB,PinName="Trwa",PinType.PinCategory="bool",DefaultValue="true",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_207"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="DisableMovement")
+   NodePosX=12080
+   NodePosY=0
+   NodeGuid=E9BA8CB305847CE18778C6CA659071D9
+   CustomProperties Pin (PinId=4A373004B7AAFEC1838805BB6D681091,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_VariableSet_111 C530D25EFE452C91449C3AA03A037C88,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8FFBDDABCEAC9898B9B0E27F014C746D,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_208 13B20599B16F1463854DAA325A12A695,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=7D819C42B1D92A9C526C0429E8C3CE2D,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",LinkedTo=(K2Node_VariableGet_100 3B51B32025C490E7B062DFDDF647B95A,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_208"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="SetActorEnableCollision")
+   NodePosX=12460
+   NodePosY=0
+   NodeGuid=6E3B1F661D5AC6BE55D7B8BF0EDD7B2E
+   CustomProperties Pin (PinId=13B20599B16F1463854DAA325A12A695,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_207 8FFBDDABCEAC9898B9B0E27F014C746D,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D9FD2DE9C51BA21172DE0AF136026633,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_109 1CF7A7BCE925513886E946EBC2717B10,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=2963AEFC97F7ACF880CA8A1CCC8FC575,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'",LinkedTo=(K2Node_CallFunction_100 7943E2FA81F2DEA8C6A741308BFA35FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=5A5341E3B16374560754D3A3C0864F16,PinName="bNewActorEnableCollision",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_124"
+   VariableReference=(MemberName="Slot",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-600
+   NodeGuid=B4AE0DFED0C6EFC5FCFB53464CB20356
+   CustomProperties Pin (PinId=708FEB8EE72EC0D83472645BC4EC8834,PinName="Slot",Direction="EGPD_Output",PinType.PinCategory="bool",LinkedTo=(K2Node_IfThenElse_109 D1BA5C7515624FD89E4B0151B6560306,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_109"
+   NodePosX=12840
+   NodePosY=0
+   NodeGuid=08AE7FCC65242C535F5CA82EE4E48F5D
+   CustomProperties Pin (PinId=1CF7A7BCE925513886E946EBC2717B10,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_208 D9FD2DE9C51BA21172DE0AF136026633,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D1BA5C7515624FD89E4B0151B6560306,PinName="Condition",PinType.PinCategory="bool",LinkedTo=(K2Node_VariableGet_124 708FEB8EE72EC0D83472645BC4EC8834,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=17DF8BD8E9194AB28A7783EC333D3F4E,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_210 D4A535BCDA88099615F033919531FC75,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=CFF87C99DE4394F18538D00A16AA29D6,PinName="else",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_211 B69EA5E5CA52DFC6EFBBF3D52951F764,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_209"
+   bIsPureFunc=True
+   bDefaultsToPureFunc=True
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+   NodePosX=0
+   NodePosY=500
+   NodeGuid=6708D340D31473BB15E825EBBD6A9DF7
+   CustomProperties Pin (PinId=91F5A35923D8E7C07700B07EB7D43FDD,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",LinkedTo=(K2Node_VariableGet_101 905AB0C206D45F8AAEB2D2F459C54B16,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=57F18899B75528ED66600668E2E77B65,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",LinkedTo=(K2Node_CallFunction_210 A169085FD9C16A0C8EBE97BAF7100E8A,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_125"
+   VariableReference=(MemberName="Anim",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-780
+   NodeGuid=89889EAE390D28D3861327D3F96D6B91
+   CustomProperties Pin (PinId=267950A657F14FBC6CDFADA0376F88DE,PinName="Anim",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimSequenceBase'",LinkedTo=(K2Node_CallFunction_210 9C97FDAD3EB56C90DD3C75E66FCD1CD2,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_126"
+   VariableReference=(MemberName="Czas0",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-840
+   NodeGuid=C5E5E146E591CD0489098655B34B5C85
+   CustomProperties Pin (PinId=8C41C8F19FE6E79A2B7EE531AE0E0CEA,PinName="Czas0",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_210 F2FC11EDF514E2EB387B91107F3ACEFA,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_210"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="PlaySlotAnimationAsDynamicMontage")
+   NodePosX=13220
+   NodePosY=0
+   NodeGuid=FE21F44E0ADD1EBFDCF604C4BF06AFCB
+   CustomProperties Pin (PinId=D4A535BCDA88099615F033919531FC75,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_109 17DF8BD8E9194AB28A7783EC333D3F4E,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=31725CC3DB2DFAD83CDD9CBF51775C7D,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A169085FD9C16A0C8EBE97BAF7100E8A,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",LinkedTo=(K2Node_CallFunction_209 57F18899B75528ED66600668E2E77B65,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=9C97FDAD3EB56C90DD3C75E66FCD1CD2,PinName="Asset",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimSequenceBase'",LinkedTo=(K2Node_VariableGet_125 267950A657F14FBC6CDFADA0376F88DE,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B530B1A665ACD025CDA5731C80221E98,PinName="SlotNodeName",PinType.PinCategory="name",DefaultValue="DefaultSlot",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=B49C50F7169B4457E22B6AA5AACC2312,PinName="BlendInTime",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="0.15",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=03CF2AF01768E5BC856BEDB04AFF2ED4,PinName="BlendOutTime",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="0.2",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=399BE6A24F84158771FA125F1F7582F0,PinName="InPlayRate",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="1.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A1A7ED24CA899FD271A75D028A873E49,PinName="LoopCount",PinType.PinCategory="int",DefaultValue="1",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E53935AAE3216E709421F69A5FD23E49,PinName="BlendOutTriggerTime",PinType.PinCategory="real",PinType.PinSubCategory="float",DefaultValue="-1.0",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=F2FC11EDF514E2EB387B91107F3ACEFA,PinName="InTimeToStartMontageAt",PinType.PinCategory="real",PinType.PinSubCategory="float",LinkedTo=(K2Node_VariableGet_126 8C41C8F19FE6E79A2B7EE531AE0E0CEA,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_127"
+   VariableReference=(MemberName="Anim",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-960
+   NodeGuid=ED732FC6C4CA2E41205B38C5D57CE1A1
+   CustomProperties Pin (PinId=0EF3DE2D52E721F4542DDE8C559662E2,PinName="Anim",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimSequenceBase'",LinkedTo=(K2Node_CallFunction_211 E18A515EEE71428A6C38EE6E2A1E54A5,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_211"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="PlayAnimation")
+   NodePosX=13600
+   NodePosY=0
+   NodeGuid=BFE3F5D10A8286157B1951EC990174D7
+   CustomProperties Pin (PinId=B69EA5E5CA52DFC6EFBBF3D52951F764,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_IfThenElse_109 CFF87C99DE4394F18538D00A16AA29D6,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=8B6CA156F31262C8F9CC938F978AF0FD,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_212 E3EC3322FE69017D36D054F2F55298C0,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=60157970C3C6244DE2B821057F171361,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",LinkedTo=(K2Node_VariableGet_101 905AB0C206D45F8AAEB2D2F459C54B16,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=E18A515EEE71428A6C38EE6E2A1E54A5,PinName="NewAnimToPlay",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimationAsset'",LinkedTo=(K2Node_VariableGet_127 0EF3DE2D52E721F4542DDE8C559662E2,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=6CCF89A3306EBF3BBC99AA8812C5C6FA,PinName="bLooping",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_128"
+   VariableReference=(MemberName="Czas0",bSelfContext=True)
+   NodePosX=-800
+   NodePosY=-1080
+   NodeGuid=D244527E01EADF960086D1CF14AA5B6A
+   CustomProperties Pin (PinId=40F48E141216B2591C194C04FD4DCCE1,PinName="Czas0",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",LinkedTo=(K2Node_CallFunction_212 D25138A9E83B33ED6334D3778A621AD0,),PersistentGuid=00000000000000000000000000000000,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_212"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="SetPosition")
+   NodePosX=13980
+   NodePosY=0
+   NodeGuid=8CF471B4991BAFE00CC79A688DAF3FB1
+   CustomProperties Pin (PinId=E3EC3322FE69017D36D054F2F55298C0,PinName="execute",PinType.PinCategory="exec",LinkedTo=(K2Node_CallFunction_211 8B6CA156F31262C8F9CC938F978AF0FD,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=98DAADDF6B657E31CF31C2AD10762477,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=A41BBB52F84E98A67E1F6A09CAFD2925,PinName="self",PinType.PinCategory="object",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",LinkedTo=(K2Node_VariableGet_101 905AB0C206D45F8AAEB2D2F459C54B16,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=D25138A9E83B33ED6334D3778A621AD0,PinName="InPos",PinType.PinCategory="real",PinType.PinSubCategory="float",LinkedTo=(K2Node_VariableGet_128 40F48E141216B2591C194C04FD4DCCE1,),PersistentGuid=00000000000000000000000000000000,)
+   CustomProperties Pin (PinId=3212B0F4BF0895057DFEEBC66CA4FD09,PinName="bFireNotifies",PinType.PinCategory="bool",DefaultValue="false",PersistentGuid=00000000000000000000000000000000,)
+End Object

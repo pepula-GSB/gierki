@@ -1,0 +1,114 @@
+SB4Life: pierwszy kawałek mapy (Stare Bielsko, 504 x 504 m)
+Środek świata (0,0,0) = skrzyżowanie Zapłocie Małe x Grawerska. X = wschód, Y = południe, 1 jednostka = 1 cm.
+
+WCZYTANIE DO UNREALA (sprawdzone w 5.9)
+   1. Rozpakuj wszystko do jednego folderu, np. <projekt>/Import_mapa.
+   2. W Unrealu: Tools > Execute Python Script... > sb4life_import.py
+   Skrypt sam robi poziom /Game/SB4Life/SB4Life_StareBielsko ze światłem, terenem, drogami, budynkami i drzewami.
+   Nowa wersja mapy? Podmień pliki i uruchom skrypt jeszcze raz. Podmienia tylko to, co sam wczytał.
+   Obiekty przestawione, obrócone, przeskalowane albo skasowane przez Ciebie zostają tak, jak je zostawiłeś.
+   Przebieg zapisuje się w import_log.txt. Położenie drzew jest w SB4Life_drzewa.json, spis w katalog_drzew.csv.
+   SB4Life_heightmap_505.png jest zapasowo, gdybyś chciał teren jako Landscape (Location 0,0,0, Scale 100,100,12.5).
+
+BRAMY: SB4Life_bramy.glb to skrzydła bram i furtek. Najpierw raz sb4life_brama.py, potem zawartość BP_Brama_graf.txt wkleja się w Event Graph w BP_Brama (zakładka "Event Graph", Ctrl+A, Delete, Ctrl+V, Compile, Save), na końcu sb4life_import.py.
+
+BIEGANIE: sb4life_brama.py robi też BP_Bieganie; do jego Event Graph wkleja się BP_Bieganie_graf.txt. Domyślnie chód 2 m/s, z lewym Shiftem bieg 5 m/s.
+
+HUD: sb4life_hud.py (po mapie i graczu), potem BP_HUD_graf.txt do Event Graph w BP_HUD. Obrazki są w folderze HUD.
+
+WSPINANIE: Spacja przy płocie (do ok. 2,3 m) przerzuca postać na drugą stronę, jeśli jest tam miejsce. Po sb4life_gracz.py uruchom raz sb4life_wspinanie.py, potem BP_Wspinanie_graf.txt do Event Graph w BP_Wspinanie.
+
+AUTA: czarne Bastillo (3 drzwi) stoi przed zieloną bramą garażu Bastuli, srebrny Pepulot (5 drzwi) przed bramą Pepuli. Po wejściu w prawym dolnym rogu pojawia się na 5 s nazwa auta i licznik km/h.
+   Kolejność: sb4life_auto.py (modele, BP_Auto, postawienie aut), potem BP_Auto_graf.txt do Event Graph w BP_Auto, Compile, Save.
+   Potem jeszcze raz sb4life_hud.py i BP_HUD_graf.txt do BP_HUD (licznik) oraz BP_Brama_graf.txt do BP_Brama (bramę da się otworzyć z auta, E).
+   Sterowanie: F wsiada i wysiada (wysiada się do 7 km/h, po stronie kierowcy, a jak tam ciasno, po drugiej), W gaz, S hamulec i wsteczny, A/D skręt (albo strzałki), Spacja ręczny, mysz rozgląda się, kamera sama wraca za auto.
+   Modele: SB4Life_Bastillo.glb i SB4Life_Pepulot.glb (nadwozie i jedno koło), napisy z nazwą w folderze Auta.
+
+PRZEDMIOTY: E podnosi przedmiot spod nóg (nad przedmiotem pojawia się "Podnieś (E)"), prawy przycisk myszy celuje (kamera nad ramię, celownik na środku), lewy rzuca, G odkłada.
+   Rzut ma animację z zamachem (1 s): butelka wylatuje z ręki w połowie ruchu, a na czas zamachu postać staje w miejscu.
+   Animacja Rzut siedzi w plikach Gracz_*.glb (obok Plot), więc najpierw sb4life_gracz.py z nowym Gracz_*.glb.
+   Bez celowania lewy przycisk rzuca przed siebie. Na razie są puste butelki: cztery przy rampie (przy Matewie i PCK) i jedna u Bastuli przy bramie.
+   Kolejność: po sb4life_gracz.py (z nowymi Gracz_*.glb z animacją rzutu) uruchom sb4life_rzucanie.py, potem BP_Rzucanie_graf.txt do Event Graph w BP_Rzucanie, Compile, Save.
+   Potem jeszcze raz BP_HUD_graf.txt do BP_HUD (celownik). Po zmianie postaci gracza uruchom sb4life_rzucanie.py jeszcze raz (bierze kości ręki).
+   Kolejną butelkę robisz kopią w edytorze (Alt + przeciągnięcie). Inny przedmiot: włącz mu fizykę (Simulate Physics) i dopisz znacznik (Tags) SB4Life_Przedmiot.
+   Rzucona butelka rozbija się o wszystko (ziemię, ścianę, auto, płot): znika, a odłamki rozlatują się i po 5 s znikają. Odłożona klawiszem G się nie tłucze.
+   Trafiona postać (Kamyk, Bastula, Sordyl, PCK, Matew, Władys, Pepula) przewraca się na ziemię jak szmaciana lalka, kładzie się na plecy albo brzuch (ciężar w tułowiu, a z boku sama się przetacza), leży 4,5 s i wstaje (osobna animacja z pleców i z brzucha), potem stoi.
+   Wstawanie siedzi w plikach SB4Life_<imię>.glb, więc najpierw sb4life_postacie.py z nowymi plikami postaci, dopiero potem sb4life_rzucanie.py.
+   Rozbita butelka znika do końca gry; po ponownym uruchomieniu (Play) wszystkie leżą znowu na swoich miejscach. Więcej butelek: kopia w edytorze.
+   sb4life_rzucanie.py robi BP_Rzucanie zawsze od nowa, więc po każdym uruchomieniu wklej znowu BP_Rzucanie_graf.txt.
+   Modele: Przedmioty/SB4Life_Butelka.glb i SB4Life_Odlamki.glb.
+
+KOLIZJE: drzewa zatrzymują tylko pniem, krzaki, liście i trawa wcale (SB4Life_kolizje.json musi leżeć obok skryptu).
+
+GOTOWE MODELE (według zdjęć, bez wnętrz)
+   Bud_062        dom Bastuli        ze wszystkich stron wg zdjęć
+   Bud_061        dom 129, balkon z łukiem, czerwony dach   tył i bok od północnego wschodu zgadnięte
+   Bud_092        garaż Bastuli, studnia i zielona brama   zgadnięty tył i bok od zachodu
+   Bud_091        budynek gospodarczy Bastuli   widać tylko ścianę od podjazdu, reszta zgadnięta
+   Bud_085 + 143  bliźniak Maryśki i Pepuli   u Pepuli wejście od wschodu wg zdjęcia, zgadnięte okna z tyłu
+   Bud_060        dom Kamyka         według zdjęcia tylko ściana od Grawerskiej, reszta zgadnięta
+   Bud_078        dom Lucyny         zgadnięty bok od południa i tył
+   Bud_080        dom Matewa         zgadnięty tył i bok od wschodu
+   Bud_081        dom Bubunia        zgadnięte ściany od wschodu i południa
+   Bud_145        garaż Bubunia      zgadnięty tył i boki
+   Bud_006        remiza OSP         tył zgadnięty, bok od Grawerskiej według zdjęcia; plac (pętla) z wiatą i chodnikiem według zdjęć
+   Bud_097        mur z graffiti przy pętli (obejmuje też nr 121)   dach i tył zgadnięte, bazgroły własne
+   Bud_073        sklep spożywczy    zielona wieża dodana na życzenie; tył i szopa według zdjęcia, boki zgadnięte
+   Bud_082        żółty dom          tył według zdjęcia (częściowo zasłonięty drzewami)
+   Bud_018        hala z rampą „SB”, dobudówka, trafo na słupach   według nowych zdjęć, bez płotu; tył (od północy) zgadnięty, napisy na ścianach własne
+   Bud_030        pomarańczowy dom przy OSP, taras od ulicy, balkon od wschodu   ściany od zachodu i południa, drzwi i podjazd zgadnięte
+   Bud_072        stary dom z datą 1897   według zdjęć, ściany niewidoczne zgadnięte
+   Bud_133        dom 133   tył zgadnięty
+   Bud_098, 096, 097 + 121   hala, warsztat i budynek z garażykiem na podwórku przy Sobieskiego   tyły zgadnięte
+   Skrzyzowanie_kupiecka   skrzyżowanie Kupieckiej z Sobieskiego (płoty, znaki, zieleń)   według czterech zdjęć
+   Bud_017, 070, 067   domy przy Kupieckiej 21, 22 i 20   tyły zgadnięte
+   Dzialka_26     sad z bordową bramą w romby, w miejscu usuniętych budynków 26 i 136
+   Bud_066_stodola, Bud_064, Rondo_kupiecka   stodoła z podwórzem, dom 64 i trawiasta wysepka   skrzydła stodoły od podwórza i tył 64 zgadnięte
+   Bud_007, 023, 016   domy przy Kupieckiej 11, 9 i 19   tyły zgadnięte
+   Bud_120, 126   blaszaki (120 bramą na południe)
+   Bud_138_garaz  garaż z malunkiem (wzór własny)
+   Laka_kupiecka  łąka z trafostacją w miejscu usuniętych budynków 105, 107 i 110
+   Bud_079        pomarańczowy dom na rogu Kupieckiej i Zapłocia   zachód i ganek według jednego zdjęcia
+   Skrzyzowanie_zaplocie   brzozy, słup, piach i żwir na skrzyżowaniu
+   Bud_013, 141, 024   dom, warsztat i wulkanizacja   szyld własny („OPONY”), tyły zgadnięte
+   Bud_002, 118, Wjazd_grawerska43   dom 2, budynek 118 ze szklarnią i wspólna zielona brama   ściany zachodnie zgadnięte
+   Granice        płoty między działkami przy Grawerskiej i Zapłociu według czerwonych linii na zdjęciu satelitarnym; usunięte 104, 106 i 127
+   Bud_058        dom przy Kupieckiej 10 z tarasem i dobudówką z pustaków   tył i niska część od południowego zachodu zgadnięte
+   Bud_086        dom 86 z garażem 125 (jeden budynek)   od zachodu zgadnięty
+   Bud_068        stary dom z gwiazdą „SB”   tył zgadnięty, bazgroły własne
+   Bud_114        spalona stodoła za domem 68   orientacyjnie, widać ją na jednym zdjęciu
+   Bud_077        dom z gankiem, żywopłot i drewniany płot   tył zgadnięty
+   Bud_088 + 101  bliźniak z przejazdem na słupach   tył zgadnięty
+   Bud_084        stodoła z wozem i belami   ściana od podwórka domu 100 zgadnięta
+   Bud_094        garaż z zardzewiałymi wrotami   tył i bok od północy zgadnięte
+   Modul_..._Blaszak  garaże blaszane 90, 129, 130 (podwójne), 131, 132   jeden wzór, brama zawsze na najbliższy dom albo ulicę
+   Bud_076        dom z ceglanymi murami przy wjeździe, wersja sprzed remontu   tył i taras od południa zgadnięte
+   Bud_069        dom z pustaków z czerwonym dachem   ściana od wschodu zgadnięta
+   Bud_071        kremowy dom z gankiem i garażem, wjazd wspólny z 69   ściany od północy i wschodu zgadnięte
+   Bud_059        Zapłocie Małe 128: bordowy dach, przybudówka, brama, buda, altana   ściany od północy i zachodu zgadnięte
+   Bud_144        szopa Pepuli   wg zdjęcia z okna; tył i bok od wschodu zgadnięte
+   Bud_112        warsztat Matewa   od strony Matewa (wrota, okna) zgadnięte
+   Podworko_pepuli   drewniany płot, grządki, stół, deski, przewód do domu, karmnik, latarnia; przed domem czarny płot panelowy, pieńki, juka
+   Wejscie_pepuli_*   furtka, siatka, stół, kosz, ławka, mata i drewno przy wejściu
+   Podworko_kamyka   podjazd od Kupieckiej: płyty, brama, huśtawka, deski
+   Ulica_grawerska_*   Grawerska od Zapłocia do Sobieskiego: siatki, bramy, płyty, pobocza
+   Nr 108 usunięty z mapy.
+   Modul_*        powtarzalne rzeczy (kubły, słupy, przęsła płotów, żywopłot, brama, wóz, bela, gruz): jeden model, wiele kopii
+   Każdy dom to jeden obiekt z kilkoma materiałami.
+   Rog_sobieskiego_*   róg Grawerskiej i Sobieskiego: płoty, brama domu 30, słupy, znaki, hydrant; baner „Miejsce na reklamę” zamiast prawdziwej reklamy
+   Plot_*         płotki z siatki: każdy segment to osobny obiekt (słupek, trzy druty i siatka razem), moduł 2,5 x 1,25 m
+                  Plot_siatka_rowny na płasko, w_gore_04 / w_dol_04 na spadek 4%, Plot_slupek na koniec płotu
+   Skrzyzowanie_*  kratka odwodnienia (dwa zdjęcia), dwie studzienki, łata asfaltu, lustro drogowe (miejsce lustra orientacyjne)
+
+CO JEST PRAWDZIWE, A CO ORIENTACYJNE
+   Skrzyżowanie: drzewa, place i kolory dachów ustawione według zdjęcia lotniczego i zdjęć z ulicy.
+   Prawdziwe:    przebieg dróg, obrysy i położenie budynków, rzeźba terenu (pomiar co 10 m; między punktami zwykle ok. 10 cm różnicy, miejscami do 1 m).
+   Orientacyjne: wysokości budynków, kształt dachów, szerokości dróg, kolory i drzewa.
+   Teren pod drogami jest lekko wygładzony, żeby dało się po nich jeździć.
+
+ŹRÓDŁA (trzeba podać w napisach gry)
+   Drzewa: "Gravel Rally tree pack (27 trees, 3 seasons)", Sketchfab. SPRAWDŹ autora i licencję na stronie pobierania, zanim wydasz grę.
+   Wzór siatki w płotach: "Chain Link Fence", autor Natisis94, sketchfab.com/3d-models/chain-link-fence-e50ad4cca91844fea4d60589ebcd853c,
+                 licencja CC BY 4.0, wzór wycięty i przerobiony na czarny
+   Drogi i budynki: (c) autorzy OpenStreetMap, licencja ODbL, openstreetmap.org/copyright
+   Wysokości: Numeryczny Model Terenu, Główny Urząd Geodezji i Kartografii (GUGiK)

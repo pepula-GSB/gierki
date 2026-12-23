@@ -1,0 +1,9 @@
+const fs=require('fs');const {chromium}=require('/opt/npm-tools/node_modules/playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--allow-file-access-from-files']});const p=await b.newPage();p.on('console',m=>console.log(m.text()));p.on('pageerror',e=>console.log('ERR',e.message));
+const T='/home/claude/t/node_modules/three/';fs.writeFileSync('p.html',`<body><script src="${T}build/three.min.js"></script><script src="${T}examples/js/loaders/GLTFLoader.js"></script><script src="scena.js"></script><script>
+const S=new THREE.Scene();(async()=>{const L=new THREE.GLTFLoader();const ms=[];for(const f of ['teren.glb','rampa.glb']){const g=await wczytaj(L,f);S.add(g.scene);g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh)ms.push([f,o])})}
+const R=new THREE.Raycaster();const h=(x,z,f)=>{R.set(new THREE.Vector3(x,10,z),new THREE.Vector3(0,-1,0));const r=R.intersectObjects(ms.filter(q=>!f||q[0]==f).map(q=>q[1]),false);return r.length?r[0].point.y.toFixed(3):'-'};
+const n=[.351,.936],d=[.936,-.351];
+for(const [nm,X,Y] of [['Kamyk',21315.6,-17450.5],['Bastula',21446.7,-17499.7],['Sordyl',21582.5,-17550.5],['PCK',21663.9,-17703.8],['Matew',21178.7,-17516.7]]){const x=X/100,z=Y/100;let s=nm+': ';for(const k of [-6,-3,-1,-.4,-.2,0,.1,.2,.3,.5,1,2,4]){s+=k+':'+h(x+n[0]*k,z+n[1]*k)+' '}console.log(s)}
+let s='wzdłuż krawędzi (od Kamyka, -0.3 m w głąb): ';for(const k of [-8,-6,-4,-2,0,2,4,6,8,10]){const x=213.156+d[0]*k-n[0]*.3,z=-174.505+d[1]*k-n[1]*.3;s+=k+':'+h(x,z)+' '}console.log(s);
+console.log('teren przed rampą',h(214.2,-167.6,'teren.glb'),h(213.5,-172.5,'teren.glb'),h(216,-172.5,'teren.glb'),h(214,-178,'teren.glb'));window.ok=1})()</script>`);
+await p.goto('file:///home/claude/film/p.html');await p.waitForFunction('window.ok',null,{timeout:120000});await b.close()})()
