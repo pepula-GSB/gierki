@@ -6,11 +6,11 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v10 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v11 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
 
-## Sterowanie w v10
+## Sterowanie w v11
 
-Trzymaj A, żeby biec. Naciśnij X raz podczas biegu, a potem trzymaj tylko A. Boost zużywa energię do zera. Pełny pasek wystarcza na około 4,2 s bez doładowania. Puszczenie A wyłącza przyspieszenie, ale energia dalej się zużywa. Po wyczerpaniu paska zbierz energię i ponownie naciśnij X. Samo trzymanie X nie uruchamia kolejnego boostu. Podczas jazdy po szynie, hamowania i po zderzeniu boost nie daje dodatkowego przyspieszenia. Niebieskie pola działają automatycznie.
+Trzymaj A, żeby biec. Naciśnij X raz podczas biegu, a potem trzymaj tylko A. Boost zużywa energię do zera. Pełny pasek wystarcza na około 4,2 s bez doładowania. Puszczenie A wyłącza przyspieszenie, ale energia dalej się zużywa. Po wyczerpaniu paska zbierz energię i ponownie naciśnij X. Samo trzymanie X nie uruchamia kolejnego boostu. Lądowanie na szynie wstrzymuje zużycie energii (ON HOLD), również podczas przeskoku między szynami. Nadal możesz doładować pasek. Po zeskoku lub końcu szyny boost wznawia się automatycznie. Trzymaj A, żeby przyspieszać. Hamowanie i zderzenia blokują przyspieszenie. Niebieskie pola działają automatycznie.
 
 Do ślizgu wystarczy sam dół. Możesz sterować po skosie. Przytrzymaj L i skręcaj podczas biegu, aż zapełnisz pasek DRIFT. Gdy zobaczysz RELEASE L, puść L. Dostaniesz krótkie przyspieszenie i 6% energii.
 
@@ -84,6 +84,6 @@ W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i wł
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `7b7ff1ae9949904408271ee02ebb589bda06f7f3ac5f059fcb4bd951740c0c27`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `ff340878551e567b6ec6175ebed455e93e88b3a5151854e36b8958af17714c08`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

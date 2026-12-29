@@ -98,12 +98,15 @@ static void testTransfer(void) {
                 int dir = railX(dst, pos) > lane ? 1 : -1;
                 assert(otherRail(rail, dir) == dst + 1 && !otherRail(rail, -dir));
                 int keys = KEY_B | (dir > 0 ? KEY_RIGHT : KEY_LEFT);
+                burning = 1;
+                int before = energy;
                 advance(keys, keys);
                 assert(!rail && destination == dst + 1);
                 for (int t = 1; t < HOP; t++) {
                     assert(air > 0 && !rail);
                     advance(KEY_A, 0);
                 }
+                assert(burning && !boost && energy >= before);
                 assert(!destination && rail == dst + 1 && railHits == 1 && velocity >= 84);
                 assert(lane == railX(dst, pos) && air == railY(dst, pos));
                 while (rail)
@@ -115,6 +118,39 @@ static void testTransfer(void) {
         }
     assert(checked == 10);
     puts("5 rail pairs: both directions and bonus fruit OK");
+}
+static void testRailBoost(void) {
+    for (int j = 0; j < NUM(rails); j++) {
+        for (int jump = 0; jump <= 1; jump++) {
+            startRace();
+            // Isolate consumption from fruit pickups at rail exits.
+            for (int n = 0; n < COUNT; n++)
+                fruit[n].taken = 1;
+            pos = (rails[j].begin + 2) * M;
+            lane = railX(j, pos);
+            advance(KEY_A | KEY_X, KEY_X);
+            assert(boost && burning && energy == 296);
+            air = railY(j, pos) + 10;
+            vy = -14;
+            advance(KEY_A, 0);
+            assert(rail == j + 1 && energy == 406 && burning && !boost);
+            for (int t = 0; rail; t++) {
+                assert(t < 300);
+                int before = energy;
+                if (jump && t == 12) {
+                    advance(KEY_A | KEY_B, KEY_B);
+                    assert(!rail && boost && energy == before - 4);
+                } else {
+                    advance(KEY_A, 0);
+                    assert(energy >= before && burning && !boost);
+                }
+            }
+            int before = energy;
+            advance(KEY_A, 0);
+            assert(boost && energy == before - 4);
+        }
+    }
+    puts("Boost held on all rails and resumed on jump or exit OK");
 }
 static void testRails(void) {
     for (int j = 0; j < NUM(rails); j++) {
@@ -238,6 +274,7 @@ int main(void) {
     testLoop();
     testCargo();
     testRails();
+    testRailBoost();
     testTransfer();
     for (int i = 0; i < 4; i++) {
         startRace();

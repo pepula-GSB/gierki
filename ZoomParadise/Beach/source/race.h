@@ -273,7 +273,8 @@ static void advance(int keys, int press) {
         kickFX = 12;
     }
     boost = burning && canBoost;
-    if (burning) {
+    // Keep the active charge through grinds and transfers between paired rails.
+    if (burning && !rail && !destination) {
         power(-4);
         // End before processing pickups so a new charge needs a fresh press.
         if (!energy)

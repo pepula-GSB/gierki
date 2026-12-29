@@ -275,7 +275,9 @@ static void ui(void) {
         label(106, 136, buf, ICE, 1);
     }
     bar(4, 156, 241, 28, INK);
-    label(11, 162, burning ? (boost ? "BOOST ON" : "BURNING") : "X BOOST", burning ? ICE : YELLOW, 1);
+    int saved = burning && (rail || destination);
+    const char *status = saved ? "ON HOLD" : !burning ? "X BOOST" : boost ? "BOOST ON" : "BURNING";
+    label(11, 162, status, saved ? LIME : burning ? ICE : YELLOW, 1);
     for (int i = 0; i < 20; i++)
         bar(80 + i * 8, 161, 7, 18,
             energy > i * 50 ? (burning    ? ICE
