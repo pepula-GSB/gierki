@@ -1,4 +1,8 @@
-# Zoom Paradise · Pinguini
+# Zoom Paradise
+
+**[World 1 · T1 · Paradise Beach](Beach/README.md)** — [grywalny ROM Nintendo DS](Beach/ParadiseBeach.nds)
+
+## Pinguini · podgląd modeli
 
 [Demo Nintendo DS](Viewer/Pinguini.nds) · [Model 300](Pinguini/Pinguini300.glb) · [Model 500](Pinguini/Pinguini500.glb) · [Dane i kod](Pinguini/README.md)
 
@@ -22,3 +26,4 @@ Do ponownego zbudowania dema uruchom `make` w katalogu Viewer ze skonfigurowanym
 
 - [ ] **FINAL RUSH** — na każdej trasie po pokonaniu 80% dystansu muzyka płynnie przechodzi w bardziej energetyczną wersję utworu. Gra ona aż do mety.
 - [ ] **Sound Test** — po odblokowaniu tej opcji w menu gracz może wybrać i odsłuchać każdy utwór z gry. Podczas odtwarzania na ekranie obraca się płyta CD w stylistyce Y2K.
+

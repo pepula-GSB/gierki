@@ -1,0 +1,118 @@
+#include <nds.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "../../Pinguini/pinguini.h"
+#include "race.h"
+#include "world.h"
+extern const unsigned char song[], sky[], palette[], font[];
+static int chime = -1, music = -1, state = 0, timer = 0;
+#include "ui.h"
+static void init(void) {
+    videoSetMode(MODE_5_3D);
+    videoSetModeSub(MODE_5_2D);
+    lcdMainOnTop();
+    vramSetBankA(VRAM_A_TEXTURE);
+    vramSetBankE(VRAM_E_TEX_PALETTE);
+    vramSetBankB(VRAM_B_MAIN_BG_0x06000000);
+    vramSetBankD(VRAM_D_MAIN_BG_0x06020000);
+    vramSetBankC(VRAM_C_SUB_BG);
+    skyId = bgInit(3, BgType_Bmp8, BgSize_B8_512x256, 0, 0);
+    bgWrapOn(skyId);
+    bgSetPriority(skyId, 3);
+    memcpy(BG_BMP_RAM(0), sky, 131072);
+    memcpy(BG_PALETTE, palette, 512);
+    bgSetPriority(bgInit(2, BgType_Bmp8, BgSize_B8_256x256, 8, 0), 0);
+    bgInitSub(3, BgType_Bmp16, BgSize_B16_256x256, 0, 0);
+    glInit();
+    glEnable(GL_TEXTURE_2D | GL_ANTIALIAS);
+    REG_BG0CNT = (REG_BG0CNT & ~3) | 1;
+    glClearColor(0, 0, 0, 0);
+    glClearPolyID(63);
+    glClearDepth(0x7fff);
+    glViewport(0, 0, 255, 191);
+    glMatrixMode(GL_TEXTURE);
+    glLoadIdentity();
+    texture = pinguiniLoad();
+    soundEnable();
+    makeTiles();
+    roadInit();
+    startRace();
+}
+static volatile unsigned frames;
+static void countFrame(void) { frames++; }
+int main(void) {
+    init();
+    int prev = 0;
+    unsigned last = 0;
+    irqSet(IRQ_VBLANK, countFrame);
+    irqEnable(IRQ_VBLANK);
+    while (1) {
+        scanKeys();
+        int keys = keysHeld(), press = keys & ~prev;
+        prev = keys;
+        unsigned now = frames, steps = now - last;
+        last = now;
+        if (!steps)
+            steps = 1;
+        for (unsigned k = 0; k < steps && k < 12; k++) {
+            if (k)
+                press = 0;
+            if ((state == 0 || state == 4) && (press & (KEY_A | KEY_START))) {
+                startRace();
+                timer = 180;
+                state = 1;
+                if (music >= 0)
+                    soundKill(music);
+                music = soundPlaySample(song, SoundFormat_ADPCM, 1120664, 22050, 104, 64, true, 1);
+            } else if (state == 1) {
+                if (!--timer)
+                    state = 2;
+            } else if (state == 2) {
+                if (press & KEY_START) {
+                    state = 3;
+                    if (music >= 0)
+                        soundPause(music);
+                } else {
+                    int before = pos, fruitBefore = score;
+                    advance(keys, press);
+                    if (chime >= 0 && (!flash || flash <= 6)) {
+                        soundKill(chime);
+                        chime = -1;
+                    }
+                    if (score > fruitBefore) {
+                        if (chime >= 0)
+                            soundKill(chime);
+                        chime = soundPlayPSG(DutyCycle_25, 880 + chain * 48, 20, 64);
+                    }
+                    if (before < 2560 * M && pos >= 2560 * M && music >= 0)
+                        soundSetFreq(music, 23400);
+                    if (pos == END)
+                        state = 4;
+                }
+            } else if (state == 3) {
+                if (press & KEY_START) {
+                    state = 2;
+                    if (music >= 0)
+                        soundResume(music);
+                }
+                if (press & KEY_SELECT) {
+                    if (music >= 0)
+                        soundKill(music);
+                    music = -1;
+                    state = 0;
+                    startRace();
+                }
+            }
+            if (state != 2 && chime >= 0) {
+                soundKill(chime);
+                chime = -1;
+            }
+            if (state != 3)
+                clockTick = (clockTick + 1) % 1000000;
+        }
+        drawWorld();
+        ui();
+        swiWaitForVBlank();
+    }
+}
