@@ -2,6 +2,8 @@
 
 **[World 1 · T1 · Paradise Beach](Beach/README.md)** — [grywalny ROM Nintendo DS](Beach/ParadiseBeach.nds)
 
+[Lista zmian](CHANGELOG.md)
+
 ## Pinguini · podgląd modeli
 
 [Demo Nintendo DS](Viewer/Pinguini.nds) · [Model 300](Pinguini/Pinguini300.glb) · [Model 500](Pinguini/Pinguini500.glb) · [Dane i kod](Pinguini/README.md)

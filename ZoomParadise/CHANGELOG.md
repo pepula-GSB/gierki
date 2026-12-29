@@ -1,0 +1,84 @@
+# Changelog · Zoom Paradise
+
+Najnowsza wersja jest na górze. Wszystkie wpisy dotyczą trasy Paradise Beach (World 1 · T1).
+
+## v19 · 2026-12-29
+
+**Naprawiono**
+- Ananasy i skrzynie znowu słychać. Od v16 biblioteka maxmod ucinała efekty zaraz po starcie dźwięku.
+
+**Zmieniono**
+- Muzykę i efekty odtwarza sprzętowo sama konsola, bez maxmod.
+- Muzyka jest wbudowana w program (1,1 MB RAM-u), więc podczas biegu gra nie czyta karty.
+- Pauza wycisza utwór, zamiast go zatrzymywać.
+
+**Do sprawdzenia na DSi:** dźwięk do mety, zapis rekordu po wyłączeniu konsoli, FPS.
+
+## v18 · 2026-12-29
+
+- Rywale driftują na łukach według tych samych zasad co gracz i są wyraźnie szybsi.
+- Nowe progi medali: platyna 2:05, złoto 2:14, srebro 2:25, brąz 2:40.
+- Znany błąd: brak efektów dźwiękowych na DSi. Bez profilu `.ini` milknie też muzyka. Efekty naprawiono w v19.
+
+## v17 · 2026-12-29
+
+- Tło obraca się razem z graczem na pętli.
+- W trakcie driftu można puścić strzałkę i kontrować. Wcześniej kasowało to punkty.
+- Medal jest liczony z czasu przy wczytaniu, więc zmiana progów nie kasuje rekordów.
+- Ukrywanie obiektów poza kadrem i lżejszy HUD. W emulatorze z ok. 36 FPS zrobiło się 48–60.
+
+## v16 · 2026-12-29
+
+- Nowy drift: działa tylko na zakrętach, zależy od prędkości wejścia, a zebrane punkty dają wystrzał. Zderzenie kasuje punkty.
+- Skróty są szybsze od głównej drogi o ok. 2–3 s każdy.
+- Zapis najlepszego czasu i medalu osobno dla każdej postaci.
+- Licznik FPS i wielokątów pod Select.
+- Dane trasy w osobnym pliku, muzyka czytana z karty.
+
+## v15 · 2026-12-29
+
+- Paczka na kartę SD z profilem TWiLight Menu++.
+- ROM z nagłówkiem DS + DSi.
+
+## v14 · 2026-12-29
+
+- Wybór jednej z czterech grywalnych postaci dotykiem lub przyciskami, z podglądem 3D.
+
+## v12–v13 · 2026-12-29
+
+- Animacje w Dolphin Lagoon: Chimps surfuje na desce, Cooleon biegnie po wodzie, a Squirry płynie na ogonie.
+
+## v9–v11 · 2026-12-29
+
+- Nowe sterowanie: A biegnie, jedno naciśnięcie X odpala boost, dół to ślizg, a Y hamuje.
+- Boost wstrzymuje się na szynach i wraca po zeskoku.
+- Pasek naładowania driftu.
+
+## v7–v8 · 2026-12-29
+
+- Modele 3D i animacje Cooleona, Squirry i Chimpsa oraz galeria postaci.
+- Rywale korzystają z ramp, szyn i pól przyspieszenia oraz omijają skrzynie.
+
+## v5–v6 · 2026-12-29
+
+- Wjazd i wyjazd z pętli nie nachodzą na siebie, a trasa skręca przed nią i za nią.
+- Pięć par szyn z przeskokiem między nimi i analogowy prędkościomierz.
+- 6.1: szyna nie zasłania już zawodnika, który pod nią biegnie.
+
+## v4 · 2026-12-29
+
+- Diabelskie młyny, kolejka linowa, mosty, delfiny, wodospady i publiczność.
+
+## v3 · 2026-12-29
+
+- 75 skrzyń do rozbicia, większy zasięg widzenia i zabudowane wybrzeże.
+- Osobny test startu dla DS i DSi.
+
+## v2 · 2026-12-29
+
+- Panorama bez szwu, rampy i szyny z iskrami.
+
+## v1 · 2026-12-29
+
+- Pierwsza grywalna wersja: trasa 3200 m, boosty z ananasów, trzej rywale i zapętlona muzyka.
+- Wcześniej powstały modele Pinguiniego (300 i 500 trójkątów) i demo do ich podglądu.
