@@ -130,6 +130,10 @@ static void tell(int id, int duration) {
 static int crossing(int old, int m) { return old < m * M && pos >= m * M; }
 static void power(int k) { energy = CLAMP(energy + k, 0, 1000); }
 #include "cargo.h"
+static int gridX(int i) {
+    const int grid[] = {-489, -212, 380};
+    return grid[i];
+}
 static void startRace(void) {
     resetCargo();
     destination = hopAge = fromX = fromY = 0;
@@ -142,7 +146,7 @@ static void startRace(void) {
     populate();
     for (int i = 0; i < 3; i++) {
         ai[i] = (3 - i) * M;
-        botX[i] = (i - 1) * 420;
+        botX[i] = gridX(i);
     }
 }
 // Each branch is lane-locked only inside its entrance and exit.
@@ -345,7 +349,9 @@ static void advance(int keys, int press) {
             if (ai[i] >= END)
                 ai[i] = END + 36000 - CLAMP(elapsed, 0, 36000);
         }
-        botX[i] = (i - 1) * width(ai[i] / M) * 58 + sinLerp(elapsed * 48 + i * 9100) / 27;
+        int normal = (i - 1) * width(ai[i] / M) * 58 + sinLerp(elapsed * 48 + i * 9100) / 27;
+        int t = CLAMP(elapsed - 145, 0, 100);
+        botX[i] = gridX(i) + (normal - gridX(i)) * t / 100;
     }
     rank = 1;
     for (int i = 0; i < 3; i++)

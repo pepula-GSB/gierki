@@ -127,7 +127,7 @@ static void speedDial(void) {
         rect(183 - y * 2, 176 + y, 9 + y * 2, 1, y == 0 ? SNOW : YELLOW);
     }
     bar(182, 175, 68, 15, INK);
-    char digits[8];
+    char digits[12];
     snprintf(digits, sizeof digits, "%3d", speed);
     label(187, 175, digits, speed >= 120 ? YELLOW : SNOW, 1);
     label(215, 175, "KM/H", ICE, 1);
@@ -145,11 +145,16 @@ static void ui(void) {
     snprintf(tm, sizeof tm, "%02d:%02d.%02d", cs / 6000, cs / 100 % 60, cs % 100);
     top = 1;
     memset(hud, 0, sizeof hud);
-    if (!state) {
+    if (gallery) {
+        bar(74, 1, 104, 17, INK);
+        center(2, names3[gallery - 1], YELLOW, 1);
+    } else if (!state) {
         bar(13, 7, 226, 32, BLUE);
         center(8, "ZOOM PARADISE", YELLOW, 2);
         bar(46, 156, 160, 20, INK);
         center(159, "A  START RACE", SNOW, 1);
+        bar(64, 175, 124, 16, INK);
+        center(176, "X  VIEW CREW", ICE, 1);
     } else if (state == 3 || state == 4) {
         bar(26, 42, 197, 97, BLUE);
         center(47, state == 4 ? "FINISH" : "PAUSED", YELLOW, 2);
@@ -233,7 +238,13 @@ static void ui(void) {
     pin(ai[1], ROSE);
     pin(ai[2], BROWN);
     pin(pos, ORANGE);
-    if (state == 0 || state == 3) {
+    if (gallery) {
+        rect(3, 27, 249, 125, INK);
+        center(34, "L / R   CHANGE RACER", YELLOW, 1);
+        center(59, "LEFT / RIGHT   ROTATE", SNOW, 1);
+        center(84, "A   RUN / REST", ICE, 1);
+        center(109, "B   BACK", SNOW, 1);
+    } else if (state == 0 || state == 3) {
         label(107, 31, "T1   3200 M", YELLOW, 1);
         const char *help[] = {"A RUN   B JUMP", "Y BOOST X SLIDE", "L DRIFT R TRICK", "PAD STEER",
                               "START PAUSE"};

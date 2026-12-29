@@ -126,34 +126,7 @@ static void pineapple(Fruit f) {
         quad(f.type ? WHITE : GRASS, add(top, -18, -20, 0), add(top, 18, -20, 0),
              add(top, i * 69, 89 - abs(i) * 31, 0), add(top, 0, 12, 0));
 }
-static void rival(int i) {
-    int m = ai[i] / M;
-    if (ai[i] < pos - 75 || ai[i] > pos + 66 * M || m >= 3200)
-        return;
-    int c = i == 0 ? C(22, 31, 1) : i == 1 ? C(25, 8, 2) : C(10, 4, 2);
-    int stripe = i == 0 ? C(19, 5, 31) : i == 1 ? PINK : SUN;
-    int bob = sinLerp(clockTick * 1310 + i * 10700) / 160;
-    V v = place(m, botX[i], abs(bob));
-    oval(add(v, 0, 94, 0), 55, 66, 48, i == 1 ? TEAL : c);
-    oval(add(v, 0, 177, 0), 72, 60, 64, c);
-    box(add(v, 0, 179, 0), 68, 18, 58, stripe);
-    for (int s = -1; s <= 1; s += 2) {
-        oval(add(v, s * 35, 21, bob * s), 35, 23, 51, stripe);
-        panel(WHITE, add(v, s * 35, 6, bob * s + 52), 25, 9);
-        box(add(v, s * 58, 61, -bob * s), 14, 65, 21, c);
-        if (i)
-            box(add(v, s * 64, i == 1 ? 196 : 154, 0), 26, 50, 24, c);
-    }
-    if (!i) {
-        box(add(v, 0, 209, 0), 20, 39, 48, c);
-        box(add(v, 49, 65, 65), 45, 71, 22, GRASS);
-    }
-    if (i == 1) {
-        box(add(v, 0, 41, 0), 68, 36, 49, PINK);
-        oval(add(v, 67, 146, 105), 51, 79, 31, c);
-        jewel(add(v, 43, 203, 105), 46, 36, 30, WHITE);
-    }
-}
+#include "crew.h"
 static void drawWorld(void) {
     int m = pos / M, rem = pos % M;
     Frame f = path[m];
@@ -173,7 +146,7 @@ static void drawWorld(void) {
     int shake = crash > 21 ? (crash - 21) * sinLerp(crash * 10200) / 420 : 0;
     int bank = 0;
     if (m >= 2374 && m < 2670)
-        bank = (path[m+5].yaw - path[m].yaw) * 3 / 4;
+        bank = (path[m + 5].yaw - path[m].yaw) * 3 / 4;
     int cameraTilt = 1190 - steer * 2 + shake;
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
@@ -222,14 +195,16 @@ static void drawWorld(void) {
     for (int k = 0; k < COUNT; k++)
         if (fruit[k].type == 2 && !fruit[k].taken && fruit[k].m >= m - 1 && fruit[k].m < m + 63)
             pineapple(fruit[k]);
-    for (int k = 0; k < 3; k++)
-        rival(k);
+
     for (int j = 0; j < 3; j++)
         if (j != 1 && starts[j] - m < 56 && starts[j] - m > 0) {
             int x = gates[j] * width(starts[j]) * M * 3 / 4;
             field(starts[j] - 5, starts[j] + 1, x - 170, x + 170, 14, PINK);
         }
     glEnd();
+    for (int k = 0; k < 3; k++)
+        rival(k);
+    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE);
     glLoadIdentity();
     glRotateZi(-steer * 15 + bank);
     glRotateXi(cameraTilt);

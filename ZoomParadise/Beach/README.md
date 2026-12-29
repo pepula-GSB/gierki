@@ -2,11 +2,19 @@
 
 [Pobierz ParadiseBeach.nds](ParadiseBeach.nds) i uruchom w emulatorze albo z menu karty obsługującej homebrew. W repozytorium jest też osobne demo modeli. Do wyścigu wystarczy pojedynczy plik ParadiseBeach.nds.
 
-![Przejazd w melonDS DS](screens.png)
+![Rywale w melonDS DS](screens.png)
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v6 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v7 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+
+## Rywale w v7
+
+Cooleon ma zwinięty ogon i fioletowe gogle. Squirry rozpoznasz po puszystym ogonie i różowej spódniczce, a Chimpsa po długich rękach i żółtych goglach. Każda postać ma animację biegu i uproszczoną siatkę wyświetlaną w oddali.
+
+Na ekranie startowym naciśnij X, aby otworzyć galerię. L i R zmieniają postać, lewo i prawo obracają model, A przełącza między biegiem i staniem. B lub X zamyka galerię.
+
+Gotowe dane są w assets. Po zmianie modeli uruchom `python3 tools/crew.py` (wymaga NumPy), a po zmianie tekstur `node tools/crew_uv.js`. Następnie przebuduj grę.
 
 ## Podwójne szyny i prędkościomierz w v6
 
@@ -60,12 +68,12 @@ Trasa zawiera 165 zwykłych, 6 złotych i 3 kryształowe ananasy. Dziesięć kol
 
 ## Stan prototypu
 
-Grywalny jest Pinguini. Trzej rywale korzystają z prostych brył i zaprogramowanego tempa. Dekoracje są uproszczone. Nie ma jeszcze zapisu wyników, wyboru tras ani Sound Test. FINAL RUSH od 2560 m tymczasowo podnosi prędkość odtwarzania i tonację podkładu. Muzyka jest osadzona w ROM-ie w formacie ADPCM.
+Grywalny jest Pinguini. Pozostałą trójką steruje gra według zaprogramowanego tempa. Dekoracje są uproszczone. Nie ma jeszcze zapisu wyników, wyboru tras ani Sound Test. FINAL RUSH od 2560 m tymczasowo podnosi prędkość odtwarzania i tonację podkładu. Muzyka jest osadzona w ROM-ie w formacie ADPCM.
 
 W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i Y 2:24,70. Czas na zegarze gry zakłada 60 kroków na sekundę. Fizyczna konsola nie została przetestowana.
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `91cb4a1bdb8d03bb6ec63e38fcfc7aa121bb7704ab49e10164888ac35ac806d6`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `7b1af4ddc39cab81d93c9e40d10465bfc873dece0fcfec63d8011523d530a932`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

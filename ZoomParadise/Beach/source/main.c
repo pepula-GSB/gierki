@@ -59,6 +59,7 @@ static void init(void) {
     makeTiles();
     loadCoast();
     makeCargo();
+    loadCrew();
     roadInit();
     startRace();
 }
@@ -81,7 +82,26 @@ int main(void) {
         for (unsigned k = 0; k < steps && k < 12; k++) {
             if (k)
                 press = 0;
-            if ((state == 0 || state == 4) && (press & (KEY_A | KEY_START))) {
+            if (!state && gallery) {
+                if (press & (KEY_B | KEY_X))
+                    gallery = 0;
+                else {
+                    if (press & KEY_L)
+                        gallery = (gallery + 1) % 3 + 1;
+                    if (press & KEY_R)
+                        gallery = gallery % 3 + 1;
+                    if (press & KEY_A)
+                        pose = !pose;
+                    turn = (turn + ((keys & KEY_RIGHT)  ? 360
+                                    : (keys & KEY_LEFT) ? -360
+                                                        : 0)) &
+                           32767;
+                }
+            } else if (!state && (press & KEY_X)) {
+                gallery = 1;
+                turn = 0;
+                pose = 0;
+            } else if ((state == 0 || state == 4) && (press & (KEY_A | KEY_START))) {
                 startRace();
                 timer = 180;
                 state = 1;
@@ -137,7 +157,10 @@ int main(void) {
             if (state != 3)
                 clockTick = (clockTick + 1) % 1000000;
         }
-        drawWorld();
+        if (gallery)
+            showroom();
+        else
+            drawWorld();
         ui();
         swiWaitForVBlank();
     }

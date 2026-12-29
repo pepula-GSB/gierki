@@ -14,3 +14,8 @@ raceui: .incbin "assets/raceui.bin"
 .balign 4
 .global festival
 festival: .incbin "assets/festival.bin"
+.balign 4
+.global crewData, crewUV
+crewData: .incbin "assets/crew.bin"
+.balign 4
+crewUV: .incbin "assets/crew_uv.bin"
