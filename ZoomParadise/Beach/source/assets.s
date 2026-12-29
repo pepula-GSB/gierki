@@ -5,3 +5,9 @@ song: .incbin "assets/music.bin"
 sky: .incbin "assets/sky.bin"
 palette: .incbin "assets/palette.bin"
 font: .incbin "assets/font.bin"
+.balign 4
+.global coast
+coast: .incbin "assets/coast.bin"
+.balign 4
+.global raceui
+raceui: .incbin "assets/raceui.bin"

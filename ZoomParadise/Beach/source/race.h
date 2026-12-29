@@ -12,14 +12,51 @@ static const char *names[] = {"RESORT AVENUE", "COCONUT BEACH", "PALM PIER",    
                               "SUNSET CLIFFS", "PARADISE LOOP", "MARINA SPRINT"};
 static const int starts[] = {594, 1096, 2112}, exits[] = {710, 1250, 2240};
 static const int gates[] = {-1, 1, -1};
-static const int pads[] = {180,  369,  807,  995,  1152, 1314, 1744,
-                           2010, 2370, 2405, 2440, 2660, 2920, 3050};
-static const int ramps[] = {1060, 1288, 1590, 1820, 2650, 2860};
+// Coordinates in metres along and across the road. Strip ends at the lip.
+typedef struct {
+    int m, x;
+} Pad;
+typedef struct {
+    int m, x, launch;
+} Ramp;
+typedef struct {
+    int begin, end, x, offset;
+} Rail;
+#define NUM(a) ((int)(sizeof(a) / sizeof((a)[0])))
+static const Pad pads[] = {{23, 0},    {162, -3},  {268, 2},  {365, 0},  {450, 4},   {540, -5},
+                           {747, 0},   {808, 3},   {903, -2}, {994, 0},  {1138, -2}, {1258, 0},
+                           {1350, -1}, {1450, -4}, {1555, 0}, {1720, 2}, {1880, 0},  {2010, 3},
+                           {2060, -2}, {2264, 1},  {2360, 0}, {2400, 0}, {2440, 0},  {2600, 0},
+                           {2778, -3}, {2920, 2},  {3030, 0}, {3140, 0}};
+static const Ramp ramps[] = {{76, 0, 28},   {301, 2, 34},   {483, 4, 30},  {780, 0, 33},
+                             {914, -3, 26}, {1060, 2, 29},  {1288, 0, 34}, {1480, -4, 30},
+                             {1590, 0, 33}, {1786, 2, 31},  {1940, 0, 28}, {2280, 1, 29},
+                             {2650, 0, 43}, {2820, -3, 29}, {3056, 0, 32}};
+static const Rail rails[] = {{90, 140, 0, -3},    {499, 562, 4, 2},    {798, 865, 0, 4},
+                             {1075, 1228, 2, 1},  {1495, 1565, -4, 4}, {1955, 2020, 0, 3},
+                             {2670, 2740, 0, -3}, {2835, 2910, -3, 4}, {3071, 3128, 0, 0}};
+static int lockout, kickFX, railHits, launches, rampY, runPhase, drive, leapTicks;
+static int railX(int i, int at) {
+    const Rail *r = &rails[i];
+    int u = CLAMP(at - r->begin * M, 0, (r->end - r->begin) * M);
+    return r->x * M + r->offset * u * u / ((r->end - r->begin) * M) / (r->end - r->begin);
+}
+static int railY(int i, int at) {
+    const Rail *r = &rails[i];
+    return 132 + sinLerp((at - r->begin * M) * 128 / (r->end - r->begin)) / 56;
+}
+static void impulse(int speed, int duration) {
+    if (velocity < speed)
+        velocity = speed;
+    if (burst < duration)
+        burst = duration;
+    kickFX = 20;
+}
 static const int cps[] = {400, 950, 1850, 2750};
-static const char *msg[] = {"",         "CHECKPOINT", "BAR DASH", "RAIL GRIND", "HIDDEN TUNNEL",
-                            "GOLD +25", "CRYSTAL",    "PERFECT",  "FINAL RUSH", "BOOST PAD",
-                            "SPLASH",   "TRICK",      "10 COMBO", "SLIDE",      "LOOP 360",
-                            "WET SAND"};
+static const char *msg[] = {"",         "CHECKPOINT", "BAR DASH",   "RAIL GRIND", "HIDDEN TUNNEL",
+                            "GOLD +25", "CRYSTAL",    "PERFECT",    "FINAL RUSH", "BOOST PAD",
+                            "SPLASH",   "TRICK",      "10 COMBO",   "SLIDE",      "LOOP 360",
+                            "WET SAND", "TAKE OFF",   "RAIL BOOST", "KICK OFF",   "CLEAN EXIT"};
 typedef struct {
     int m, x, type, taken;
 } Fruit;
@@ -70,7 +107,8 @@ static void startRace(void) {
     pos = lane = velocity = steer = air = vy = elapsed = score = crystals = gold = chain = drift =
         boost = stunt = flash = 0;
     cut = rail = notice = noticeTTL = section = checkpoint = slow = burst = surf = 0;
-    energy = 250;
+    lockout = kickFX = railHits = launches = rampY = runPhase = drive = leapTicks = 0;
+    energy = 300;
     rank = 4;
     populate();
     for (int i = 0; i < 3; i++) {
@@ -92,21 +130,65 @@ static void advance(int keys, int press) {
         burst--;
     int loop = m >= 2470 && m < 2580;
     int dir = !!(keys & KEY_RIGHT) - !!(keys & KEY_LEFT);
-    if (press & KEY_B && !air && !loop && !rail) {
-        vy = 25;
+    if (lockout)
+        lockout--;
+    if (kickFX)
+        kickFX--;
+    if (rail && (press & KEY_B)) {
+
+        rail = 0;
+        lockout = 27;
+        vy = 27;
+        impulse(89, 46);
+        tell(18, 28);
+    }
+    if ((press & KEY_B) && !air && !vy && !loop && !rail) {
+        vy = 24;
+        air = rampY;
         stunt = 0;
     }
-    if (air && (press & KEY_R) && !stunt) {
+    if (air && (press & KEY_R) && !stunt && !rail) {
         stunt = 1;
+        leapTicks = 0;
         tell(11, 26);
     }
-    if (air || vy) {
+    if (stunt)
+        leapTicks++;
+    if (rail) {
+        lane = railX(rail - 1, pos);
+        air = railY(rail - 1, pos);
+        steer = 0;
+        if (elapsed % 5 == 0)
+            power(2);
+    } else if (air || vy) {
+        int prevY = air;
         air += vy;
         vy--;
+        if (vy < 0 && !lockout && !cut) {
+            for (int j = 0; j < NUM(rails); j++) {
+                const Rail *r = &rails[j];
+                if (pos < r->begin * M || pos >= r->end * M)
+                    continue;
+                int y = railY(j, pos);
+                if (prevY >= y - 3 && air <= y && abs(lane - railX(j, pos)) <= 188) {
+                    rail = j + 1;
+                    railHits++;
+                    lane = railX(j, pos);
+                    air = y;
+                    vy = steer = 0;
+                    power(stunt ? 210 : 110);
+                    stunt = 0;
+                    impulse(84, 39);
+                    tell(17, 44);
+                    break;
+                }
+            }
+        }
         if (air <= 0) {
             air = vy = 0;
             if (stunt) {
                 power(130);
+                impulse(72, 35);
                 tell(7, 38);
             }
             stunt = 0;
@@ -127,6 +209,8 @@ static void advance(int keys, int press) {
         steer = 0;
     if (velocity < 8)
         steer = 0;
+    if (rail)
+        steer = 0;
     lane += steer;
     lane = CLAMP(lane, -w + 65, w - 65);
     if (cut) {
@@ -136,10 +220,13 @@ static void advance(int keys, int press) {
         } else
             lane = gates[i] * w * 3 / 4;
     }
-    boost = (keys & KEY_Y) && energy > 0 && velocity > 10;
+    int oldBoost = boost;
+    boost = (keys & KEY_Y) && energy > 0 && velocity > 10 && !rail;
+    if (boost && !oldBoost)
+        kickFX = 12;
     if (boost)
         power(-4);
-    int target = keys & KEY_A ? 45 : 0;
+    int target = keys & KEY_A ? 40 : 0;
     if (surf && m >= 1400 && m < 1850)
         target += 9;
     else if (m >= 1400 && m < 1850 && !air)
@@ -157,33 +244,54 @@ static void advance(int keys, int press) {
     if (cut)
         target += 26 + 8 * (cut - 1);
     if (boost)
-        target += 23;
+        target += 32;
     if (burst)
-        target += 16;
+        target += 30;
+    if (rail)
+        target = 86;
     if (loop && target < 40)
         target = 40;
     if (slow && !air)
         target /= 2;
     if (m >= 590 && m <= 600 && lane < -w / 2 && !air && !cut)
         target /= 2;
-    if (keys & KEY_DOWN)
+    if ((keys & KEY_DOWN) && !rail)
         target = velocity > 8 ? 8 : 0;
-    if (!(keys & KEY_A) && !loop && !cut && !burst && !boost)
+    if (!(keys & KEY_A) && !rail && !loop && !cut && !burst && !boost)
         target = 0;
-    target = CLAMP(target, 0, 87);
-    if (velocity < target)
-        velocity += ((boost || burst || cut) ? 2 : 1);
-    else if (velocity > target)
-        velocity--;
+    target = CLAMP(target, 0, 94);
+    if (velocity < target) {
+        int acc = boost || burst || cut || rail ? 4 : 2;
+        velocity += CLAMP(target - velocity, 0, acc);
+    } else if (velocity > target && (!air || rail || elapsed % 3 == 0)) {
+        int drag = (keys & KEY_DOWN) ? 5 : 1;
+        velocity -= CLAMP(velocity - target, 0, drag);
+    }
+    drive += (velocity - drive) / 5;
+    runPhase = (runPhase + velocity * 3) % 3072;
     pos += velocity;
+    // Snap to the new sample before rendering, even during braking or steering.
+    if (rail) {
+        int j = rail - 1;
+        int end = rails[j].end * M;
+        lane = railX(j, pos);
+        air = railY(j, pos > end ? end : pos);
+        if (pos >= end) {
+            rail = 0;
+            lockout = 27;
+            vy = 9;
+            impulse(81, 32);
+            tell(19, 28);
+        }
+    }
     for (int i = 0; i < 3; i++) {
-        if (crossing(old, starts[i]) && lane * gates[i] > w / 2 && (i != 0 || air > 32)) {
+        if (i != 1 && crossing(old, starts[i]) && lane * gates[i] > w / 2 && (i != 0 || air > 32)) {
             cut = i + 1;
-            rail = i == 1;
+
             tell(2 + i, 64);
             power(80);
         }
-        int speed = 46 - i + ((elapsed / 140 + i * 5) % 7) - 3;
+        int speed = 47 - i + ((elapsed / 140 + i * 5) % 7) - 3;
         if (ai[i] < END) {
             ai[i] += elapsed < 44 ? elapsed : speed;
             if (ai[i] >= END)
@@ -221,14 +329,27 @@ static void advance(int keys, int press) {
         } else if (!f->type)
             chain = 0;
     }
-    for (int i = 0; i < 14; i++)
-        if (crossing(old, pads[i]) && abs(lane) < 360 && !air) {
-            burst = 47;
-            tell(9, 25);
+    for (int i = 0; i < NUM(pads); i++)
+        if (crossing(old, pads[i].m) && abs(lane - pads[i].x * M) < 322 && !air) {
+            impulse(78, 56);
+            tell(9, 24);
         }
-    for (int i = 0; i < 6; i++)
-        if (crossing(old, ramps[i]) && !air && abs(lane) < 380)
-            vy = i == 4 ? 46 : 32;
+    rampY = 0;
+    for (int i = 0; i < NUM(ramps); i++) {
+        const Ramp *r = &ramps[i];
+        if (air || vy || abs(lane - r->x * M) > 326)
+            continue;
+        if (pos >= (r->m - 9) * M && pos < r->m * M)
+            rampY = (pos - (r->m - 9) * M) / 6;
+        if (crossing(old, r->m)) {
+            air = 192;
+            vy = r->launch;
+            stunt = 0;
+            launches++;
+            impulse(65, 24);
+            tell(16, 26);
+        }
+    }
     if (crossing(old, 1298) && !air) {
         slow = 70;
         tell(10, 32);

@@ -83,27 +83,6 @@ static void box(V v, int w, int h, int d, int col) {
     quad(col, A, B, D, E);
     quad(col, e, E, D, c);
 }
-static void palm(V v, int id) {
-    int h = 780 + (id % 5) * 68;
-    V u = add(v, 90, h, 0);
-    quad(C(17, 9, 4), add(v, -44, -100, 0), add(v, 44, -100, 0), add(u, 22, 0, 0),
-         add(u, -22, 0, 0));
-    for (int i = 0; i < 7; i++) {
-        int a = i * 4681 + id * 71 + sinLerp(clockTick * 105) / 13;
-        int x = mul(455, cosLerp(a)), z = mul(455, sinLerp(a));
-        V p = add(u, x / 2, 120, z / 2);
-        quad(i % 2 ? GRASS : C(1, 17, 6), u, add(p, z / 5, 0, -x / 5), add(u, x, -94, z),
-             add(p, -z / 5, 0, x / 5));
-    }
-}
-static void hotel(V v) {
-    box(v, 640, 1230, 750, WHITE);
-    box(add(v, 0, 1230, 0), 689, 128, 790, RED);
-    for (int j = 0; j < 4; j++) {
-        box(add(v, 0, 148 + j * 258, 0), 645, 130, 760, C(2, 15, 25));
-        box(add(v, 0, 122 + j * 258, 0), 675, 31, 780, C(27, 30, 31));
-    }
-}
 static void arch(int m, int col) {
     int w = width(m) * M;
     for (int s = -1; s <= 1; s += 2)
@@ -165,42 +144,8 @@ static void scenery(int m) {
     if (m > 3199)
         return;
     int w = width(m) * M;
-    if (m < 950 || m >= 2750) {
-        if (!(m % 16))
-            palm(place(m, -w - 135, 0), m);
-        if (m % 32 == 8 && (m < 400 || m > 2750))
-            palm(place(m, w + 144, 0), m + 1);
-        if (m % 48 == 0 && (m < 465 || m > 2750))
-            hotel(place(m, -w - 1140, -100));
-        if (m >= 400 && m < 950 && m % 24 == 0) {
-            V v = place(m, w + 227, 0);
-            panel(WHITE, v, 10, 267);
-            for (int i = -2; i <= 2; i++)
-                panel(i % 2 ? WHITE : PINK, add(v, i * 77, 260 - abs(i) * 31, 0), 39, 50);
-        }
-        if (m >= 2750 && m % 32 == 0) {
-            V v = place(m, w + 1200, -40);
-            box(v, 360, 154, 180, WHITE);
-            panel(NAVY, v, 10, 1040);
-            quad(WHITE, add(v, 0, 980, 0), add(v, -333, 215, 0), add(v, -5, 215, 0),
-                 add(v, 0, 980, 0));
-            panel(RED, add(v, 80, 926, 0), 81, 85);
-        }
-    }
-    if (m >= 1400 && m < 1850 && m % 16 == 0) {
-        int s = m % 32 ? 1 : -1;
-        V v = place(m, s * (w + 494), -86);
-        box(v, 530, 115, 502, C(31, 26, 14));
-        palm(v, m);
-        if (m % 48 == 0) {
-            box(v, 184, 625, 133, C(19, 13, 8));
-            panel(NAVY, add(v, 0, 411, 142), 152, 61);
-            box(add(v, 0, 247, 151), 48, 216, 54, C(23, 16, 11));
-            panel(NAVY, add(v, 0, 143, 142), 110, 32);
-        }
-    }
-    if (m >= 1850 && m < 2350 && m % 16 == 0)
-        palm(place(m, -w - 220, 832), m);
+    if (m >= 1400 && m < 1850 && m % 16 == 0)
+        box(place(m, (m % 32 ? 1 : -1) * (w + 494), -86), 530, 115, 502, C(31, 26, 14));
     if (m % 24 == 0 && m >= 950 && m < 1400) {
         V v = place(m, w + 95, 0);
         panel(WHITE, v, 11, 492);
@@ -215,6 +160,7 @@ static void scenery(int m) {
     }
 }
 #include "detail.h"
+#include "coast.h"
 static void pineapple(Fruit f) {
     int h = 112 + sinLerp(clockTick * 340 + f.m * 117) / 160;
     V v = place(f.m, f.x, h);
@@ -269,17 +215,21 @@ static void drawWorld(void) {
     if (m >= 2470 && m < 2580)
         pitch += rem * 298 / M;
     int yaw = f.yaw;
-    bgSetScroll(skyId, (215 - yaw / 49 + m / 7 + 512) % 512,
-                47 + CLAMP((pitch > 16384 ? pitch - 32768 : pitch) / 110, -25, 14));
-    bgUpdate();
+    int tilt = (pitch > 16384 ? pitch - 32768 : pitch);
+    horizon(373 - yaw / 34 + m / 6, 62 + CLAMP(tilt / 95, -32, 2) - air / 64);
+    int height = air + rampY;
+    int cameraY = 325 + height * 4 / 5;
+    int cameraZ = 478 + drive / 2;
+    int cameraTilt = 1490 - steer * 2;
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
-    int fr = boost || burst ? 81 : 72;
+    int fr = 66 + drive / 5 + kickFX / 3;
     glFrustumf32(-fr, fr, -fr * 3 / 4, fr * 3 / 4, 80, 15500);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    glRotateXi(1350);
-    glTranslatef32(-lane, -360 - air * 2 / 3, -635);
+    glRotateZi(-steer * 15);
+    glRotateXi(cameraTilt);
+    glTranslatef32(-lane, -cameraY, -cameraZ);
     glRotateXi(-pitch);
     glRotateYi(-yaw);
     glBindTexture(0, 0);
@@ -291,6 +241,7 @@ static void drawWorld(void) {
     int lo = m < 8 ? 0 : (m - 8) & ~3;
     glEnd();
     surface(lo, m);
+    decorate(m, lo);
     glBegin(GL_QUADS);
     extras(m);
     for (int k = lo; k < m + 100;) {
@@ -307,60 +258,65 @@ static void drawWorld(void) {
         arch(0, RED);
     if (m > 3090)
         arch(3200, SUN);
-    for (int i = 0; i < 14; i++) {
-        int k = pads[i];
-        if (k < m - 6 || k > m + 90)
-            continue;
-        field(k, k + 5, -339, 339, 12, OCEAN);
-        for (int j = 0; j < 2; j++)
-            for (int s = -1; s <= 1; s += 2) {
-                int l = k + 2 * j;
-                quad(WHITE, place(l, 240 * s, 18), place(l + 1, 0, 18), place(l + 2, 0, 18),
-                     place(l + 1, 240 * s, 18));
-            }
-    }
-    for (int i = 0; i < 6; i++) {
-        int k = ramps[i];
-        if (k < m - 6 || k > m + 84)
-            continue;
-        field(k - 4, k, -380, 380, 11, RED);
-        field(k - 2, k - 1, -330, 330, 16, SUN);
-    }
+    obstacles(m);
     for (int k = 0; k < COUNT; k++)
-        if (!fruit[k].taken && fruit[k].m >= m - 1 && fruit[k].m < m + 63)
+        if (fruit[k].type == 2 && !fruit[k].taken && fruit[k].m >= m - 1 && fruit[k].m < m + 63)
             pineapple(fruit[k]);
     for (int k = 0; k < 3; k++)
         rival(k);
     for (int j = 0; j < 3; j++)
-        if (starts[j] - m < 56 && starts[j] - m > 0) {
+        if (j != 1 && starts[j] - m < 56 && starts[j] - m > 0) {
             int x = gates[j] * width(starts[j]) * M * 3 / 4;
             field(starts[j] - 5, starts[j] + 1, x - 170, x + 170, 14, PINK);
         }
-    if (m > 1040 && m < 1257)
-        for (int k = 1096; k < 1250; k += 4)
-            if (k > m - 9 && k < m + 56)
-                quad(SUN, place(k, 480, 0), place(k, 480, 80), place(k + 4, 480, 80),
-                     place(k + 4, 480, 0));
     glEnd();
     glLoadIdentity();
-    glRotateXi(1350);
-    glTranslatef32(0, -360 - air * 2 / 3, -635);
+    glRotateZi(-steer * 15);
+    glRotateXi(cameraTilt);
+    glTranslatef32(0, -cameraY, -cameraZ);
     glBegin(GL_QUADS);
     quad(C(8, 10, 14), (V){-86, 7, 48}, (V){86, 7, 48}, (V){68, 7, -54}, (V){-68, 7, -54});
-    if (boost || burst)
-        for (int i = 0; i < 10; i++) {
-            int x = (i % 2 ? -1 : 1) * (50 + i * 7), z = (clockTick * 48 + i * 117) % 490;
-            quad(i % 3 ? TEAL : WHITE, (V){x, air + 31, z}, (V){x + 8, air + 32, z},
-                 (V){x + 7, air + 34, z + 110}, (V){x, air + 34, z + 110});
+    if (rail) {
+        // Hot sparks fan out from the contact point. A wider spray marks touchdown.
+        int hit = kickFX > 9;
+        for (int i = 0; i < (hit ? 32 : 19); i++) {
+            int t = (clockTick * (7 + i % 5) + i * 37) % 120;
+            int sign = i & 1 ? 1 : -1;
+            int x = sign * (14 + t * (4 + i % 7 + hit * 5) / 8);
+            int y = height + 6 + t * (120 - t) * (1 + i % 5 + hit * 3) / 160;
+            int z = 12 + t * 3 / 2;
+            int w = 5 + (120 - t) / 28;
+            int c = t < 35 ? WHITE : t < 73 ? SUN : C(31, 10, 0);
+            V h = {x, y, z}, tail = {x + sign * (9 + i % 12), y + 9 - t / 6, z + 29};
+            quad(c, add(h, -w, 0, 0), add(h, w, 0, 0), add(tail, 1, 0, 0), add(tail, -1, 0, 0));
+            if (t < 50 && i % 3 == 0)
+                quad(WHITE, add(h, -13, 0, 0), add(h, 0, 4, 0), add(h, 13, 0, 0), add(h, 0, -4, 0));
+        }
+    } else if (velocity > 9)
+        for (int i = 0; i < (drive > 53 ? 16 : 7); i++) {
+            int q = (clockTick * (4 + velocity / 12) + i * 31) % 120;
+            int x = (i % 2 ? -1 : 1) * (39 + q * (i % 4 + 1) / 4), z = 30 + q * 2;
+            int y = height + 14 + (q * (120 - q) / 120) * (1 + i % 3);
+            int c = drive > 56              ? (i % 2 ? TEAL : WHITE)
+                    : m >= 1400 && m < 1850 ? WHITE
+                                            : C(31, 26, 16);
+            if (air && drive < 54)
+                continue;
+            int r = velocity > 55 ? 6 : 4;
+            quad(c, (V){x - r, y, z}, (V){x + r, y, z}, (V){x + r, y + 8, z + 10},
+                 (V){x - r, y + 8, z + 10});
         }
     glEnd();
-    glTranslatef32(0, air + (rail ? 80 : 0) + (surf ? 85 : 0), 0);
-    glRotateYi(16384 - steer * 54 + (stunt ? elapsed * 785 : 0));
+    glTranslatef32(0, height + (surf ? 85 : 0), 0);
+    glRotateYi(16384 - steer * 54 +
+               (stunt ? (leapTicks < 30 ? leapTicks * 1092 : 0) : (rail ? 4100 : 0)));
     glRotateZi(steer * 59);
+    if (!surf && !rail)
+        glRotateXi(drive * 10);
     if (surf)
         glRotateXi(7700);
     glScalef32(128, 128, 128);
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_BACK);
-    pinguiniDraw(texture, 1, velocity && !surf ? (clockTick / 2) % 12 : -1);
+    pinguiniDraw(texture, 1, velocity && !surf && !rail ? runPhase / 256 : -1);
     glFlush(0);
 }

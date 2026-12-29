@@ -20,7 +20,6 @@ static void init(void) {
     skyId = bgInit(3, BgType_Bmp8, BgSize_B8_512x256, 0, 0);
     bgWrapOn(skyId);
     bgSetPriority(skyId, 3);
-    memcpy(BG_BMP_RAM(0), sky, 131072);
     memcpy(BG_PALETTE, palette, 512);
     bgSetPriority(bgInit(2, BgType_Bmp8, BgSize_B8_256x256, 8, 0), 0);
     bgInitSub(3, BgType_Bmp16, BgSize_B16_256x256, 0, 0);
@@ -36,6 +35,7 @@ static void init(void) {
     texture = pinguiniLoad();
     soundEnable();
     makeTiles();
+    loadCoast();
     roadInit();
     startRace();
 }

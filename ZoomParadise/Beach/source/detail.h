@@ -132,15 +132,6 @@ static void extras(int m) {
         panel(WHITE, add(a, -1170, 0, 0), 512, 193);
         panel(RED, add(a, -1170, 53, 20), 490, 87);
     }
-    if (m < 95) {
-        for (int j = 0; j < 4; j++)
-            for (int i = 0; i < 8; i++) {
-                V v = place(12 + i * 4, (j % 2 ? 1 : -1) * (1410 + j * 110), j * 52);
-                panel((j + i) % 2 ? RED : OCEAN, v, 92, 180);
-                panel((j + i) % 3 ? SUN : PINK,
-                      add(v, 0, 166 + sinLerp(clockTick * 370 + i * 300) / 125, 0), 65, 121);
-            }
-    }
     if (m > 1300 && m < 1800) {
         int wave = clockTick % 135;
         V a = place(m + 25, 1800 - 19 * wave, 78 + wave * (135 - wave) / 7);
@@ -168,7 +159,7 @@ static void extras(int m) {
     }
     for (int i = 0; i < 3; i++) {
         int k = starts[i];
-        if (k < m || k > m + 70)
+        if (i == 1 || k < m || k > m + 70)
             continue;
         int x = gates[i] * width(k) * M * 3 / 4;
         for (int j = 0; j < 3; j++) {

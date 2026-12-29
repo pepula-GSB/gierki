@@ -20,7 +20,13 @@ static void rect(int x, int y, int w, int h, int c) {
 static void bar(int x, int y, int w, int h, int c) {
     for (int k = 0; k < h; k++) {
         int l = x + (h - k) / 5;
-        rect(l, y + k, w, 1, k == 0 ? SNOW : k == h - 1 ? INK : c);
+        rect(l, y + k, w, 1,
+             k == 0                 ? SNOW
+             : k == h - 1           ? ICE
+             : k == 1               ? SKY
+             : k < 5 && c == INK    ? BLUE
+             : k < 5 && c == ORANGE ? YELLOW
+                                    : c);
     }
 }
 static void label(int x, int y, const char *s, int c, int scale) {
@@ -44,8 +50,14 @@ static void center(int y, const char *s, int c, int scale) {
     label(x + 1, y + 1, s, INK, scale);
     label(x, y, s, c, scale);
 }
-static int routeX(int m) { return 51 + sinLerp(m * 24) / 175 + sinLerp(m * 40) / 410; }
-static int routeY(int m) { return 141 - m * 104 / 3200; }
+extern const u16 raceui[];
+static int routeX(int m) {
+    // Measured centre line on the illustrated course map, from beach to flag.
+    static const int xs[] = {34, 32, 32, 36, 41, 49, 60, 65, 63, 56, 52, 55, 64, 71, 72};
+    int u = m * 14 / 3200;
+    return 7 + xs[u] + (u == 14 ? 0 : (xs[u + 1] - xs[u]) * (m * 14 % 3200) / 3200);
+}
+static int routeY(int m) { return 139 - m * 93 / 3200; }
 static void pin(int d, int c) {
     if (d > END)
         d = END;
@@ -101,9 +113,19 @@ static void ui(void) {
         rect(12, 172, 4, 4, LIME);
         snprintf(buf, sizeof buf, "X%03d", score);
         label(21, 172, buf, SNOW, 1);
-        bar(180, 170, 70, 18, BLUE);
+        bar(180, 170, 70, 18, drive > 65 ? ORANGE : BLUE);
         snprintf(buf, sizeof buf, "%3d KM/H", velocity * 27 / 16);
         label(184, 172, buf, YELLOW, 1);
+        if (state == 2 && (kickFX > 0 || drive >= 79)) {
+            for (int i = 0; i < 12; i++) {
+                int dist = 92 + (i * 19 + clockTick * 3) % 38, side = i % 2 ? 1 : -1;
+                int slope = ((i * 43) % 109) - 38;
+                for (int j = 0; j < (kickFX ? 21 : 11); j++) {
+                    int u = dist + j;
+                    dot(128 + side * u, 77 + slope * u / 100, j < 6 ? ICE : SNOW);
+                }
+            }
+        }
         if (flash)
             for (int i = 0; i < 5; i++) {
                 int x = 128 + (sinLerp(i * 6554) * (20 + 13 - flash) >> 12),
@@ -116,8 +138,12 @@ static void ui(void) {
             center(64, buf, YELLOW, 2);
         } else if (elapsed < 35)
             center(46, "GO", YELLOW, 2);
-        else if (noticeTTL)
-            center(23, msg[notice], YELLOW, 1);
+        else if (rail || noticeTTL) {
+            const char *what = rail ? msg[17] : msg[notice];
+            int l = strlen(what) * 8;
+            bar(119 - l / 2, 23, l + 14, 17, INK);
+            center(24, what, YELLOW, 1);
+        }
     }
     top = 0;
     for (int y = 0; y < 192; y++) {
@@ -133,16 +159,8 @@ static void ui(void) {
     snprintf(buf, sizeof buf, "%d M", 3200 - pos / M);
     label(189, 6, buf, ICE, 1);
     rect(5, 28, 95, 122, INK);
-    rect(7, 30, 91, 118, AQUA);
-    for (int j = 0; j < 3; j++)
-        for (int y = 0; y <= 104; y++) {
-            int x = routeX(y * 3200 / 104), w = j == 0 ? 14 : j == 1 ? 4 : 2;
-            rect(x - w, 141 - y, w * 2 + 1, 2, j == 0 ? LIME : j == 1 ? INK : SNOW);
-        }
-    for (int j = 0; j < 4; j++)
-        rect(routeX(cps[j]) - 3, routeY(cps[j]), 7, 2, YELLOW);
-    for (int k = 0; k < 8; k++)
-        rect(routeX(3200) - 5 + (k % 4) * 3, 31 + 3 * (k / 4), 3, 3, (k + k / 4) % 2 ? INK : SNOW);
+    for (int y = 0; y < 118; y++)
+        memcpy(screen + (30 + y) * 256 + 7, raceui + 4 * 570 + y * 91, 182);
     pin(ai[0], LIME);
     pin(ai[1], ROSE);
     pin(ai[2], BROWN);
@@ -162,8 +180,10 @@ static void ui(void) {
                 if (d[j] > d[k])
                     k = j;
             bar(105, 29 + i * 23, 140, 21, k == 3 ? ORANGE : INK);
-            snprintf(buf, sizeof buf, "%d  %s", i + 1, racers[k]);
-            label(115, 32 + 23 * i, buf, SNOW, 1);
+            snprintf(buf, sizeof buf, "%d     %s", i + 1, racers[k]);
+            for (int y = 0; y < 19; y++)
+                memcpy(screen + (30 + i * 23 + y) * 256 + 127, raceui + k * 570 + y * 30, 60);
+            label(113, 32 + 23 * i, buf, SNOW, 1);
             d[k] = -1;
         }
         label(106, 121, names[section], YELLOW, 1);
