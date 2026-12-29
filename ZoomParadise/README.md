@@ -15,3 +15,10 @@ Wczytaj Pinguini.nds w melonDS DS. Ten test wyświetla postać bez trasy. Po lew
 | Krzyżak | Obrót i pochylenie |
 
 Do ponownego zbudowania dema uruchom `make` w katalogu Viewer ze skonfigurowanym BlocksDS 2.1.0. Plik w repozytorium zbudowano bezpośrednio przez GCC ARM i ndstool, z dopełnieniem ROM-u do 256 KiB. SHA-256 testowanego ROM-u to `1316689e4ad384dc7a58a08932c6d17b947c50c45c4b797e20e479b7b0602dae`.
+
+## Obowiązkowe funkcje gry
+
+### Muzyka
+
+- [ ] **FINAL RUSH** — na każdej trasie po pokonaniu 80% dystansu muzyka płynnie przechodzi w bardziej energetyczną wersję utworu. Gra ona aż do mety.
+- [ ] **Sound Test** — po odblokowaniu tej opcji w menu gracz może wybrać i odsłuchać każdy utwór z gry. Podczas odtwarzania na ekranie obraca się płyta CD w stylistyce Y2K.
