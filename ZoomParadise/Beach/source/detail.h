@@ -59,9 +59,31 @@ static void makeTiles(void) {
                 }
                 pixels[y * 64 + x] = c | BIT(15);
             }
-        DC_FlushRange(pixels, sizeof pixels);
-        glTexImage2D(0, 0, GL_RGBA, TEXTURE_SIZE_64, TEXTURE_SIZE_64, 0,
-                     GL_TEXTURE_WRAP_S | GL_TEXTURE_WRAP_T, pixels);
+        // Every road pattern uses under 16 colours. Pack two pixels per byte
+        // in place, freeing 42 KiB of bank A for the landmark textures.
+        u16 pal[16] __attribute__((aligned(4))) = {0};
+        unsigned used = 0;
+        u8 *indices = (u8 *)pixels;
+        for (int i = 0; i < 4096; i++) {
+            unsigned index = 0;
+            while (index < used && pal[index] != pixels[i])
+                index++;
+            if (index == used) {
+                if (used == 16)
+                    index = 0;
+                else
+                    pal[used++] = pixels[i];
+            }
+            if (i & 1)
+                indices[i / 2] |= index << 4;
+            else
+                indices[i / 2] = index;
+        }
+        DC_FlushRange(indices, 2048);
+        DC_FlushRange(pal, sizeof pal);
+        glTexImage2D(0, 0, GL_RGB16, TEXTURE_SIZE_64, TEXTURE_SIZE_64, 0,
+                     GL_TEXTURE_WRAP_S | GL_TEXTURE_WRAP_T, indices);
+        glColorTableEXT(0, 0, 16, 0, 0, pal);
     }
 }
 static int surface(int lo, int m) {
@@ -135,7 +157,7 @@ static void extras(int m) {
         panel(WHITE, add(a, -1170, 0, 0), 512, 193);
         panel(RED, add(a, -1170, 53, 20), 490, 87);
     }
-    if (m > 1300 && m < 1800) {
+    if (m > 1300 && m < 1400) {
         int wave = clockTick % 135;
         V a = place(m + 25, 1800 - 19 * wave, 78 + wave * (135 - wave) / 7);
         oval(a, 190, 66, 79, C(9, 14, 23));

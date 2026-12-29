@@ -1,12 +1,12 @@
 // Feed a 512px hardware scroll window from the 1024px sky in 64px strips.
 // Four visible strips, up to two partial strips, one guard strip per side.
-extern const unsigned char sky[], coast[];
-static int props[9], strip[8];
+extern const unsigned char sky[], coast[], festival[];
+static int props[18], strip[8];
 static void loadCoast(void) {
     for (int i = 0; i < 8; i++)
         strip[i] = -1;
-    for (int k = 0; k < 9; k++) {
-        const unsigned char *p = coast + 4608 * k;
+    for (int k = 0; k < 18; k++) {
+        const unsigned char *p = (k < 9 ? coast : festival) + 4608 * (k % 9);
         glGenTextures(1, &props[k]);
         glBindTexture(0, props[k]);
         glTexImage2D(0, 0, GL_RGB256, TEXTURE_SIZE_64, TEXTURE_SIZE_64, 0,
@@ -50,13 +50,13 @@ static void decorate(int m, int lo) {
                 prop(2, k, -w - 1180, -58, 1420, 2000, k % 96 > 40, WHITE);
             if (k % 16 == 8)
                 prop(0, k, -w - 126, -24, 650, 1410 + k % 241, 0, WHITE);
-            if (k % 8 == 4)
+            if (k % 8 == 4 && k > 32 && k < 3152)
                 prop(1, k, -w + 12, -22, 405, 316, k % 16 < 8, WHITE);
             if (k % 24 == 0 && k < 950)
                 prop(3, k, w + 160, -18, 255, 360, 1, WHITE);
             if (k % 36 == 0 && k >= 2750)
                 prop(7, k, w + 1320, -62 - path[k].p.y, 670, 1370, 1, WHITE);
-            if (k % 32 == 20 && k < 400)
+            if (k % 32 == 20 && k < 400 && (k < 100 || k > 152))
                 prop(0, k, w + 180, -20, 527, 1300, 1, WHITE);
             if (k % 48 == 28 && k > 375 && k < 930)
                 prop(8, k, -w - 502, 0, 645, 786, 0, WHITE);

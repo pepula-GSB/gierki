@@ -11,3 +11,6 @@ coast: .incbin "assets/coast.bin"
 .balign 4
 .global raceui
 raceui: .incbin "assets/raceui.bin"
+.balign 4
+.global festival
+festival: .incbin "assets/festival.bin"

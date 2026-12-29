@@ -182,6 +182,7 @@ static void scenery(int m) {
 #include "detail.h"
 #include "coast.h"
 #include "scenery.h"
+#include "festival.h"
 static void pineapple(Fruit f) {
     int h = 112 + sinLerp(clockTick * 340 + f.m * 117) / 160;
     V v = place(f.m, f.x, h);
@@ -239,12 +240,12 @@ static void drawWorld(void) {
     if (m < 2469 || m >= 2580)
         pitch += (path[m + 1].pitch - f.pitch) * rem / M;
     int tilt = (pitch > 16384 ? pitch - 32768 : pitch);
-    horizon(373 - yaw / 34 + m / 6, 62 + CLAMP(tilt / 95, -32, 2) - air / 64);
+    horizon(373 - yaw / 34 + m / 6, 49 + CLAMP(tilt / 95, -32, 2) - air / 64);
     int height = air + rampY;
-    int cameraY = 352 + height * 4 / 5;
+    int cameraY = 324 + height * 4 / 5;
     int cameraZ = 478 + drive / 2;
     int shake = crash > 21 ? (crash - 21) * sinLerp(crash * 10200) / 420 : 0;
-    int cameraTilt = 1640 - steer * 2 + shake;
+    int cameraTilt = 1190 - steer * 2 + shake;
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
     int fr = 66 + drive / 5 + kickFX / 3;
@@ -267,6 +268,7 @@ static void drawWorld(void) {
     int farStart = surface(lo, m);
     cargoDraw(m);
     backdrop(m, lo);
+    festivalDraw(m, lo);
     decorate(m, lo);
     oceanAndCliff(lo, m);
     glBegin(GL_QUADS);

@@ -6,7 +6,13 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v3 sprawdzono w emulatorze.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersja v4 ukończyła przejazd w melonDS DS w 2:23,53.
+
+## Otoczenie w v4
+
+Na promenadzie i w marinie obracają się diabelskie młyny. Nad plażą wiszą kolorowe żagle. Pomost prowadzi przez dwa mosty z podwieszonymi linami. Nad trasą kursują wagoniki, w lagunie wyskakują delfiny, a przy klifach płyną kaskady. Kolorowe łuki wyznaczają wjazd i wyjazd z pętli. Przy starcie i mecie kibicują zwierzaki.
+
+Siedem tekstur nawierzchni korzysta z osobnych palet po 16 kolorów. Dzięki temu dziewięć nowych ilustracji mieści się w tym samym banku pamięci tekstur.
 
 ## Sterowanie
 
@@ -53,6 +59,6 @@ W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i Y 2
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `cb8af6d4d82e1c563cd99e91721f3183b0c0c63cd306b44fd04c0b78e694d999`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `07df57203ecc60cd345f731e3ec2989553f527a5a101b4081ecba2c34543378a`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.
