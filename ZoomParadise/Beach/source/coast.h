@@ -139,10 +139,14 @@ static void obstacles(int m) {
         int tint = j >= ALT_RAIL ? PINK : SUN;
         if (m + 99 < from || m - 8 > end)
             continue;
-        for (int a = from; a < end && a < m + 96; a += 4) {
+        // Clip the near end only while running directly below a rail.
+        int hide = !rail && !destination && air < 120 && abs(lane - railX(j, pos)) < 175;
+        for (int segment = from; segment < end && segment < m + 96; segment += 4) {
+            int a = hide && segment < m + 1 ? m + 1 : segment;
             if (a < m - 10)
                 continue;
-            int b = a + 4 > end ? end : a + 4;
+            int b = segment + 4 > end ? end : segment + 4;
+            if (a >= b) continue;
             int x = railX(j, a * M), z = railX(j, b * M), y = railY(j, a * M), v = railY(j, b * M);
             if ((a - from) % 12 == 0)
                 box(place(a, x, 0), 15, y - 6, 16, NAVY);
