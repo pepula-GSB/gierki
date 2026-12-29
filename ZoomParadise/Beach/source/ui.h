@@ -251,7 +251,7 @@ static void ui(void) {
         center(109, "B   BACK", SNOW, 1);
     } else if (state == 0 || state == 3) {
         label(107, 31, "T1   3200 M", YELLOW, 1);
-        const char *help[] = {"A RUN   B JUMP", "DOWN SLIDE Y BRAKE", "X BOOST   R TRICK",
+        const char *help[] = {"A RUN   B JUMP", "DOWN SLIDE Y BRAKE", "A+X BOOST R TRICK",
                               "L + TURN   DRIFT", "START PAUSE"};
         for (int i = 0; i < 5; i++)
             label(106, 51 + i * 19, help[i], SNOW, 1);
@@ -275,10 +275,10 @@ static void ui(void) {
         label(106, 136, buf, ICE, 1);
     }
     bar(4, 156, 241, 28, INK);
-    label(11, 162, boost ? "BOOST ON" : "X BOOST", boost ? ICE : YELLOW, 1);
+    label(11, 162, burning ? (boost ? "BOOST ON" : "BURNING") : "X BOOST", burning ? ICE : YELLOW, 1);
     for (int i = 0; i < 20; i++)
         bar(80 + i * 8, 161, 7, 18,
-            energy > i * 50 ? (boost    ? ICE
+            energy > i * 50 ? (burning    ? ICE
                                : i < 15 ? YELLOW
                                         : ORANGE)
                             : BLUE);

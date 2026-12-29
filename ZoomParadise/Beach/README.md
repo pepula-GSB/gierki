@@ -6,11 +6,11 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v9 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v10 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
 
-## Sterowanie w v9
+## Sterowanie w v10
 
-Po starcie trzymaj samo X, żeby biec z boostem. Kiedy zabraknie energii, Pinguini biegnie dalej i wykorzysta nową energię, gdy ją zbierzesz. Żeby oszczędzać energię, biegnij na A. Dolny ekran pokazuje X BOOST w gotowości i BOOST ON w trakcie przyspieszania. Pełny pasek wystarcza na około 4,2 s. Niebieskie pola działają automatycznie.
+Trzymaj A, żeby biec. Naciśnij X raz podczas biegu, a potem trzymaj tylko A. Boost zużywa energię do zera. Pełny pasek wystarcza na około 4,2 s bez doładowania. Puszczenie A wyłącza przyspieszenie, ale energia dalej się zużywa. Po wyczerpaniu paska zbierz energię i ponownie naciśnij X. Samo trzymanie X nie uruchamia kolejnego boostu. Podczas jazdy po szynie, hamowania i po zderzeniu boost nie daje dodatkowego przyspieszenia. Niebieskie pola działają automatycznie.
 
 Do ślizgu wystarczy sam dół. Możesz sterować po skosie. Przytrzymaj L i skręcaj podczas biegu, aż zapełnisz pasek DRIFT. Gdy zobaczysz RELEASE L, puść L. Dostaniesz krótkie przyspieszenie i 6% energii.
 
@@ -47,7 +47,7 @@ Siedem tekstur nawierzchni korzysta z osobnych palet po 16 kolorów. Dzięki tem
 | Dół | Ślizg na brzuchu bez A |
 | B | Skok nad skrzyniami lub odbicie od szyny |
 | B + lewo lub prawo | Przeskok na sąsiednią szynę w kierunku podanym na ekranie |
-| X | Bieg z boostem bez A |
+| X | Naciśnij raz, trzymając A. Boost zużywa cały pasek. |
 | Y | Hamowanie |
 | L i kierunek | Drift. Puść po dłuższym poślizgu, aby dostać przyspieszenie. |
 | R w powietrzu | Trik z premią przy lądowaniu |
@@ -80,10 +80,10 @@ Trasa zawiera 165 zwykłych, 6 złotych i 3 kryształowe ananasy. Dziesięć kol
 
 Grywalny jest Pinguini. Pozostałą trójką steruje gra. Dekoracje są uproszczone. Nie ma jeszcze zapisu wyników, wyboru tras ani Sound Test. FINAL RUSH od 2560 m tymczasowo podnosi prędkość odtwarzania i tonację podkładu. Muzyka jest osadzona w ROM-ie w formacie ADPCM.
 
-W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z samym X 2:24,70. Czas na zegarze gry zakłada 60 kroków na sekundę. Fizyczna konsola nie została przetestowana.
+W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i włączaniem boostu od 25% energii 2:26,78. Czas na zegarze gry zakłada 60 kroków na sekundę. Fizyczna konsola nie została przetestowana.
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `5bde2626b89818b44b2b7b13ce0308f88b99e3d2a19c74811f57fcf1577fbf94`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `7b7ff1ae9949904408271ee02ebb589bda06f7f3ac5f059fcb4bd951740c0c27`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

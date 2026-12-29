@@ -5,7 +5,7 @@
 #define COUNT (BASE_FRUIT + 5 * 3)
 #define CLAMP(x, a, b) ((x) < (a) ? (a) : ((x) > (b) ? (b) : (x)))
 static int pos, lane, velocity, steer, air, vy, energy, elapsed, rank, score, crystals, gold, chain,
-    drift, boost, stunt, flash;
+    drift, boost, burning, stunt, flash;
 static int ai[3], botX[3], cut, rail, clockTick, notice, noticeTTL, section, checkpoint, slow,
     burst, surf;
 static const int ends[] = {400, 950, 1400, 1850, 2350, 2750, 3200};
@@ -141,7 +141,7 @@ static void startRace(void) {
     resetCargo();
     destination = hopAge = fromX = fromY = 0;
     pos = lane = velocity = steer = air = vy = elapsed = score = crystals = gold = chain = drift =
-        boost = stunt = flash = 0;
+        boost = burning = stunt = flash = 0;
     cut = rail = notice = noticeTTL = section = checkpoint = slow = burst = surf = 0;
     lockout = kickFX = railHits = launches = rampY = runPhase = drive = leapTicks = 0;
     energy = 300;
@@ -266,15 +266,21 @@ static void advance(int keys, int press) {
         } else
             lane = gates[i] * w * 3 / 4;
     }
-    int oldBoost = boost;
-    boost =
-        !brake && !crash && (keys & KEY_X) && energy > 0 && velocity > 10 && !rail && !destination;
-    if (boost && !oldBoost)
+    // One X press commits the gauge. A controls thrust, not fuel consumption.
+    int canBoost = (keys & KEY_A) && !brake && !crash && !rail && !destination;
+    if ((press & KEY_X) && canBoost && energy && !burning) {
+        burning = 1;
         kickFX = 12;
-    if (boost)
+    }
+    boost = burning && canBoost;
+    if (burning) {
         power(-4);
+        // End before processing pickups so a new charge needs a fresh press.
+        if (!energy)
+            burning = 0;
+    }
     // Down supplies forward drive even across a jump. Only the ground pose slides.
-    int running = (keys & (KEY_A | KEY_X)) || slideHeld;
+    int running = (keys & KEY_A) || slideHeld;
     int target = running ? 40 : 0;
     if (surf && m >= 1400 && m < 1850)
         target += 9;

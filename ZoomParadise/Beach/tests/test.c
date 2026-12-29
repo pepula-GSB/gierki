@@ -180,13 +180,36 @@ static void testBots(void) {
 }
 static void testControls(void) {
     startRace();
-    for (int i = 0; i < 9; i++)
+    advance(KEY_X, KEY_X);
+    for (int i = 0; i < 30; i++)
         advance(KEY_X, 0);
-    assert(boost && velocity > 18 && energy < 300);
-    energy = 0;
+    assert(!burning && !pos && !velocity && energy == 300);
+    advance(KEY_A | KEY_X, KEY_A);
+    assert(!burning && energy == 300);
+    advance(KEY_A, 0);
+    advance(KEY_A | KEY_X, KEY_X);
+    assert(boost && burning && energy == 296);
+    advance(KEY_A, 0);
+    assert(boost && burning && energy == 292);
+    int speed = velocity;
+    advance(0, 0);
+    assert(!boost && burning && energy == 288 && velocity < speed);
+    advance(KEY_A, KEY_A);
+    assert(boost && burning && energy == 284);
+    energy = 3;
+    advance(KEY_A | KEY_X, KEY_X);
+    assert(!burning && !energy);
+    power(30);
+    advance(KEY_A | KEY_X, 0);
+    assert(!boost && !burning && energy == 30);
+    advance(KEY_A, 0);
+    advance(KEY_A | KEY_X, KEY_X);
+    assert(boost && energy == 26);
+    startRace();
+    assert(!boost && !burning);
     for (int i = 0; i < 25; i++)
-        advance(KEY_X, 0);
-    assert(!boost && velocity == 40);
+        advance(KEY_A, 0);
+    assert(velocity == 40);
     advance(KEY_Y, 0);
     assert(velocity == 35 && !surf);
     startRace();
@@ -207,7 +230,7 @@ static void testControls(void) {
     assert(drift == DRIFT_READY && !burst);
     advance(KEY_A, 0);
     assert(!drift && burst && velocity >= 65 && energy == 360);
-    puts("X solo, empty boost, Y brake, Down solo, jump and drift OK");
+    puts("A run, tap X, drain, rearm, Y brake, Down solo, jump and drift OK");
 }
 int main(void) {
     testControls();
@@ -221,7 +244,9 @@ int main(void) {
         int last = 0;
         while (pos < END && elapsed < 15000) {
             int m = pos / M;
-            int keys = (i ? KEY_X : KEY_A) | (i >= 2 && m >= 1400 && m < 1850 ? KEY_DOWN : 0);
+            int keys = KEY_A | (i >= 2 && m >= 1400 && m < 1850 ? KEY_DOWN : 0);
+            if (i && !burning && energy >= 250 && !rail && !destination && !crash)
+                keys |= KEY_X;
             if (i == 3) {
                 if ((m >= 534 && m < 591) || (m >= 2055 && m < 2110))
                     keys |= KEY_LEFT;
