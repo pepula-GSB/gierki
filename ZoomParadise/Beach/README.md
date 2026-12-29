@@ -6,7 +6,13 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v11 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v12 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+
+## Chimps w Dolphin Lagoon (v12)
+
+Na odcinku 1400–1850 m Chimps surfuje na desce. Na rampach skacze z deską, a po lądowaniu na szynie chowa ją do końca ślizgu. Deska zmienia wygląd i animację rywala. Tempo wyścigu pozostaje takie samo.
+
+Na ekranie startowym naciśnij X, potem L, aby wybrać Chimpsa. Y pokazuje lub chowa deskę. Strzałkami w lewo i w prawo obrócisz model.
 
 ## Sterowanie w v11
 
@@ -84,6 +90,6 @@ W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i wł
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `ff340878551e567b6ec6175ebed455e93e88b3a5151854e36b8958af17714c08`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `584879b3f1d7475cb5fbf3b9eee01415e6cf1644b0e1bcafd7594033faf6b986`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

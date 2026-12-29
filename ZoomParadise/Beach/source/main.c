@@ -90,6 +90,10 @@ int main(void) {
                         gallery = (gallery + 1) % 3 + 1;
                     if (press & KEY_R)
                         gallery = gallery % 3 + 1;
+                    if (gallery != 3 && pose == 2)
+                        pose = 0;
+                    if (gallery == 3 && (press & KEY_Y))
+                        pose = pose == 2 ? 0 : 2;
                     if (press & KEY_A)
                         pose = !pose;
                     turn = (turn + ((keys & KEY_RIGHT)  ? 360
