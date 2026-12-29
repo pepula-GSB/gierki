@@ -15,6 +15,34 @@ enum {
 };
 int sinLerp(int t) { return sin(t * 6.28318530718 / 32768) * 4096; }
 #include "race.h"
+int cosLerp(int t) { return sinLerp(t + 8192); }
+#include "path.h"
+static double distance(V a, V b) {
+    V d = rel(a, b);
+    return sqrt((double)d.x*d.x + (double)d.y*d.y + (double)d.z*d.z) / M;
+}
+static void testLoop(void) {
+    roadInit();
+    double gap = 1e6;
+    for (int i = 2380; i <= 2670; i++) {
+        double step = distance(path[i].p, path[i-1].p);
+        assert(step > .96 && step < 1.04);
+        assert(abs(path[i].yaw - path[i-1].yaw) < 150);
+    }
+    // Subtract the half-widths, including outer trim, from the closest
+    // pair of centreline samples on opposite sides of the crossover.
+    for (int i = 2390; i < 2490; i++)
+        for (int j = 2560; j <= 2660; j++) {
+            double margin = distance(path[i].p, path[j].p) - width(i) - width(j) - 110.0/M;
+            if (margin < gap) gap = margin;
+        }
+    printf("Loop entry/exit separation %.2f m, minimum sampled margin %.2f m, turn %.1f degrees\n",
+           distance(path[2470].p, path[2580].p), gap,
+           (path[2380].yaw-path[2670].yaw)*360.0/32768);
+    assert(gap > 5);
+    assert(path[2380].yaw > path[2470].yaw && path[2580].yaw > path[2670].yaw);
+    assert(path[2525].p.y > path[2470].p.y + 30*M);
+}
 static void testCargo(void) {
     for (int i = 0; i < NUM(cargo); i++) {
         const Cargo *c = &cargo[i];
@@ -85,6 +113,7 @@ static void testRails(void) {
     printf("%d pads, %d ramps, %d rails OK\n", NUM(pads), NUM(ramps), NUM(rails));
 }
 int main(void) {
+    testLoop();
     testCargo();
     testRails();
     for (int i = 0; i < 4; i++) {

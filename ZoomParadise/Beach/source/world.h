@@ -1,11 +1,4 @@
-typedef struct {
-    int x, y, z;
-} V;
-typedef struct {
-    V p;
-    int yaw, pitch, s, c, sp, cp;
-} Frame;
-static Frame path[3460];
+#include "path.h"
 static V origin;
 static int texture, skyId;
 #define C(r, g, b) RGB15(r, g, b)
@@ -17,66 +10,6 @@ static int texture, skyId;
 #define RED C(31, 9, 1)
 #define GRASS C(9, 24, 2)
 #define OCEAN C(0, 19, 28)
-static inline V add(V v, int x, int y, int z) { return (V){v.x + x, v.y + y, v.z + z}; }
-static inline V rel(V v, V p) { return add(v, -p.x, -p.y, -p.z); }
-static inline int mul(int a, int b) { return a * b >> 12; }
-static void roadInit(void) {
-    int yaw = 0;
-    path[0].c = path[0].cp = 4096;
-    for (int i = 1; i < 3460; i++) {
-        int p = 0, d = 0;
-        if (i >= 150 && i < 263)
-            d = 41;
-        if (i >= 290 && i < 400)
-            d = -44;
-        if (i >= 400 && i < 950)
-            d = mul(38, sinLerp((i - 400) * 119));
-        if (i >= 950 && i < 1400)
-            d = mul(33, sinLerp((i - 950) * 146));
-        if (i >= 1400 && i < 1850)
-            d = mul(49, sinLerp((i - 1400) * 146));
-        if (i >= 1850 && i < 2350) {
-            d = mul(58, sinLerp((i - 1850) * 131));
-            p = 488;
-        }
-        if (i >= 2350 && i < 2470)
-            p = -2340;
-        if (i >= 2470 && i < 2580)
-            p = (i - 2470) * 32768 / 110;
-        if (i >= 2750 && i < 3000)
-            d = -21;
-        // Smooth hill profiles, with level approaches to the lagoon and loop.
-        if (i < 400)
-            p = mul(710, sinLerp(i * 32768 / 200));
-        if (i >= 400 && i < 950)
-            p = mul(422, sinLerp((i - 400) * 65536 / 550));
-        if (i >= 950 && i < 1400)
-            p = mul(602, sinLerp((i - 950) * 65536 / 450));
-        if (i >= 2750 && i < 3200)
-            p = mul(640, sinLerp((i - 2750) * 65536 / 450));
-        if (i >= 1850 && i < 2350)
-            p = 488 + mul(340, sinLerp((i - 1850) * 98304 / 500));
-        if (i >= 2320 && i < 2380)
-            p = 488 - (i - 2320) * 2828 / 60;
-        if (i >= 2440 && i < 2470)
-            p = -2340 * (2470 - i) / 30;
-        yaw += d;
-        V a = path[i - 1].p;
-        path[i] = (Frame){add(a, -mul(mul(128, sinLerp(yaw)), cosLerp(p)), sinLerp(p) / 32,
-                              -mul(mul(128, cosLerp(yaw)), cosLerp(p))),
-                          yaw,
-                          p,
-                          sinLerp(yaw),
-                          cosLerp(yaw),
-                          sinLerp(p),
-                          cosLerp(p)};
-    }
-}
-static inline V place(int m, int x, int y) {
-    Frame *f = path + m;
-    int dx = mul(y, f->sp), s = f->s, c = f->c;
-    return add(rel(f->p, origin), mul(x, c) + mul(dx, s), mul(y, f->cp), mul(-x, s) + mul(dx, c));
-}
 static inline void pt(V v) { glVertex3v16(v.x, v.y, v.z); }
 static void quad(int color, V a, V b, V c, V d) {
     glColor(color);
@@ -108,13 +41,6 @@ static void arch(int m, int col) {
 }
 static void field(int m, int n, int left, int right, int y, int col) {
     quad(col, place(m, left, y), place(m, right, y), place(n, right, y), place(n, left, y));
-}
-// Hide the exit where it shares the loop entrance until the camera is inside.
-static int visibleEnd(int m, int length) {
-    int stop = m + length;
-    if (m < 2500 && stop > 2550)
-        stop = 2550;
-    return stop;
 }
 static void road(int m, int n) {
     int w = width(m) * M, b = width(n) * M, alt = (m / 4) % 2;
@@ -245,6 +171,9 @@ static void drawWorld(void) {
     int cameraY = 324 + height * 4 / 5;
     int cameraZ = 478 + drive / 2;
     int shake = crash > 21 ? (crash - 21) * sinLerp(crash * 10200) / 420 : 0;
+    int bank = 0;
+    if (m >= 2374 && m < 2670)
+        bank = (path[m+5].yaw - path[m].yaw) * 3 / 4;
     int cameraTilt = 1190 - steer * 2 + shake;
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
@@ -252,7 +181,7 @@ static void drawWorld(void) {
     glFrustumf32(-fr, fr, -fr * 3 / 4, fr * 3 / 4, 80, 30000);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    glRotateZi(-steer * 15);
+    glRotateZi(-steer * 15 + bank);
     glRotateXi(cameraTilt);
     glTranslatef32(-lane, -cameraY, -cameraZ);
     glRotateXi(-pitch);
@@ -272,10 +201,10 @@ static void drawWorld(void) {
     decorate(m, lo);
     oceanAndCliff(lo, m);
     glBegin(GL_QUADS);
-    distanceRoad(farStart, visibleEnd(m, 220));
+    distanceRoad(farStart, m + 220);
     shoreline(lo, m);
     extras(m);
-    for (int k = lo; k < visibleEnd(m, 100);) {
+    for (int k = lo; k < m + 100;) {
         int step = k >= 2464 && k < 2584 ? 2 : 4;
         road(k, k + step);
         if (!(k % 8) && k < m + 78)
@@ -302,7 +231,7 @@ static void drawWorld(void) {
         }
     glEnd();
     glLoadIdentity();
-    glRotateZi(-steer * 15);
+    glRotateZi(-steer * 15 + bank);
     glRotateXi(cameraTilt);
     glTranslatef32(0, -cameraY, -cameraZ);
     glBegin(GL_QUADS);

@@ -89,7 +89,7 @@ static void makeTiles(void) {
 static int surface(int lo, int m) {
     int last = -1;
     int k = lo;
-    for (; k < visibleEnd(m, 100);) {
+    for (; k < m + 100;) {
         int step = k >= 2464 && k < 2584 ? 2 : 4, n = k + step;
         int w = width(k) * M, b = width(n) * M, kind = 0;
         while (kind < 6 && k >= ends[kind])

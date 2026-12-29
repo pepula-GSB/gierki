@@ -6,7 +6,7 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersja v4 ukończyła przejazd w melonDS DS w 2:23,53.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersja v5 ukończyła przejazd w melonDS DS w 2:23,53.
 
 ## Otoczenie w v4
 
@@ -35,7 +35,7 @@ Na drodze stoi 75 drewnianych skrzyń. Omiń je lub przeskocz przyciskiem B. Ude
 
 Na trasie jest 28 niebieskich pól przyspieszenia, 15 pomarańczowych ramp i 9 złotych szyn. Na starcie trzymaj A i biegnij środkiem. Rampa na 76 m wybije Cię na pierwszą szynę. W locie możesz nacisnąć R. Lądowanie z góry uruchamia ślizg z iskrami i przyspieszeniem do 145 km/h. Szyna prowadzi przez zakręt do końca albo do wybicia przyciskiem B.
 
-Trasa ma pagórki, łagodniejsze przejścia między stokami i dodatkową geometrię wybrzeża. Pierwsze 100 m ma teksturowaną nawierzchnię. Dalej, do około 220 m, silnik używa uproszczonych fragmentów drogi i mgły. Przy wjeździe w pętlę gra ukrywa pokrywający się z nim wyjazd. Wyspy, skrzynie i brzegi mają geometrię 3D. Część dekoracji, w tym roślinność, łodzie i budynki, korzysta z płaskich tekstur.
+Trasa ma pagórki, łagodniejsze przejścia między stokami i dodatkową geometrię wybrzeża. Pierwsze 100 m ma teksturowaną nawierzchnię. Dalej, do około 220 m, silnik używa uproszczonych fragmentów drogi i mgły. W v5 trasa skręca w prawo przed pętlą i po niej, łącznie o około 92°. Górna część pętli biegnie pod innym kątem, dzięki czemu środki wjazdu i wyjazdu dzieli około 25 m. Kamera przechyla się wraz z zakrętem. Wyspy, skrzynie i brzegi mają geometrię 3D. Część dekoracji, w tym roślinność, łodzie i budynki, korzysta z płaskich tekstur.
 
 Panorama 1024 × 256 przewija się w oknie 512 × 256. Oba krańce panoramy mają identyczne kolumny pikseli. Dolny ekran pokazuje schemat przebiegu wyścigu i portrety zawodników.
 
@@ -59,6 +59,6 @@ W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i Y 2
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `07df57203ecc60cd345f731e3ec2989553f527a5a101b4081ecba2c34543378a`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `cf401ce75b856dd0c0624bf670590080a32dc4f93ced3323160bf6d3d9bfd1d1`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.
