@@ -285,6 +285,7 @@ static void ui(void) {
             center(130, "B   BACK", SNOW, 1);
         } else if (state == 0 || state == 3) {
             label(107, 31, "T1   3200 M", YELLOW, 1);
+            label(219, 31, isDSiMode() ? "DSI" : "DS", ICE, 1);
             const char *help[] = {"A RUN   B JUMP", "DOWN SLIDE Y BRAKE", "A+X BOOST R TRICK",
                                   "L + TURN   DRIFT", "START PAUSE"};
             for (int i = 0; i < 5; i++)
