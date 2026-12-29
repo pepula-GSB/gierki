@@ -14,9 +14,8 @@ enum {
     KEY_DOWN = 256
 };
 int sinLerp(int t) { return sin(t * 6.28318530718 / 32768) * 4096; }
-#include "race.h"
 int cosLerp(int t) { return sinLerp(t + 8192); }
-#include "path.h"
+#include "race.h"
 static double distance(V a, V b) {
     V d = rel(a, b);
     return sqrt((double)d.x * d.x + (double)d.y * d.y + (double)d.z * d.z) / M;
@@ -200,8 +199,8 @@ static void testBots(void) {
             }
             if (!finished[i] && ai[i] >= END) {
                 finished[i] = elapsed;
-                printf("Bot %d: %.2f sec, %d pads, %d ramps, %d rails (%d high), %d boosts\n",
-                       i, elapsed / 60.0, b->padsUsed, b->jumps, b->rides, b->high, b->boosts);
+                printf("Bot %d: %.2f sec, %d pads, %d ramps, %d rails (%d high), %d boosts\n", i,
+                       elapsed / 60.0, b->padsUsed, b->jumps, b->rides, b->high, b->boosts);
                 assert(b->padsUsed >= 18 && b->jumps == NUM(ramps));
                 assert(b->rides == ALT_RAIL && b->high && b->boosts >= 7);
             }
@@ -258,17 +257,90 @@ static void testControls(void) {
     for (int i = 0; i < 60; i++)
         advance(KEY_DOWN, 0);
     assert(surf && velocity == 49);
+    puts("A run, tap X, brake, slide and jump OK");
+}
+#include "drift.h"
+static int timedRun(int style, int mask) {
     startRace();
-    velocity = 40;
-    for (int i = 0; i < DRIFT_READY; i++)
-        advance(KEY_A | KEY_L | KEY_RIGHT, 0);
-    advance(KEY_A | KEY_L, 0);
-    assert(drift == DRIFT_READY && !burst);
-    advance(KEY_A, 0);
-    assert(!drift && burst && velocity >= 65 && energy == 360);
-    puts("A run, tap X, drain, rearm, Y brake, Down solo, jump and drift OK");
+    int last = 0, entered = 0, fired = 0;
+    while (pos < END && elapsed < 15000) {
+        int m = pos / M, keys = KEY_A;
+        if (style && !burning && energy >= 250 && !rail && !crash && !destination)
+            keys |= KEY_X;
+        if (style >= 2 && m >= 1400 && m < 1850)
+            keys |= KEY_DOWN;
+        if ((mask & 1) && m >= 529 && m < 594) {
+            if (lane > -9 * M)
+                keys |= KEY_LEFT;
+            if (m >= 589)
+                keys |= KEY_B;
+        }
+        if ((mask & 2) && m >= 2030 && m < 2112 && lane > -4 * M)
+            keys |= KEY_LEFT;
+        if (style == 3 && m >= 310 && m < 342)
+            keys |= KEY_L | KEY_RIGHT;
+        if (style == 3 && m >= 342 && m < 393 && lane > -3 * M + 32)
+            keys |= KEY_LEFT;
+        advance(keys, keys & ~last);
+        last = keys;
+        if (cut)
+            entered |= cut == 1 ? 1 : 2;
+        if (driftTicks)
+            fired = 1;
+        assert(energy >= 0 && energy <= 1000);
+    }
+    assert(pos == END && checkpoint == 4 && entered == mask);
+    if (style == 3)
+        assert(fired);
+    printf("style %d cuts %d: %.2f sec, rank %d, crates %d, drift %d\n", style, mask, elapsed / 60.,
+           rank, breaks, fired);
+    return elapsed;
+}
+static void testBalance(void) {
+    for (int style = 0; style < 4; style++) {
+        int mainTime = timedRun(style, 0);
+        for (int mask = 1; mask <= 3; mask++) {
+            int gain = mainTime - timedRun(style, mask);
+            int count = mask == 3 ? 2 : 1;
+            assert(gain >= 120 * count && gain <= 180 * count);
+        }
+    }
+}
+#include <stdint.h>
+#include <string.h>
+#include <unistd.h>
+#include "records.h"
+static void testResults(void) {
+    char dir[] = "/tmp/beach-records-XXXXXX";
+    char *cwd = getcwd(NULL, 0);
+    assert(cwd && mkdtemp(dir) && !chdir(dir));
+    finishRun(0, 175 * 60);
+    assert(recordStatus == -1 && best.medals[0] == 1);
+    storage = 1;
+    finishRun(0, 157 * 60);
+    assert(recordStatus == 1 && best.medals[0] == 2);
+    finishRun(1, 145 * 60);
+    assert(recordStatus == 1 && best.medals[1] == 3);
+    finishRun(0, 139 * 60);
+    assert(recordStatus == 1 && best.medals[0] == 4);
+    finishRun(0, 150 * 60);
+    assert(!recordStatus);
+    memset(&best, 0, sizeof best);
+    loadResults();
+    assert(best.ticks[0] == 139 * 60 && best.ticks[1] == 145 * 60);
+    FILE *f = fopen(savePath[saveSlot], "wb");
+    assert(f && !fclose(f));
+    memset(&best, 0, sizeof best);
+    loadResults();
+    assert(best.ticks[0] == 157 * 60 && best.ticks[1] == 145 * 60);
+    assert(!remove(savePath[0]) && !remove(savePath[1]) && !chdir(cwd) && !rmdir(dir));
+    free(cwd);
+    puts("Medals, reload, slower time, RAM fallback and interrupted write OK");
 }
 int main(void) {
+    testResults();
+    roadInit();
+    testDrift();
     testControls();
     testBots();
     testLoop();
@@ -276,32 +348,5 @@ int main(void) {
     testRails();
     testRailBoost();
     testTransfer();
-    for (int i = 0; i < 4; i++) {
-        startRace();
-        int last = 0;
-        while (pos < END && elapsed < 15000) {
-            int m = pos / M;
-            int keys = KEY_A | (i >= 2 && m >= 1400 && m < 1850 ? KEY_DOWN : 0);
-            if (i && !burning && energy >= 250 && !rail && !destination && !crash)
-                keys |= KEY_X;
-            if (i == 3) {
-                if ((m >= 534 && m < 591) || (m >= 2055 && m < 2110))
-                    keys |= KEY_LEFT;
-                if ((m >= 719 && m < 763) || (m >= 1030 && m < 1095) || (m >= 2250 && m < 2279))
-                    keys |= KEY_RIGHT;
-                if (m >= 1255 && m < 1278)
-                    keys |= KEY_LEFT;
-                if (m >= 589 && m < 595)
-                    keys |= KEY_B;
-            }
-            if (i == 3 && keys != last)
-                printf("frame %d keys %d at %d m\n", elapsed + 247, keys, m);
-            advance(keys, keys & ~last);
-            last = keys;
-            assert(energy >= 0 && energy <= 1000);
-        }
-        assert(pos == END && checkpoint == 4);
-        printf("%d: %.2f sec, rank %d, score %d, crystals %d\n", i, elapsed / 60.0, rank, score,
-               crystals);
-    }
+    testBalance();
 }

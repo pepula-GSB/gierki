@@ -55,11 +55,12 @@ static void runBot(int i) {
         b->turbo--;
     if (b->charge >= 4 && !b->grind && !b->y && !b->surge && !b->turbo && dp > 22 * M &&
         dr > 25 * M) {
-        b->turbo = 40;
+        b->turbo = 44 - i * 4;
         b->charge -= 4;
         b->boosts++;
     }
-    int cruise = 35 - i + ((elapsed / 140 + i * 5) % 7) - 3;
+    const int pace[] = {35, 34, 33};
+    int cruise = pace[i] + ((elapsed / 140 + i * 5) % 7) - 3;
     int target = m < 76 ? 43 - i : cruise;
     if (b->surge || b->turbo)
         target = m < 76 ? 80 - 2 * i : 68 - i;

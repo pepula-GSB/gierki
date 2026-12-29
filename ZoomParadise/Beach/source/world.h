@@ -1,4 +1,4 @@
-#include "path.h"
+
 static V origin;
 static int texture, skyId;
 #define C(r, g, b) RGB15(r, g, b)
@@ -127,6 +127,7 @@ static void pineapple(Fruit f) {
              add(top, i * 69, 89 - abs(i) * 31, 0), add(top, 0, 12, 0));
 }
 #include "crew.h"
+static int stats, polyCount, fps;
 static void drawWorld(void) {
     int m = pos / M, rem = pos % M;
     Frame f = path[m];
@@ -228,6 +229,15 @@ static void drawWorld(void) {
             if (t < 50 && i % 3 == 0)
                 quad(WHITE, add(h, -13, 0, 0), add(h, 0, 4, 0), add(h, 13, 0, 0), add(h, 0, -4, 0));
         }
+    } else if (drift) {
+        const int hues[] = {TEAL, SUN, PINK};
+        for (int i = 0; i < 10; i++) {
+            int t = (clockTick * 9 + i * 19) % 106;
+            int side = i & 1 ? 1 : -1;
+            V p = {side * (27 + t / 2), height + 6 + t * (106 - t) / 64, 15 + t * 2};
+            quad(hues[driftTier()], add(p, -7, 0, 0), add(p, 7, 0, 0), add(p, side * 9, 8, 36),
+                 add(p, side * 9 - 3, 8, 36));
+        }
     } else if (velocity > 9)
         for (int i = 0; i < (drive > 53 ? 16 : 7); i++) {
             int q = (clockTick * (4 + velocity / 12) + i * 31) % 120;
@@ -262,5 +272,10 @@ static void drawWorld(void) {
     for (int k = 0; k < 3; k++)
         if (rivalVisible(k))
             rival(k, visible > 1);
+    if (stats) {
+        while (GFX_BUSY) {
+        }
+        polyCount = GFX_POLYGON_RAM_USAGE;
+    }
     glFlush(0);
 }

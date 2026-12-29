@@ -135,7 +135,14 @@ static void speedDial(void) {
 static void picker(void) {
     int selected = gallery - 1;
     bar(5, 3, 240, 26, INK);
-    center(9, "CHOOSE YOUR RACER", YELLOW, 1);
+    if (best.ticks[selected]) {
+        unsigned t = best.ticks[selected] * 100 / 60;
+        char line[36];
+        snprintf(line, sizeof line, "BEST %02u:%02u.%02u  %s", t / 6000, t / 100 % 60, t % 100,
+                 medalNames[best.medals[selected]]);
+        center(9, line, YELLOW, 1);
+    } else
+        center(9, "CHOOSE YOUR RACER", YELLOW, 1);
     for (int col = 0; col < 4; col++) {
         int id = (col + 3) % 4, chosen = id == selected;
         int x = 4 + col * 63, y = chosen ? 34 : 39;
@@ -156,15 +163,49 @@ static void picker(void) {
     bar(111, 162, 133, 24, ORANGE);
     label(127, 167, "A  START RACE", SNOW, 1);
 }
+// Both bitmap banks require aligned writes. Keep the last uploaded image in RAM.
+// Compare cache lines, then commit only changed 32-bit groups to VRAM.
+static uint32_t lastHud[sizeof hud / 4], lastScreen[sizeof screen / 4];
+static void commitPixels(const void *src, uint32_t *prev, volatile void *bank, int size, int first,
+                         int dirty) {
+    const uint32_t *pixels = src;
+    volatile uint32_t *dst = bank;
+    if (first) {
+        memcpy(prev, src, size);
+        DC_FlushRange(src, size);
+        dmaCopy(src, (void *)bank, size);
+        return;
+    }
+    for (int i = 0; i < size / 4; i += 8) {
+        if (!dirty)
+            continue;
+        if (size == sizeof screen) {
+            int x = i * 2 % 256, y = i / 128;
+            int region = y < 27 ? 1 : y >= 154 ? 16 : x < 96 ? 2 : y < 121 ? 4 : 8;
+            if (!(region & dirty))
+                continue;
+        }
+        if (!memcmp(pixels + i, prev + i, 32))
+            continue;
+        for (int j = i; j < i + 8; j++)
+            if (pixels[j] != prev[j])
+                dst[j] = prev[j] = pixels[j];
+    }
+}
 static void ui(void) {
     static int old = -1, previous = -12, lastGallery = -1;
-    if (lastGallery == gallery && old == state && clockTick >= previous && clockTick - previous < 5)
+    int first = old < 0;
+    int changed = lastGallery != gallery || old != state;
+    if (!changed && (state != 1 && state != 2))
+        return;
+    if (!changed && clockTick >= previous && clockTick - previous < 5)
         return;
     lastGallery = gallery;
     previous = clockTick;
     old = state;
-    for (int i = 0; i < 11; i++)
-        BG_PALETTE[220 + i] = colors[i];
+    if (first)
+        for (int i = 0; i < 11; i++)
+            BG_PALETTE[220 + i] = colors[i];
     char buf[64], tm[16];
     int cs = elapsed * 100 / 60;
     snprintf(tm, sizeof tm, "%02d:%02d.%02d", cs / 6000, cs / 100 % 60, cs % 100);
@@ -186,14 +227,12 @@ static void ui(void) {
         if (state == 4) {
             snprintf(buf, sizeof buf, "%d/4   %s", rank, tm);
             center(79, buf, SNOW, 1);
-            center(96,
-                   cs <= 12000   ? "PLATINUM"
-                   : cs <= 13500 ? "GOLD"
-                   : cs <= 16000 ? "SILVER"
-                   : cs <= 19000 ? "BRONZE"
-                                 : "KEEP TRAINING",
-                   YELLOW, 1);
+            center(96, medalNames[medalFor(elapsed)], YELLOW, 1);
             center(115, "A  SELECT RACER", SNOW, 1);
+            if (recordStatus) {
+                bar(44, 144, 164, 21, INK);
+                center(147, recordStatus == 1 ? "NEW BEST SAVED" : "BEST IN RAM ONLY", ICE, 1);
+            }
         } else {
             center(81, "START  RESUME", SNOW, 1);
             center(105, "SELECT  QUIT", ICE, 1);
@@ -232,11 +271,14 @@ static void ui(void) {
             center(64, buf, YELLOW, 2);
         } else if (elapsed < 35)
             center(46, "GO", YELLOW, 2);
-        else if (drift) {
+        else if (drift || driftFade) {
             int ready = drift >= DRIFT_READY;
             bar(76, 23, 100, 21, INK);
-            center(24, ready ? "RELEASE L" : "DRIFT", ready ? YELLOW : SNOW, 1);
-            rect(84, 39, 84 * drift / DRIFT_READY, 3, ready ? YELLOW : ICE);
+            const int hues[] = {ICE, YELLOW, ROSE};
+            int color = driftFade ? ORANGE : hues[driftTier()];
+            center(24, driftFade ? "CRASH!" : ready ? "RELEASE L" : "DRIFT", color, 1);
+            int points = driftFade ? driftLost * driftFade / 24 : drift;
+            rect(84, 39, 1 + 83 * points / DRIFT_MAX, 3, color);
         } else if (destination || rail || noticeTTL) {
             const char *what = destination           ? "RAIL SWITCH"
                                : otherRail(rail, 1)  ? "B + RIGHT"
@@ -248,29 +290,56 @@ static void ui(void) {
             center(24, what, YELLOW, 1);
         }
     }
-    top = 0;
-    for (int y = 0; y < 192; y++) {
-        u16 col = BIT(15) | C(0, 6 + y / 18, 19 + y / 17);
-        u32 fill = col | (col << 16);
-        for (int x = 0; x < 128; x++)
-            ((u32 *)screen)[128 * y + x] = fill;
+    if (stats && (state == 1 || state == 2)) {
+        bar(2, 144, 140, 19, INK);
+        snprintf(buf, sizeof buf, "%02d FPS  %04d POLY", fps, polyCount);
+        label(7, 146, buf, polyCount >= 1950 ? ORANGE : ICE, 1);
     }
+    top = 0;
+    if (changed)
+        for (int y = 0; y < 192; y++) {
+            u16 col = BIT(15) | C(0, 6 + y / 18, 19 + y / 17);
+            u32 fill = col | (col << 16);
+            for (int x = 0; x < 128; x++)
+                ((u32 *)screen)[128 * y + x] = fill;
+        }
+    int dirty = changed ? 31 : 0;
     if (picking) {
         picker();
     } else {
-        bar(3, 3, 245, 21, INK);
-        bar(3, 3, 33, 21, ORANGE);
-        label(12, 6, "01", SNOW, 1);
-        label(46, 6, "PARADISE BEACH", SNOW, 1);
-        snprintf(buf, sizeof buf, "%d M", 3200 - pos / M);
-        label(189, 6, buf, ICE, 1);
-        rect(5, 28, 95, 122, INK);
-        for (int y = 0; y < 118; y++)
-            memcpy(screen + (30 + y) * 256 + 7, raceui + 4 * 570 + y * 91, 182);
-        const int pinColor[] = {LIME, ROSE, BROWN, ICE};
-        for (int i = 0; i < 3; i++)
-            pin(ai[i], pinColor[racerId(i)]);
-        pin(pos, ORANGE);
+        if (changed) {
+            bar(3, 3, 245, 21, INK);
+            bar(3, 3, 33, 21, ORANGE);
+            label(12, 6, "01", SNOW, 1);
+            label(46, 6, "PARADISE BEACH", SNOW, 1);
+        }
+        static int meters, pins[4], order[4], info, gauge;
+        if (changed || meters != pos / M) {
+            meters = pos / M;
+            dirty |= 1;
+            if (!changed)
+                rect(187, 6, 60, 15, INK);
+            snprintf(buf, sizeof buf, "%d M", 3200 - pos / M);
+            label(189, 6, buf, ICE, 1);
+        }
+        for (int i = 0; i < 4; i++) {
+            int m = (i == 3 ? pos : ai[i]) / M;
+            if (m > 3200)
+                m = 3200;
+            int point = routeX(m) + 256 * routeY(m);
+            if (pins[i] != point)
+                dirty |= 2;
+            pins[i] = point;
+        }
+        if (dirty & 2) {
+            rect(5, 28, 95, 122, INK);
+            for (int y = 0; y < 118; y++)
+                memcpy(screen + (30 + y) * 256 + 7, raceui + 4 * 570 + y * 91, 182);
+            const int pinColor[] = {LIME, ROSE, BROWN, ICE};
+            for (int i = 0; i < 3; i++)
+                pin(ai[i], pinColor[racerId(i)]);
+            pin(pos, ORANGE);
+        }
         if (gallery) {
             rect(3, 27, 249, 125, INK);
             center(34, "L / R   CHANGE RACER", YELLOW, 1);
@@ -298,34 +367,48 @@ static void ui(void) {
                 for (int j = 1; j < 4; j++)
                     if (d[j] > d[k])
                         k = j;
+                d[k] = -1;
+                if (!changed && order[i] == k)
+                    continue;
+                order[i] = k;
+                dirty |= 4;
                 bar(105, 29 + i * 23, 140, 21, k == 3 ? ORANGE : INK);
                 snprintf(buf, sizeof buf, "%d     %s", i + 1, racers[racerId(k)]);
                 for (int y = 0; y < 19; y++)
                     memcpy(screen + (30 + i * 23 + y) * 256 + 127,
                            raceui + racerId(k) * 570 + y * 30, 60);
                 label(113, 32 + 23 * i, buf, SNOW, 1);
-                d[k] = -1;
             }
-            label(106, 121, names[section], YELLOW, 1);
-            snprintf(buf, sizeof buf, "CP %d/4  GEM %d/3", checkpoint, crystals);
-            label(106, 136, buf, ICE, 1);
+            int details = section * 100 + checkpoint * 10 + crystals;
+            if (changed || info != details) {
+                info = details;
+                dirty |= 8;
+                rect(105, 121, 147, 30, INK);
+                label(106, 121, names[section], YELLOW, 1);
+                snprintf(buf, sizeof buf, "CP %d/4  GEM %d/3", checkpoint, crystals);
+                label(106, 136, buf, ICE, 1);
+            }
         }
-        bar(4, 156, 241, 28, INK);
-        int saved = burning && (rail || destination);
-        const char *status = saved      ? "ON HOLD"
-                             : !burning ? "X BOOST"
-                             : boost    ? "BOOST ON"
-                                        : "BURNING";
-        label(11, 162, status, saved ? LIME : burning ? ICE : YELLOW, 1);
-        for (int i = 0; i < 20; i++)
-            bar(80 + i * 8, 161, 7, 18,
-                energy > i * 50 ? (burning  ? ICE
-                                   : i < 15 ? YELLOW
-                                            : ORANGE)
-                                : BLUE);
+        int value =
+            (energy + 49) / 50 + 32 * !!burning + 64 * !!boost + 128 * !!(rail || destination);
+        if (changed || value != gauge) {
+            gauge = value;
+            dirty |= 16;
+            bar(4, 156, 241, 28, INK);
+            int saved = burning && (rail || destination);
+            const char *status = saved      ? "ON HOLD"
+                                 : !burning ? "X BOOST"
+                                 : boost    ? "BOOST ON"
+                                            : "BURNING";
+            label(11, 162, status, saved ? LIME : burning ? ICE : YELLOW, 1);
+            for (int i = 0; i < 20; i++)
+                bar(80 + i * 8, 161, 7, 18,
+                    energy > i * 50 ? (burning  ? ICE
+                                       : i < 15 ? YELLOW
+                                                : ORANGE)
+                                    : BLUE);
+        }
     }
-    DC_FlushRange(hud, sizeof hud);
-    DC_FlushRange(screen, sizeof screen);
-    dmaCopy(hud, BG_BMP_RAM(8), sizeof hud);
-    dmaCopy(screen, BG_BMP_RAM_SUB(0), sizeof screen);
+    commitPixels(hud, lastHud, BG_BMP_RAM(8), sizeof hud, first, 1);
+    commitPixels(screen, lastScreen, BG_BMP_RAM_SUB(0), sizeof screen, first, dirty);
 }

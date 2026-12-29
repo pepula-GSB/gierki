@@ -16,6 +16,13 @@ def read_rom(path, unit):
         start, _, _, size = unpack_from("<4I", data, off)
         if not (size and 0x200 <= start < start + size <= len(data)):
             raise ValueError(f"{path}: invalid segment at {off:#x}")
+    fnt, names, fat, size = unpack_from("<4I", data, 0x40)
+    music = (Path(__file__).resolve().parents[1] / "assets/music.bin").read_bytes()
+    if size != 8 or b"\x09music.bin" not in data[fnt:fnt+names]:
+        raise ValueError(f"{path}: expected one NitroFS file, music.bin")
+    begin, end = unpack_from("<2I", data, fat)
+    if data[begin:end] != music:
+        raise ValueError(f"{path}: invalid NitroFS music payload")
     return data.ljust(131072 << data[0x14], b"\0")
 
 

@@ -8,38 +8,9 @@ static int pos, lane, velocity, steer, air, vy, energy, elapsed, rank, score, cr
     drift, boost, burning, stunt, flash;
 static int ai[3], botX[3], cut, rail, clockTick, notice, noticeTTL, section, checkpoint, slow,
     burst, surf;
-static const int ends[] = {400, 950, 1400, 1850, 2350, 2750, 3200};
-static const char *names[] = {"RESORT AVENUE", "COCONUT BEACH", "PALM PIER",    "DOLPHIN LAGOON",
-                              "SUNSET CLIFFS", "PARADISE LOOP", "MARINA SPRINT"};
-static const int starts[] = {594, 1096, 2112}, exits[] = {710, 1250, 2240};
-static const int gates[] = {-1, 1, -1};
-// Coordinates in metres along and across the road. Strip ends at the lip.
-typedef struct {
-    int m, x;
-} Pad;
-typedef struct {
-    int m, x, launch;
-} Ramp;
-typedef struct {
-    int begin, end, x, offset;
-} Rail;
-#define NUM(a) ((int)(sizeof(a) / sizeof((a)[0])))
-static const Pad pads[] = {{23, 0},    {162, -3},  {268, 2},  {365, 0},  {450, 4},   {540, -5},
-                           {747, 0},   {808, 3},   {903, -2}, {994, 0},  {1138, -2}, {1258, 0},
-                           {1350, -1}, {1450, -4}, {1555, 0}, {1720, 2}, {1880, 0},  {2010, 3},
-                           {2060, -2}, {2264, 1},  {2360, 0}, {2400, 0}, {2440, 0},  {2600, 0},
-                           {2778, -3}, {2920, 2},  {3030, 0}, {3140, 0}};
-static const Ramp ramps[] = {{76, 0, 28},   {301, 2, 34},   {483, 4, 30},  {780, 0, 33},
-                             {914, -3, 26}, {1060, 2, 29},  {1288, 0, 34}, {1480, -4, 30},
-                             {1590, 0, 33}, {1786, 2, 31},  {1940, 0, 28}, {2280, 1, 29},
-                             {2650, 0, 43}, {2820, -3, 29}, {3056, 0, 32}};
-static const Rail rails[] = {{90, 140, 0, -3},    {499, 562, 4, 2},    {798, 865, 0, 4},
-                             {1075, 1228, 2, 1},  {1495, 1565, -4, 4}, {1955, 2020, 0, 3},
-                             {2670, 2740, 0, -3}, {2835, 2910, -3, 4}, {3071, 3128, 0, 0},
-                             {90, 158, 4, -2},    {798, 878, -4, 2},   {1075, 1206, -2, -1},
-                             {1495, 1570, 2, 2},  {2835, 2934, 3, 3}};
+#include "paradise_beach.h"
 enum { ALT_RAIL = 9, HOP = 24 };
-enum { DRIFT_READY = 21 };
+
 static int destination, hopAge, fromX, fromY;
 static int lockout, kickFX, railHits, launches, rampY, runPhase, drive, leapTicks;
 static int railX(int i, int at) {
@@ -73,31 +44,11 @@ static void impulse(int speed, int duration) {
         burst = duration;
     kickFX = 20;
 }
-static const int cps[] = {400, 950, 1850, 2750};
 static const char *msg[] = {"",         "CHECKPOINT", "BAR DASH",   "RAIL GRIND", "HIDDEN TUNNEL",
                             "GOLD +25", "CRYSTAL",    "PERFECT",    "FINAL RUSH", "BOOST PAD",
                             "SPLASH",   "TRICK",      "10 COMBO",   "SLIDE",      "LOOP 360",
                             "WET SAND", "TAKE OFF",   "RAIL BOOST", "KICK OFF",   "CLEAN EXIT",
                             "CRASH!",   "DRIFT BOOST"};
-typedef struct {
-    int m, x, type, taken;
-} Fruit;
-static Fruit fruit[COUNT];
-static int width(int m) {
-    if (m < 400)
-        return 10;
-    if (m < 950)
-        return 12;
-    if (m < 1400)
-        return 5;
-    if (m < 1850)
-        return 9;
-    if (m < 2350)
-        return 6;
-    if (m < 2750)
-        return 7;
-    return 10;
-}
 static void populate(void) {
     const int qty[] = {15, 30, 25, 20, 25, 20, 15};
     int n = 0;
@@ -131,6 +82,31 @@ static void tell(int id, int duration) {
 }
 static int crossing(int old, int m) { return old < m * M && pos >= m * M; }
 static void power(int k) { energy = CLAMP(energy + k, 0, 1000); }
+#include "path.h"
+enum { DRIFT_READY = 1500, DRIFT_MAX = 9000 };
+static int driftEntry, driftLock, driftTicks, driftSpeed, driftFade, driftLost;
+// Positive yaw points towards negative lane coordinates. Ignore pitch in the loop.
+static int curveAt(int m) {
+    if (m <= 0 || m >= END / M || (m >= 2470 && m < 2580))
+        return 0;
+    int d = path[m - 1].yaw - path[m].yaw;
+    return abs(d) >= 16 ? d : 0;
+}
+static int driftTier(void) { return drift < DRIFT_READY ? 0 : drift < 5000 ? 1 : 2; }
+static void fireDrift(void) {
+    if (drift >= DRIFT_READY && !driftLock) {
+        int extra = drift - DRIFT_READY;
+        driftSpeed = 58 + extra * 28 / (DRIFT_MAX - DRIFT_READY);
+        driftTicks = 12 + extra * 60 / (DRIFT_MAX - DRIFT_READY);
+        if (velocity < driftSpeed)
+            velocity = driftSpeed;
+        power(drift * 100 / DRIFT_MAX);
+        kickFX = 14;
+        driftLock = 1;
+        tell(21, 30);
+    }
+    drift = driftEntry = 0;
+}
 #include "cargo.h"
 #include "bots.h"
 static int gridX(int i) {
@@ -139,6 +115,7 @@ static int gridX(int i) {
 }
 static void startRace(void) {
     resetCargo();
+    driftEntry = driftLock = driftTicks = driftSpeed = driftFade = driftLost = 0;
     destination = hopAge = fromX = fromY = 0;
     pos = lane = velocity = steer = air = vy = elapsed = score = crystals = gold = chain = drift =
         boost = burning = stunt = flash = 0;
@@ -237,20 +214,20 @@ static void advance(int keys, int press) {
     int brake = (keys & KEY_Y) && !rail && !destination;
     int slideHeld = (keys & KEY_DOWN) && !brake;
     surf = slideHeld && !air && !vy && !rail && !destination;
-    int canDrift = !air && !vy && !surf && !brake && !crash && !cut && velocity > 18;
-    if (canDrift && (keys & KEY_L) && (dir || drift)) {
-        // Keep the charge while the player recentres the D-pad.
-        if (dir && abs(lane) < w - 96)
-            drift = CLAMP(drift + 1, 0, DRIFT_READY);
-    } else {
-        if (canDrift && !(keys & KEY_L) && drift >= DRIFT_READY) {
-            impulse(65, 23);
-            power(60);
-            tell(21, 30);
-        }
-        drift = 0;
+    if (driftFade)
+        --driftFade;
+    int bend = curveAt(m);
+    int canDrift = !air && !vy && !surf && !brake && !crash && !cut && !rail && !destination;
+    int release = drift && !(keys & KEY_L);
+    if (!canDrift || (!release && (!(keys & KEY_L) || dir * bend <= 0))) {
+        drift = driftEntry = 0;
+    } else if (!release && !driftLock && (drift || velocity >= 36)) {
+        if (!drift)
+            driftEntry = velocity;
+        int points = driftEntry * CLAMP(abs(bend), 0, 60) / 40;
+        drift = CLAMP(drift + points, 0, DRIFT_MAX);
     }
-    steer += (dir * (drift ? 23 : 17) - steer) / 4;
+    steer += (dir * (drift ? 19 : 17) - steer) / 4;
     if (!dir && abs(steer) < 4)
         steer = 0;
     if (velocity < 8)
@@ -258,13 +235,22 @@ static void advance(int keys, int press) {
     if (rail || destination)
         steer = 0;
     lane += steer;
+    if (drift && !release)
+        lane -= dir * 13;
     lane = CLAMP(lane, -w + 65, w - 65);
     if (cut) {
         int i = cut - 1;
         if (m >= exits[i]) {
             rail = cut = 0;
-        } else
-            lane = gates[i] * w * 3 / 4;
+            lane = exitLane[i] * M;
+        } else {
+            // Merge back before the next pad, even if the player leaves the D-pad neutral.
+            steer = 0;
+            int left = exits[i] * M - pos;
+            int blend = CLAMP(left, 0, 48 * M);
+            int merge = exitLane[i] * M;
+            lane = merge + (gates[i] * (w * 3 / 4) - merge) * blend / (48 * M);
+        }
     }
     // One X press commits the gauge. A controls thrust, not fuel consumption.
     int canBoost = (keys & KEY_A) && !brake && !crash && !rail && !destination;
@@ -298,11 +284,16 @@ static void advance(int keys, int press) {
     if (abs(lane) > w - 95 && !cut)
         target = target * 2 / 3;
     if (cut)
-        target += 26 + 8 * (cut - 1);
+        target = shortcutSpeed[cut - 1];
     if (boost)
         target += 32;
     if (burst)
         target += 30;
+    if (driftTicks) {
+        if (target < driftSpeed)
+            target = driftSpeed;
+        --driftTicks;
+    }
     if (rail || destination)
         target = 86;
     if (loop && target < 40)
@@ -420,7 +411,21 @@ static void advance(int keys, int press) {
             tell(16, 26);
         }
     }
+    // Resolve the release after contacts. A crate or ramp on the last tick wins.
+    int charged = drift;
     collideCargo(old);
+    int nextBend = curveAt(pos / M);
+    if (crash || air || vy || rail || destination || cut) {
+        if (charged && crash) {
+            driftFade = 24;
+            driftLost = charged;
+        }
+        drift = driftEntry = driftTicks = 0;
+    } else if (release || bend * nextBend <= 0) {
+        fireDrift();
+    }
+    if (bend * nextBend <= 0)
+        driftLock = 0;
     if (crossing(old, 1298) && !air) {
         slow = 70;
         tell(10, 32);

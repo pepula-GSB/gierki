@@ -5,8 +5,11 @@
 #include "../../Pinguini/pinguini.h"
 #include "race.h"
 #include "world.h"
-extern const unsigned char song[], sky[], palette[], font[];
-static int chime = -1, music = -1, state = 0, timer = 0;
+extern const unsigned char sky[], palette[], font[];
+static int chime = -1, state = 0, timer = 0;
+#include <fat.h>
+#include "records.h"
+#include "stream.h"
 #include "ui.h"
 // Short 8-bit impact, followed by two quieter splinters.
 static s8 wood[3072] __attribute__((aligned(4)));
@@ -55,6 +58,18 @@ static void init(void) {
     glLoadIdentity();
     texture = pinguiniLoad();
     soundEnable();
+    storage = fatInitDefault();
+    if (storage) {
+        const char *root = fatGetDefaultDrive();
+        if (strcmp(root, "sd:/") && strcmp(root, "fat:/"))
+            storage = 0;
+        else
+            for (int i = 0; i < 2; i++)
+                snprintf(savePath[i], sizeof savePath[i], "%szoom_beach_%c.dat", root, 'a' + i);
+    }
+    if (storage)
+        loadResults();
+    initMusic();
     makeImpact();
     makeTiles();
     loadCoast();
@@ -68,7 +83,7 @@ static void countFrame(void) { frames++; }
 int main(void) {
     init();
     int prev = 0;
-    unsigned last = 0;
+    unsigned last = 0, fpsStart = 0, rendered = 0;
     irqSet(IRQ_VBLANK, countFrame);
     irqEnable(IRQ_VBLANK);
     while (1) {
@@ -90,6 +105,16 @@ int main(void) {
         }
         unsigned now = frames, steps = now - last;
         last = now;
+        if ((state == 1 || state == 2) && (press & KEY_SELECT)) {
+            stats = !stats;
+            rendered = fps = 0;
+            fpsStart = now;
+        }
+        if (stats && now - fpsStart >= 60) {
+            fps = (rendered * 60 + (now - fpsStart) / 2) / (now - fpsStart);
+            fpsStart = now;
+            rendered = 0;
+        }
         if (!steps)
             steps = 1;
         for (unsigned k = 0; k < steps && k < 12; k++) {
@@ -104,10 +129,7 @@ int main(void) {
                     startRace();
                     timer = 180;
                     state = 1;
-                    if (music >= 0)
-                        soundKill(music);
-                    music =
-                        soundPlaySample(song, SoundFormat_ADPCM, 1120664, 22050, 104, 64, true, 1);
+                    startMusic();
                 } else {
                     if (press & (KEY_L | (picking ? KEY_LEFT : 0)))
                         gallery = (gallery + 2) % 4 + 1;
@@ -127,9 +149,7 @@ int main(void) {
                 gallery = 1;
                 turn = pose = 0;
             } else if ((state == 0 || state == 4) && (press & (KEY_A | KEY_START))) {
-                if (music >= 0)
-                    soundKill(music);
-                music = -1;
+                stopMusic();
                 state = 0;
                 startRace();
                 gallery = player + 1;
@@ -142,10 +162,8 @@ int main(void) {
             } else if (state == 2) {
                 if (press & KEY_START) {
                     state = 3;
-                    if (music >= 0)
-                        soundPause(music);
                 } else {
-                    int before = pos, fruitBefore = score;
+                    int fruitBefore = score;
                     advance(keys, press);
                     if (crash == 34)
                         soundPlaySample(wood, SoundFormat_8Bit, sizeof wood, 16384, 112, 64, false,
@@ -159,21 +177,17 @@ int main(void) {
                             soundKill(chime);
                         chime = soundPlayPSG(DutyCycle_25, 880 + chain * 48, 20, 64);
                     }
-                    if (before < 2560 * M && pos >= 2560 * M && music >= 0)
-                        soundSetFreq(music, 23400);
-                    if (pos == END)
+                    if (pos == END) {
                         state = 4;
+                        finishRun(player, elapsed);
+                    }
                 }
             } else if (state == 3) {
                 if (press & KEY_START) {
                     state = 2;
-                    if (music >= 0)
-                        soundResume(music);
                 }
                 if (press & KEY_SELECT) {
-                    if (music >= 0)
-                        soundKill(music);
-                    music = -1;
+                    stopMusic();
                     state = 0;
                     startRace();
                 }
@@ -185,10 +199,13 @@ int main(void) {
             if (state != 3)
                 clockTick = (clockTick + 1) % 1000000;
         }
+        if (streaming)
+            mmStreamUpdate();
         if (gallery)
             showroom();
         else
             drawWorld();
+        rendered++;
         ui();
         swiWaitForVBlank();
     }
