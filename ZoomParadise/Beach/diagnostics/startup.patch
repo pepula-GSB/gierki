@@ -1,0 +1,88 @@
+--- a/Makefile
++++ b/Makefile
+@@ -1,9 +1,8 @@
+ export BLOCKSDS ?= /opt/wonderful/thirdparty/blocksds/core
+ NAME := ParadiseBeach
+ GAME_TITLE := Zoom Paradise
+-GAME_SUBTITLE := ParadiseBeach
+-GAME_AUTHOR := T1
++GAME_SUBTITLE := Paradise Beach
++GAME_AUTHOR := DS + DSi test
+ GAME_ICON := $(BLOCKSDS)/sys/icon.bmp
+-NDSTOOL_ARGS := -uc 0
+ override ARCH := -marm -mcpu=arm946e-s+nofp
+ include $(BLOCKSDS)/sys/default_makefiles/rom_arm9/Makefile
+--- a/source/main.c
++++ b/source/main.c
+@@ -8,21 +8,38 @@
+ extern const unsigned char song[], sky[], palette[], font[];
+ static int chime = -1, music = -1, state = 0, timer = 0;
+ #include "ui.h"
++// Keep the last checkpoint visible until the first real HUD update.
++// CPU copies avoid relying on DMA or VBlank IRQs to diagnose startup.
++static void bootStage(int n, const char *name) {
++    top = 0;
++    rect(0, 0, 256, 192, INK);
++    center(39, "ZOOM PARADISE", YELLOW, 2);
++    center(78, isDSiMode() ? "DSI MODE" : "DS MODE", ICE, 1);
++    center(103, name, SNOW, 1);
++    for (int i = 0; i < 8; i++)
++        rect(32 + 24 * i, 133, 20, 6, i < n ? ICE : BLUE);
++    volatile u16 *dst = BG_BMP_RAM_SUB(0);
++    for (int i = 0; i < 192 * 256; i++)
++        dst[i] = screen[i];
++}
+ static void init(void) {
+-    videoSetMode(MODE_5_3D);
+-    videoSetModeSub(MODE_5_2D);
++    setBrightness(3, 0);
+     lcdMainOnTop();
++    videoSetModeSub(MODE_5_2D);
++    vramSetBankC(VRAM_C_SUB_BG);
++    bgInitSub(3, BgType_Bmp16, BgSize_B16_256x256, 0, 0);
++    bootStage(1, "01 VIDEO");
++    videoSetMode(MODE_5_3D);
+     vramSetBankA(VRAM_A_TEXTURE);
+     vramSetBankE(VRAM_E_TEX_PALETTE);
+     vramSetBankB(VRAM_B_MAIN_BG_0x06000000);
+     vramSetBankD(VRAM_D_MAIN_BG_0x06020000);
+-    vramSetBankC(VRAM_C_SUB_BG);
+     skyId = bgInit(3, BgType_Bmp8, BgSize_B8_512x256, 0, 0);
+     bgWrapOn(skyId);
+     bgSetPriority(skyId, 3);
+     memcpy(BG_PALETTE, palette, 512);
+     bgSetPriority(bgInit(2, BgType_Bmp8, BgSize_B8_256x256, 8, 0), 0);
+-    bgInitSub(3, BgType_Bmp16, BgSize_B16_256x256, 0, 0);
++    bootStage(2, "02 3D");
+     glInit();
+     glEnable(GL_TEXTURE_2D | GL_ANTIALIAS);
+     REG_BG0CNT = (REG_BG0CNT & ~3) | 1;
+@@ -32,10 +49,15 @@
+     glViewport(0, 0, 255, 191);
+     glMatrixMode(GL_TEXTURE);
+     glLoadIdentity();
++    bootStage(3, "03 PINGUINI");
+     texture = pinguiniLoad();
++    bootStage(4, "04 AUDIO");
+     soundEnable();
++    bootStage(5, "05 ROAD");
+     makeTiles();
++    bootStage(6, "06 COAST");
+     loadCoast();
++    bootStage(7, "07 TRACK");
+     roadInit();
+     startRace();
+ }
+@@ -45,8 +67,12 @@
+     init();
+     int prev = 0;
+     unsigned last = 0;
++    bootStage(8, "08 FIRST FRAME");
+     irqSet(IRQ_VBLANK, countFrame);
+     irqEnable(IRQ_VBLANK);
++    for (int i = 0; i < 30; i++)
++        swiWaitForVBlank();
++    last = frames;
+     while (1) {
+         scanKeys();
+         int keys = keysHeld(), press = keys & ~prev;
