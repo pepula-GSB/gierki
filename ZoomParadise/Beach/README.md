@@ -6,9 +6,13 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v12 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v13 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
 
-## Chimps w Dolphin Lagoon (v12)
+## Animacje na wodzie w Dolphin Lagoon (v13)
+
+Cooleon biegnie po powierzchni wody, a po każdym kroku spod jego butów pryskają krople. Squirry balansuje na własnym ogonie wygiętym pod stopami. W powietrzu znika rozprysk wody, a na szynach cała trójka wraca do pozycji ślizgu.
+
+Na ekranie startowym wciśnij X, a następnie Y, żeby zobaczyć animację wodną. L i R zmieniają postać bez wychodzenia z podglądu animacji. W lewo i w prawo obracasz model. Ponowne Y przywraca zwykłą pozę.
 
 Na odcinku 1400–1850 m Chimps surfuje na desce. Na rampach skacze z deską, a po lądowaniu na szynie chowa ją do końca ślizgu. Deska zmienia wygląd i animację rywala. Tempo wyścigu pozostaje takie samo.
 
@@ -90,6 +94,6 @@ W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i wł
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `584879b3f1d7475cb5fbf3b9eee01415e6cf1644b0e1bcafd7594033faf6b986`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `05678697345dda51658f54b50cb71a4da3ac52acbac85679c1d876c2859d60c4`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

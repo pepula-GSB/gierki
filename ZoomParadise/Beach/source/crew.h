@@ -64,17 +64,87 @@ static void shortboard(int spray) {
     }
     glEnd();
 }
-static void drawCrew(int id, int lod, int running, int board) {
-    int lean = board ? sinLerp(clockTick * 340) / 9 : 0;
-    if (board) {
-        glTranslatef32(0, 23, 0);
-        glRotateYi(1040 + lean);
-        glRotateZi(lean / 2);
-        shortboard(gallery || (!bots[id].y && !bots[id].slope));
-        glRotateYi(6820);
+// Alternate tail mesh: root at the skirt, curved heel and a raised cream tip.
+static void tailSurf(int spray, int lean) {
+    // Centre y,z, half-width, and the y,z components of the section radius.
+    static const int rings[][5] = {
+        {54, -26, 19, 0, -18},  {54, -79, 27, 19, -9}, {25, -117, 39, 20, 5}, {-8, -102, 53, 9, 22},
+        {-20, -49, 65, -19, 7}, {-21, 35, 69, -21, 0}, {-13, 95, 59, -19, 8}, {7, 137, 45, -17, 14},
+        {34, 160, 29, -12, 16}, {59, 169, 0, 0, 0}};
+    static const int fur[] = {C(24, 7, 1),  C(30, 10, 1), C(31, 13, 2),  C(30, 11, 1), C(31, 13, 2),
+                              C(31, 16, 3), C(31, 18, 5), C(31, 29, 22), C(31, 31, 27)};
+    V section[2][8];
+    glBindTexture(0, 0);
+    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE | POLY_FOG);
+    glBegin(GL_QUADS);
+    for (int k = 0; k < NUM(rings); k++) {
+        const int *r = rings[k];
+        V *row = section[k & 1], *prev = section[1 - (k & 1)];
+        for (int j = 0; j < 8; j++) {
+            int t = j * 4096, c = cosLerp(t);
+            row[j] = (V){r[2] * sinLerp(t) / 4096,
+                         r[0] + r[3] * c / 4096 + (k > 5 ? (k - 5) * lean / 125 : 0),
+                         r[1] + r[4] * c / 4096};
+        }
+        if (k)
+            for (int j = 0; j < 8; j++) {
+                int n = (j + 1) & 7;
+                int shade = (j == 0 || j == 7) ? C(5, 4, 0) : (j == 1 || j == 6) ? C(2, 2, 0) : 0;
+                quad(fur[k - 1] - shade, prev[j], prev[n], row[n], row[j]);
+            }
     }
-
-    int phase = (clockTick * (id == 0 ? 1930 : id == 1 ? 2040 : 1820) + id * 9600) & 32767;
+    if (spray)
+        for (int side = -1; side <= 1; side += 2)
+            for (int j = 0; j < 6; j++) {
+                int t = (clockTick * 7 + j * 19 + side * 7 + 114) % 114;
+                V p = {side * (54 + t / 2), -37 + t * (114 - t) * (j % 3 + 1) / 125, -29 - t * 2};
+                quad(j % 3 ? WHITE : TEAL, add(p, -9, 0, 0), add(p, 9, 0, 0), add(p, 4, 8, -23),
+                     add(p, -4, 8, -23));
+            }
+    glEnd();
+}
+// Two footfalls per cycle. Each fan of droplets follows the planted shoe.
+static void waterSteps(int phase) {
+    glBindTexture(0, 0);
+    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE | POLY_FOG);
+    glBegin(GL_QUADS);
+    for (int s = -1; s <= 1; s += 2) {
+        int age = ((phase + (s > 0 ? 16384 : 0)) & 32767) / 256;
+        for (int j = 0; j < 8; j++) {
+            int t = age - j * 3;
+            if (t < 0 || t > 95)
+                continue;
+            V p = {s * (40 + t * (j % 4 + 1) / 2), 6 + t * (96 - t) * (j % 3 + 1) / 83, 18 - t * 2};
+            int w = 14 - t / 10;
+            quad(j % 3 ? WHITE : TEAL, add(p, -w, 0, 0), add(p, w, 0, 0), add(p, 4, 11, -14),
+                 add(p, -4, 11, -14));
+        }
+    }
+    glEnd();
+}
+static void drawCrew(int id, int lod, int running, int water) {
+    int spray = gallery || (!bots[id].y && !bots[id].slope);
+    int dash = water && id == 0 && spray;
+    int board = water && id != 0;
+    int lean = board ? sinLerp(clockTick * 340) / 9 : 0;
+    int phase = (clockTick * (dash      ? 2600
+                              : id == 0 ? 1930
+                              : id == 1 ? 2040
+                                        : 1820) +
+                 id * 9600) &
+                32767;
+    if (dash)
+        waterSteps(phase);
+    if (board) {
+        glTranslatef32(0, id == 1 ? 47 : 23, 0);
+        glRotateYi((id == 1 ? -1470 : 1040) + lean);
+        glRotateZi(lean / 2);
+        if (id == 1)
+            tailSurf(spray, lean);
+        else
+            shortboard(spray);
+        glRotateYi(id == 1 ? 2650 : 6820);
+    }
     int swing = running ? sinLerp(phase) : 0;
     if (!gallery && bots[id].grind)
         swing = 600;
@@ -84,19 +154,40 @@ static void drawCrew(int id, int lod, int running, int board) {
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_BACK | POLY_FOG);
     for (int j = 0; j < 8; j++) {
         const RacerPart *part = rig[lod][id][j];
-        if (!part->count)
+        if (!part->count || (board && j == 7))
             continue;
         if (j < 2)
             glBindTexture(0, j == 0 ? skin[id] : 0);
         glPushMatrix();
-        if (board) {
+        if (dash) {
+            int side = (j == 3 || j == 5) ? -1 : 1;
+            int leg = j == 5 || j == 6;
+            int lift = side * cosLerp(phase);
+            glTranslatef32(part->x,
+                           part->y + (leg ? (lift > 0 ? lift / 113 : 0) : abs(swing) / 350),
+                           part->z + (leg ? side * swing / 195 : 0));
+            if (j <= 1)
+                glRotateZi(swing / 10);
+            if (j == 2)
+                glRotateYi(swing / 4);
+            if (j == 3 || j == 4) {
+                glRotateZi(side * 2350);
+                glRotateXi(1550 - side * swing / 2);
+            }
+            if (leg)
+                glRotateXi(-side * swing * 5 / 4);
+            if (j == 7) {
+                glRotateXi(1650);
+                glRotateYi(swing / 3);
+            }
+        } else if (board) {
             int side = (j == 3 || j == 5) ? -1 : 1;
             int leg = j == 5 || j == 6;
             glTranslatef32(part->x + (leg ? side * 17 : 0), part->y - (leg ? 0 : 13), part->z);
             if (j <= 1)
-                glRotateYi(-5150 + lean);
+                glRotateYi((id == 1 ? -1700 : -5150) + lean);
             if (j == 3 || j == 4)
-                glRotateZi(side * 5570 + lean);
+                glRotateZi(side * (id == 1 ? 4930 : 5570) + lean);
             if (leg)
                 glRotateYi(side * 1050);
         } else {
@@ -168,10 +259,10 @@ static void rival(int i) {
     else if (b->y)
         glRotateXi(-b->dy * 38);
     glRotateYi(16384);
-    int board = i == 2 && m >= 1400 && m < 1850 && !b->grind;
-    if (elapsed > 0 && !board)
+    int water = m >= 1400 && m < 1850 && !b->grind;
+    if (elapsed > 0 && !water)
         glRotateXi(670);
-    drawCrew(i, ai[i] - pos > 9 * M, elapsed > 0, board);
+    drawCrew(i, ai[i] - pos > 9 * M, elapsed > 0, water);
     glPopMatrix(1);
 }
 static void showroom(void) {
@@ -181,9 +272,10 @@ static void showroom(void) {
     glFrustumf32(-68, 68, -51, 51, 80, 9000);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    int board = gallery == 3 && pose == 2;
+    int board = pose == 2;
     glRotateXi(board ? 1960 : 670);
-    glTranslatef32(0, board ? -296 : -173, board ? -418 : -353);
+    glTranslatef32(0, board ? (gallery == 2 ? -328 : -296) : -173,
+                   board ? (gallery == 2 ? -456 : -418) : -353);
     glBindTexture(0, 0);
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE);
     glBegin(GL_QUADS);
@@ -194,7 +286,7 @@ static void showroom(void) {
         quad(C(5, 11, 23), p, q, (V){0, 0, 0}, (V){0, 0, 0});
     }
     glEnd();
-    glRotateYi(turn + (board ? -5660 : 0));
+    glRotateYi(turn + (board ? (gallery == 2 ? 4350 : -5660) : 0));
     drawCrew(gallery - 1, 0, pose, board);
     glFlush(0);
 }

@@ -248,8 +248,7 @@ static void ui(void) {
         center(34, "L / R   CHANGE RACER", YELLOW, 1);
         center(59, "LEFT / RIGHT   ROTATE", SNOW, 1);
         center(84, "A   RUN / REST", ICE, 1);
-        if (gallery == 3)
-            center(107, "Y   SURFBOARD", YELLOW, 1);
+        center(107, gallery==1 ? "Y   WATER RUN" : gallery==2 ? "Y   TAIL SURF" : "Y   SURFBOARD", YELLOW, 1);
         center(130, "B   BACK", SNOW, 1);
     } else if (state == 0 || state == 3) {
         label(107, 31, "T1   3200 M", YELLOW, 1);
