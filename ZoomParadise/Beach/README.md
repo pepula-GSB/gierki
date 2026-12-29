@@ -6,9 +6,9 @@
 
 ## Uruchamianie na DSi
 
-W v19 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v20 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
-Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v19 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
+Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v20 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
 
 ## Wybór zawodnika w v14
 
@@ -87,7 +87,7 @@ Na trasie jest 28 niebieskich pól przyspieszenia, 15 pomarańczowych ramp, 9 z�
 
 Trasa ma pagórki, łagodniejsze przejścia między stokami i dodatkową geometrię wybrzeża. Pierwsze 100 m ma teksturowaną nawierzchnię. Dalej, do około 220 m, silnik używa uproszczonych fragmentów drogi i mgły. W v5 trasa skręca w prawo przed pętlą i po niej, łącznie o około 92°. Górna część pętli biegnie pod innym kątem, dzięki czemu środki wjazdu i wyjazdu dzieli około 25 m. Kamera przechyla się wraz z zakrętem. Wyspy, skrzynie i brzegi mają geometrię 3D. Część dekoracji, w tym roślinność, łodzie i budynki, korzysta z płaskich tekstur.
 
-Panorama 1024 × 256 przewija się w oknie 512 × 256. Oba krańce panoramy mają identyczne kolumny pikseli. Dolny ekran pokazuje schemat przebiegu wyścigu i portrety zawodników.
+Panorama 1024 × 256 przewija się w oknie 512 × 256. Oba krańce panoramy mają identyczne kolumny pikseli. Mapka na dolnym ekranie powstaje przy starcie gry z danych toru (source/map.h), więc pokazuje jego prawdziwy kształt i pozycje zawodników. Różowe punkty to skróty, żółte to bramki, a czerwony krąg to pętla.
 
 | Dystans | Sekcja | Wskazówka |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ Panorama 1024 × 256 przewija się w oknie 512 × 256. Oba krańce panoramy maj�
 | 400–950 m | Coconut Beach | Trzymaj się lewej strony i skocz tuż przed różowym polem przy barze na 594 m |
 | 950–1400 m | Palm Pier | Na 1060 m celuj w rampę po prawej i wyląduj na szynie |
 | 1400–1850 m | Dolphin Lagoon | Przytrzymaj dół w płytkiej wodzie |
-| 1850–2350 m | Sunset Cliffs | Przy wodospadzie trzymaj lewą stronę, wlot tunelu na 2112 m |
+| 1850–2350 m | Sunset Cliffs | Trzymaj lewą stronę i wbiegnij przez wodospad, wlot tunelu na 2112 m |
 | 2350–2750 m | Paradise Loop | Rozpędź się na trzech polach, przebiegnij pętlę i wykonaj trik na wybiciu |
 | 2750–3200 m | Marina Sprint | Wykorzystaj pozostałą energię na ostatniej prostej |
 
@@ -115,6 +115,6 @@ Dane trasy, przeszkód i progów są w source/paradise_beach.h, geometria w sour
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano przez GCC ARM 13.2.1 z libnds i ndstool ze źródeł BlocksDS 2.1.0, z kodem ARM7 z v18, dopełniono do 2 MiB. SHA-256 `70a998e00e258b1f623f11c690a0f4f897de92a59054f42089fabb5bdd270e0f`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano przez GCC ARM 13.2.1 z libnds i ndstool ze źródeł BlocksDS 2.1.0, z kodem ARM7 z v18, dopełniono do 2 MiB. SHA-256 `ad5a5beff5f273236fb8dba719fbe7a69826f018b6e36418e33dbfe0e88cc3b5`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

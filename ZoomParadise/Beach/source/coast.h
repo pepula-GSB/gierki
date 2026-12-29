@@ -148,7 +148,7 @@ static void decorate(int m, int lo) {
         } else if (k < 2350) {
             if (!(k % 12))
                 prop(k % 36 ? 0 : 5, k, -w - 173, 841, 548, 1024, 0, WHITE);
-            if (k % 8 == 4)
+            if (k % 8 == 4 && (k < 2080 || k > 2108))
                 prop(1, k, -w + 18, -8, 431, 305, 1, WHITE);
         }
         int d = path[k + 12].yaw - path[k].yaw;

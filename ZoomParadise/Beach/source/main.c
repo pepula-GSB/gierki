@@ -75,6 +75,7 @@ static void init(void) {
     makeCargo();
     loadCrew();
     roadInit();
+    buildMap();
     startRace();
 }
 static volatile unsigned frames;

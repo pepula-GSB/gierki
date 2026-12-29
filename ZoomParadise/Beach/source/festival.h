@@ -110,10 +110,7 @@ static const Sight sights[] = {
     {1392, MASK, -1, 224, 403, 969},         {1472, FALLS, -1, 1331, 1471, 2406},
     {1533, MASK, 1, 310, 433, 1024},         {1614, FALLS, 1, 1472, 1549, 2512},
     {1710, FALLS, -1, 1240, 1315, 2330},     {1801, MASK, -1, 301, 429, 1024},
-    {1856, MASK, 1, 236, 369, 982},          {1912, FALLS, -1, 502, 745, 2315},
-    {1988, MASK, 1, 304, 469, 1193},         {2078, FALLS, -1, 571, 778, 2424},
-    {2155, FALLS, -1, 541, 719, 2640},       {2278, FALLS, -1, 453, 645, 2225},
-    {2344, MASK, 1, 321, 509, 1219},         {2633, MASK, -1, 311, 447, 1086},
+    {1856, MASK, 1, 236, 369, 982},          {1988, MASK, 1, 304, 469, 1193},         {2344, MASK, 1, 321, 509, 1219},         {2633, MASK, -1, 311, 447, 1086},
     {2775, LIGHTHOUSE, 1, 2208, 1254, 3560}, {2870, JUICE, -1, 482, 661, 1001},
     {2947, SURF, 1, 358, 513, 692},          {3060, LIGHTHOUSE, 1, 2186, 1105, 3385},
     {3114, JUICE, -1, 421, 561, 947}};
@@ -136,21 +133,6 @@ static void sunSails(int m, int start) {
              add(tip, 0, 13, 0));
     }
 }
-static void cascade(int k, int m) {
-    if (!nearby(k, m, 118))
-        return;
-    int x = -width(k) * M;
-    for (int i = 0; i < 6; i++) {
-        int a = k + i;
-        quad(i % 2 ? TEAL : OCEAN, place(a, x - 27, 0), place(a + 1, x - 27, 0),
-             place(a + 1, x - 161, 1330), place(a, x - 161, 1330));
-        int y = (12288 + i * 491 - clockTick * 19) & 1023;
-        int edge = x - 18 - y / 10;
-        quad(C(22, 31, 31), place(a, edge, y), place(a + 1, edge, y + 31),
-             place(a + 1, edge - 21, y + 212), place(a, edge - 13, y + 145));
-        panel(WHITE, place(a, x - 22, 4), 58, 75 + sinLerp(i * 7941 + clockTick * 530) / 86);
-    }
-}
 static void festivalDraw(int m, int lo) {
     glBindTexture(0, 0);
     glBegin(GL_QUADS);
@@ -167,9 +149,6 @@ static void festivalDraw(int m, int lo) {
     sunSails(m, 536);
     sunSails(m, 674);
     sunSails(m, 864);
-    cascade(1914, m);
-    cascade(2076, m);
-    cascade(2270, m);
     bridge(1080, m);
     bridge(1332, m);
     hoops(m);

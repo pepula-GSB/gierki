@@ -177,16 +177,6 @@ static void extras(int m) {
             panel(i % 2 ? TEAL : WHITE, add(v, i * 60, 147, 0), 25,
                   575 - abs(i) * 147 + sinLerp(clockTick * 453) / 40);
     }
-    if (m >= 1860 && m < 2135) {
-        for (int k = 2088; k < 2116; k += 4)
-            if (k < m + 84) {
-                V v = place(k, -814, 0);
-                quad(k % 8 ? OCEAN : TEAL, v, place(k + 4, -814, 0), place(k + 4, -924, 1710),
-                     place(k, -924, 1710));
-                int y = (2000 - clockTick * 13 + k * 75) & 1023;
-                panel(WHITE, add(v, 41, y, 0), 32, 181);
-            }
-    }
     for (int i = 0; i < 3; i++) {
         int k = starts[i];
         if (i == 1 || k < m || k > m + 70)

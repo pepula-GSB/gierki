@@ -77,14 +77,6 @@ static void road(int m, int n) {
             int x = (m * 317 + j * 731) % (2 * w - 120) - w;
             field(m, m + 1, x, x + 31, 3, C(30, 22, 11));
         }
-    if (m >= 1850 && m < 2350) {
-        if (m >= 2100 && m < 2240) {
-            quad(C(8, 10, 9), place(m, -w, 480), place(n, -b, 480), place(n, -b / 2, 480),
-                 place(m, -w / 2, 480));
-            quad(m < 2116 ? TEAL : C(8, 11, 8), place(m, -w / 2, 0), place(n, -b / 2, 0),
-                 place(n, -b / 2, 480), place(m, -w / 2, 480));
-        }
-    }
 }
 static void scenery(int m) {
     if (m > 3199)

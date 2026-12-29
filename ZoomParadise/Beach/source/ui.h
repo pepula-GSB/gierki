@@ -51,20 +51,17 @@ static void center(int y, const char *s, int c, int scale) {
     label(x, y, s, c, scale);
 }
 extern const u16 raceui[];
-static int routeX(int m) {
-    // Measured centre line on the illustrated course map, from beach to flag.
-    static const int xs[] = {34, 32, 32, 36, 41, 49, 60, 65, 63, 56, 52, 55, 64, 71, 72};
-    int u = m * 14 / 3200;
-    return 7 + xs[u] + (u == 14 ? 0 : (xs[u + 1] - xs[u]) * (m * 14 % 3200) / 3200);
-}
-static int routeY(int m) { return 139 - m * 93 / 3200; }
-static void pin(int d, int c) {
-    if (d > END)
-        d = END;
-    int x = routeX(d / M), y = routeY(d / M);
-    rect(x - 4, y - 4, 9, 9, INK);
-    rect(x - 3, y - 3, 7, 7, SNOW);
-    rect(x - 2, y - 2, 5, 5, c);
+#include "map.h"
+// Rivals use smaller markers, so a pack stays readable on tight bends.
+static void pin(int d, int c, int big) {
+    int x, y;
+    mapPoint(d / M, &x, &y);
+    x += 7;
+    y += 30;
+    int r = big ? 4 : 3;
+    rect(x - r, y - r, 2 * r + 1, 2 * r + 1, INK);
+    rect(x - r + 1, y - r + 1, 2 * r - 1, 2 * r - 1, SNOW);
+    rect(x - r + 2, y - r + 2, 2 * r - 3, 2 * r - 3, c);
 }
 // The dial shares the HUD palette. Cache its chrome bezel and tick marks.
 static void speedDial(void) {
@@ -319,7 +316,9 @@ static void ui(void) {
             int m = (i == 3 ? pos : ai[i]) / M;
             if (m > 3200)
                 m = 3200;
-            int point = routeX(m) + 256 * routeY(m);
+            int x, y;
+            mapPoint(m, &x, &y);
+            int point = x + 256 * y;
             if (pins[i] != point)
                 dirty |= 2;
             pins[i] = point;
@@ -327,11 +326,11 @@ static void ui(void) {
         if (dirty & 2) {
             rect(5, 28, 95, 122, INK);
             for (int y = 0; y < 118; y++)
-                memcpy(screen + (30 + y) * 256 + 7, raceui + 4 * 570 + y * 91, 182);
+                memcpy(screen + (30 + y) * 256 + 7, mapImage + y * MAP_W, 2 * MAP_W);
             const int pinColor[] = {LIME, ROSE, BROWN, ICE};
             for (int i = 0; i < 3; i++)
-                pin(ai[i], pinColor[racerId(i)]);
-            pin(pos, ORANGE);
+                pin(ai[i], pinColor[racerId(i)], 0);
+            pin(pos, ORANGE, 1);
         }
         if (gallery) {
             rect(3, 27, 249, 125, INK);

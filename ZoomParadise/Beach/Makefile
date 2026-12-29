@@ -2,7 +2,7 @@ export BLOCKSDS ?= /opt/wonderful/thirdparty/blocksds/core
 NAME := ParadiseBeach
 GAME_TITLE := Zoom Paradise
 GAME_SUBTITLE := ParadiseBeach
-GAME_AUTHOR := Island Run v19
+GAME_AUTHOR := Island Run v20
 GAME_ICON := $(BLOCKSDS)/sys/icon.bmp
 NDSTOOL_ARGS := -uc 2
 override ARCH := -marm -mcpu=arm946e-s+nofp

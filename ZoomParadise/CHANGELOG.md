@@ -2,6 +2,15 @@
 
 Najnowsza wersja jest na górze. Wszystkie wpisy dotyczą trasy Paradise Beach (World 1 · T1).
 
+## v20 · 2026-12-29
+
+- Mapka na dolnym ekranie odpowiada prawdziwemu torowi. Gra rysuje ją z danych trasy, więc kolejne trasy dostaną własną bez rysowania.
+- Na mapce widać skróty, bramki, pętlę, start i metę. Znaczniki rywali są mniejsze, żeby się nie zlewały.
+- Klif na końcu laguny ma front i jest pełną skałą. Wcześniej z przodu było widać tylko cienką ściankę.
+- Wejście do skrótu na klifach jest ukryte za wodospadem, przez który się wbiega. Tunel ma skalne ściany i sufit.
+- Drugi wodospad spada z klifu do laguny. Oba mają płynącą wodę i pianę, a płaskie niebieskie pasy zniknęły.
+- Bok drogi nad morzem jest skałą, a nie szarą płaszczyzną.
+
 ## v19 · 2026-12-29
 
 **Naprawiono**

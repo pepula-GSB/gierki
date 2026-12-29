@@ -4,7 +4,7 @@
  NAME := ParadiseBeach
  GAME_TITLE := Zoom Paradise
  GAME_SUBTITLE := ParadiseBeach
--GAME_AUTHOR := Island Run v19
+-GAME_AUTHOR := Island Run v20
 +GAME_AUTHOR := DS + DSi test
  GAME_ICON := $(BLOCKSDS)/sys/icon.bmp
  NDSTOOL_ARGS := -uc 2
@@ -76,9 +76,9 @@
      loadCrew();
 +    bootStage(7, "07 TRACK");
      roadInit();
+     buildMap();
      startRace();
- }
-@@ -86,8 +108,12 @@
+@@ -87,8 +109,12 @@
      init();
      int prev = 0;
      unsigned last = 0, fpsStart = 0, rendered = 0;

@@ -1,5 +1,54 @@
 // UV-mapped shipping crates. A 32x32 direct-colour tile uses 2 KiB.
-static int crateTile, cliffTile;
+static int crateTile, cliffTile, waterTile;
+static int shadeGap(int a, int b) {
+    int r = (a & 31) - (b & 31), g = (a >> 5 & 31) - (b >> 5 & 31), l = (a >> 10) - (b >> 10);
+    return r * r + 2 * g * g + l * l;
+}
+// Pack the scratch tile to 16 colours. Bank A is full, so every kilobyte counts.
+// Merge the two closest shades until they fit, which keeps small bright details.
+static int packTile(int w, int h, int flags) {
+    static u16 pal[64] __attribute__((aligned(4)));
+    int hits[64] = {0}, used = 0, id;
+    for (int i = 0; i < w * h; i++) {
+        int c = pixels[i] & 32767, j = 0;
+        while (j < used && pal[j] != c)
+            j++;
+        if (j == used && used < 64)
+            pal[used++] = c;
+        if (j < 64)
+            hits[j]++;
+    }
+    while (used > 16) {
+        int best = 1 << 30, a = 0, b = 1;
+        for (int i = 0; i < used; i++)
+            for (int j = i + 1; j < used; j++)
+                if (shadeGap(pal[i], pal[j]) < best) {
+                    best = shadeGap(pal[i], pal[j]);
+                    a = hits[i] >= hits[j] ? i : j;
+                    b = i + j - a;
+                }
+        hits[a] += hits[b];
+        used--;
+        pal[b] = pal[used];
+        hits[b] = hits[used];
+    }
+    u8 *out = (u8 *)pixels;
+    for (int i = 0; i < w * h; i++) {
+        int c = pixels[i] & 32767, index = 0;
+        for (int j = 1; j < used; j++)
+            if (shadeGap(c, pal[j]) < shadeGap(c, pal[index]))
+                index = j;
+        out[i / 2] = i & 1 ? out[i / 2] | index << 4 : index;
+    }
+    DC_FlushRange(out, w * h / 2);
+    DC_FlushRange(pal, 32);
+    glGenTextures(1, &id);
+    glBindTexture(0, id);
+    glTexImage2D(0, 0, GL_RGB16, w == 32 ? TEXTURE_SIZE_32 : TEXTURE_SIZE_64,
+                 h == 32 ? TEXTURE_SIZE_32 : TEXTURE_SIZE_64, 0, flags, out);
+    glColorTableEXT(0, 0, 16, 0, 0, pal);
+    return id;
+}
 static void makeCargo(void) {
     for (int j = 0; j < 32; j++)
         for (int i = 0; i < 32; i++) {
@@ -26,10 +75,7 @@ static void makeCargo(void) {
                 c = WHITE;
             pixels[j * 32 + i] = c | BIT(15);
         }
-    DC_FlushRange(pixels, 2048);
-    glGenTextures(1, &crateTile);
-    glBindTexture(0, crateTile);
-    glTexImage2D(0, 0, GL_RGBA, TEXTURE_SIZE_32, TEXTURE_SIZE_32, 0, 0, pixels);
+    crateTile = packTile(32, 32, 0);
     for (int j = 0; j < 32; j++)
         for (int i = 0; i < 32; i++) {
             int u = (i + j / 4) % 16, v = (j + sinLerp(i * 1024) / 1970 + 32) % 32;
@@ -43,10 +89,20 @@ static void makeCargo(void) {
                 col = C(7 + t, 18 + t * 3, 4);
             pixels[j * 32 + i] = col | BIT(15);
         }
-    DC_FlushRange(pixels, 2048);
-    glGenTextures(1, &cliffTile);
-    glBindTexture(0, cliffTile);
-    glTexImage2D(0, 0, GL_RGBA, TEXTURE_SIZE_32, TEXTURE_SIZE_32, 0, 0, pixels);
+    cliffTile = packTile(32, 32, 0);
+    // Falling water: a few broad bands in five flat shades, like the painted falls.
+    // Whole periods along both axes keep the scrolling loop seamless.
+    static const int shades[] = {C(5, 21, 29), C(10, 25, 31), C(17, 29, 31), C(25, 31, 31), WHITE};
+    for (int j = 0; j < 64; j++)
+        for (int i = 0; i < 64; i++) {
+            int bend = sinLerp(j * 512) / 3;
+            int v = sinLerp(i * 512 * 5 + bend) + sinLerp(i * 512 * 3 + 9000) * 3 / 4 +
+                    sinLerp(i * 512 * 9 + j * 512 + 4000) / 2 +
+                    sinLerp(j * 512 * 2 + i * 512 * 7) / 2;
+            int level = v < -3400 ? 0 : v < -900 ? 1 : v < 2100 ? 2 : v < 4700 ? 3 : 4;
+            pixels[j * 64 + i] = shades[level] | BIT(15);
+        }
+    waterTile = packTile(64, 64, GL_TEXTURE_WRAP_S | GL_TEXTURE_WRAP_T);
 }
 static void plank(int col, V a, V b, V c, V d) {
     glColor(col);
@@ -136,6 +192,136 @@ static V coastalPoint(int k, int side, int dx, int y) {
     v.y = y - origin.y;
     return v;
 }
+// The cliff meets the lagoon as a solid headland, stepping down into the sea.
+// Without it the runner sees the thin end of the roadside wall and sky behind.
+static void headland(int m) {
+    static const int out[] = {50, 760, 1560, 2420, 3300, 4300};
+    static const int back[] = {0, 5, 1, 8, 4, 12};
+    static const int rise[] = {1300, 1660, 1390, 1540, 930, 300};
+    if (m >= 1862 || m < 1850 - 215)
+        return;
+    int crest = path[1850].p.y;
+    for (int j = 0; j < 5; j++) {
+        int k = 1850 + back[j], n = 1850 + back[j + 1];
+        // Lean the top edge back, like the roadside face.
+        plank(j % 2 ? C(25, 26, 24) : WHITE, coastalPoint(n, -1, out[j + 1], -70),
+              coastalPoint(k, -1, out[j], -70),
+              coastalPoint(k + (j ? 3 : 0), -1, out[j] + (j ? 60 : 166), crest + rise[j]),
+              coastalPoint(n + 3, -1, out[j + 1] + 60, crest + rise[j + 1]));
+    }
+    // Boulders break the straight waterline.
+    for (int j = 0; j < 3; j++) {
+        int dx = 330 + j * 900, high = 190 + j * 70;
+        V a = coastalPoint(1846 - j % 2 * 2, -1, dx + 260, -70),
+          b = coastalPoint(1845 - j % 2 * 2, -1, dx - 230, -70);
+        plank(C(27, 28, 27), a, b, add(b, -90, high, -170), add(a, 110, high + 60, -170));
+    }
+}
+// Rock shell around the shortcut: outer face, sloping roof and a framed mouth.
+static void tunnelShell(int lo, int m) {
+    enum { FROM = 2100, TO = 2240, WALL = 600, EAVE = 1010 };
+    for (int k = lo; k < m + 130; k += 4) {
+        if (k < FROM || k >= TO)
+            continue;
+        int w = width(k) * M, tint = k % 8 ? WHITE : C(26, 28, 26);
+        plank(C(14, 15, 16), place(k, -w - 60, 480), place(k + 4, -w - 60, 480),
+              place(k + 4, -w / 2 - 20, 480), place(k, -w / 2 - 20, 480));
+        plank(tint, place(k, -w / 2, 0), place(k + 4, -w / 2, 0), place(k + 4, -w / 2 - 25, WALL),
+              place(k, -w / 2 - 25, WALL));
+        plank(C(22, 27, 20), place(k, -w / 2 - 25, WALL), place(k + 4, -w / 2 - 25, WALL),
+              place(k + 4, -w - 200, EAVE), place(k, -w - 200, EAVE));
+    }
+    if (FROM < m - 6 || FROM > m + 160)
+        return;
+    int w = width(FROM) * M;
+    plank(WHITE, place(FROM, -w - 60, 480), place(FROM, -w / 2, 480), place(FROM, -w / 2 - 25, WALL),
+          place(FROM, -w - 200, EAVE));
+}
+static V mix(V a, V b, int t) {
+    return add(a, mul(b.x - a.x, t), mul(b.y - a.y, t), mul(b.z - a.z, t));
+}
+// Water faces the runner, bows out over the edge and widens as it drops.
+// Corners run bottom left, bottom right, top right, top left.
+static void sheet(V a, V b, V c, V d, V toward, int alpha) {
+    static const int drop[] = {0, 330, 1250, 2700, 4096};
+    static const int bow[] = {-1100, 900, 2100, 2600, 2700};
+    int fall = 1024 - (clockTick * 26 & 1023);
+    glBindTexture(0, waterTile);
+    glPolyFmt(POLY_ALPHA(alpha) | POLY_CULL_NONE | POLY_FOG | POLY_ID(9));
+    glBegin(GL_QUADS);
+    for (int j = 0; j < 4; j++) {
+        V p[4] = {mix(d, a, drop[j + 1]), mix(c, b, drop[j + 1]), mix(c, b, drop[j]),
+                  mix(d, a, drop[j])};
+        for (int i = 0; i < 4; i++) {
+            int row = i < 2 ? j + 1 : j, o = bow[row];
+            glColor(row == 0 ? WHITE : row == 2 ? C(27, 30, 31) : WHITE);
+            glTexCoord2t16(i == 0 || i == 3 ? 0 : 1023, fall + drop[row] * 3 / 8);
+            pt(add(p[i], mul(toward.x, o), mul(toward.y, o), mul(toward.z, o)));
+        }
+    }
+    glEnd();
+}
+// Rounded foam mound built from overlapping hexagons. Cyan behind, white in front.
+static void foam(V a, V b, V toward, int size) {
+    glBindTexture(0, 0);
+    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE | POLY_FOG);
+    glBegin(GL_QUADS);
+    for (int layer = 0; layer < 2; layer++)
+        for (int j = 0; j < 7; j++) {
+            int edge = abs(j - 3), t = clockTick * 420 + j * 9100 + layer * 5000;
+            int radius = size * (10 - edge * (layer ? 2 : 1)) / 10 + mul(size / 7, sinLerp(t));
+            V v = mix(a, b, j * 4096 / 6 + (layer ? 0 : 250));
+            int o = 2900 + layer * 500;
+            v = add(v, mul(toward.x, o), mul(toward.y, o) + radius / 3 + (layer ? 0 : size / 3),
+                    mul(toward.z, o));
+            int h = radius * 7 / 8, x = radius / 2, c = layer ? WHITE : C(19, 30, 31);
+            quad(c, add(v, -radius, 0, 0), add(v, -x, h, 0), add(v, x, h, 0), add(v, radius, 0, 0));
+            quad(c, add(v, -radius, 0, 0), add(v, -x, -h, 0), add(v, x, -h, 0),
+                 add(v, radius, 0, 0));
+        }
+    glEnd();
+}
+// The shortcut hides behind a fall that drops across its mouth.
+static void tunnelFall(int m) {
+    enum { K = 2100, TOP = 1290 };
+    if (m > K + 14 || m < K - 160)
+        return;
+    int w = width(K) * M, in = -w / 2, out = -w;
+    V toward = rel(place(K - 1, 0, 0), place(K, 0, 0));
+    glBindTexture(0, cliffTile);
+    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE | POLY_FOG);
+    glBegin(GL_QUADS);
+    // Shaded recess above the mouth, then a buttress with a face, side and roof.
+    plank(C(17, 18, 18), place(K, out - 60, 470), place(K, in, 470), place(K, in - 40, TOP + 10),
+          place(K, out - 240, TOP + 10));
+    plank(WHITE, place(K - 1, in - 30, 0), place(K - 1, in + 80, 0), place(K - 1, in - 20, 1190),
+          place(K - 1, in - 130, 1430));
+    plank(C(24, 25, 24), place(K - 1, in + 80, 0), place(K + 14, in, 0), place(K + 14, in - 25, 610),
+          place(K - 1, in - 20, 1190));
+    plank(C(27, 30, 24), place(K - 1, in - 20, 1190), place(K + 14, in - 25, 600),
+          place(K + 24, out - 200, 1010), place(K - 1, out - 240, TOP + 70));
+    // Stones on the lip split the edge of the water.
+    plank(C(29, 30, 28), place(K - 2, out - 250, TOP - 90), place(K - 2, out - 60, TOP - 40),
+          place(K - 1, out - 80, TOP + 130), place(K - 1, out - 270, TOP + 190));
+    glEnd();
+    V a = place(K, out - 40, -10), b = place(K, in - 20, -10), c = place(K, in - 110, TOP),
+      d = place(K, out - 110, TOP);
+    // Thin enough at close range to show the way in.
+    sheet(a, b, c, d, toward, m > K - 45 ? 23 : 31);
+    foam(a, b, toward, 92);
+}
+// A second fall leaves the headland and lands in the lagoon.
+static void lagoonFall(int m) {
+    enum { K = 1850 };
+    if (m > K + 6 || m < K - 200)
+        return;
+    int crest = path[K].p.y + 1400;
+    V toward = rel(place(K - 1, 0, 0), place(K, 0, 0));
+    V a = coastalPoint(K, -1, 1390, -66), b = coastalPoint(K, -1, 900, -66),
+      c = coastalPoint(K + 3, -1, 960, crest), d = coastalPoint(K + 3, -1, 1330, crest);
+    sheet(a, b, c, d, toward, 31);
+    foam(a, b, toward, 185);
+}
 static void oceanAndCliff(int lo, int m) {
     glBindTexture(0, tile[3]);
     glBegin(GL_QUADS);
@@ -167,7 +353,20 @@ static void oceanAndCliff(int lo, int m) {
             plank(k % 8 ? WHITE : C(27, 29, 27), place(k, l - 50, -40), place(k + 4, r - 50, -40),
                   place(k + 4, r - b, 1300), place(k, l - a, 1300));
         }
+    // Rock below the seaward edge. The road climbs well above the water here.
+    for (int k = lo & ~7; k < m + 175; k += 8)
+        if (k >= 1848 && k < 2352) {
+            int w = width(k) * M, b = width(k + 8) * M;
+            plank(k % 16 ? C(26, 27, 26) : C(23, 24, 24), coastalPoint(k, 1, 240, -70),
+                  coastalPoint(k + 8, 1, 240, -70), place(k + 8, b, -4), place(k, w, -4));
+        }
+    headland(m);
+    tunnelShell(lo, m);
     glEnd();
+    lagoonFall(m);
+    tunnelFall(m);
+    glBindTexture(0, 0);
+    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE | POLY_FOG);
     glBindTexture(0, 0);
 }
 static void shoreline(int lo, int m) {
@@ -181,7 +380,8 @@ static void shoreline(int lo, int m) {
             int w = width(k) * M + margin, b = width(n) * M + margin;
             V a = place(k, s * w, margin ? -36 : 0), d = place(n, s * b, margin ? -36 : 0);
             V c = coastalPoint(n, s, margin + 185, -66), f = coastalPoint(k, s, margin + 185, -66);
-            quad(k < 952 || k >= 2752 ? (s < 0 ? C(8, 19, 7) : C(31, 26, 15))
+            if (k < 1848 || k >= 2352)
+                quad(k < 952 || k >= 2752 ? (s < 0 ? C(8, 19, 7) : C(31, 26, 15))
                  : k < 1400           ? C(17, 9, 3)
                                       : C(11, 17, 21),
                  a, d, c, f);
