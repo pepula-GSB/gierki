@@ -187,10 +187,20 @@ static void testBots(void) {
     startRace();
     int finished[3] = {0};
     unsigned touched = 0;
+    int fired[3] = {0};
     while (elapsed < 11000 && (!finished[0] || !finished[1] || !finished[2])) {
         advance(0, 0);
         for (int i = 0; i < 3; i++) {
             Bot *b = &bots[i];
+            if (b->drift) {
+                assert(!b->penalty && !b->dy && !b->y && !b->grind);
+                assert(curveAt(ai[i] / M) && b->entry >= 36);
+            }
+            if (b->releases != fired[i]) {
+                assert(!b->drift && b->driftTicks >= 12 && b->driftTicks <= 72);
+                assert(b->driftSpeed >= 58 && b->driftSpeed <= 86);
+                fired[i] = b->releases;
+            }
             if (b->grind) {
                 int k = b->grind - 1;
                 touched |= 1u << k;
@@ -199,17 +209,20 @@ static void testBots(void) {
             }
             if (!finished[i] && ai[i] >= END) {
                 finished[i] = elapsed;
-                printf("Bot %d: %.2f sec, %d pads, %d ramps, %d rails (%d high), %d boosts\n", i,
-                       elapsed / 60.0, b->padsUsed, b->jumps, b->rides, b->high, b->boosts);
-                assert(b->padsUsed >= 18 && b->jumps == NUM(ramps));
+                printf("Bot %d: %.2f sec, %d pads, %d ramps, %d rails (%d high), %d boosts, %d drifts\n", i,
+                       elapsed / 60.0, b->padsUsed, b->jumps, b->rides, b->high, b->boosts, b->releases);
+                assert(b->releases >= 6 && b->padsUsed >= 18 && b->jumps == NUM(ramps));
                 assert(b->rides == ALT_RAIL && b->high && b->boosts >= 7);
             }
         }
     }
+    assert(finished[0] >= 125 * 60 && finished[0] <= 128 * 60);
+    assert(finished[0] < finished[1] && finished[1] < finished[2]);
     assert(touched == (1u << NUM(rails)) - 1);
     assert(!pos && !score && !breaks && energy == 300);
     startRace();
     for (int i = 0; i < 3; i++) {
+        assert(!bots[i].drift && !bots[i].releases && !bots[i].driftTicks);
         assert(finished[i] && !bots[i].speed && !bots[i].charge && !bots[i].rides);
     }
 }
@@ -316,26 +329,32 @@ static void testResults(void) {
     char dir[] = "/tmp/beach-records-XXXXXX";
     char *cwd = getcwd(NULL, 0);
     assert(cwd && mkdtemp(dir) && !chdir(dir));
-    finishRun(0, 175 * 60);
+    const int seconds[] = {160, 145, 134, 125};
+    for (int i = 0; i < 4; i++) {
+        assert(medalFor(seconds[i] * 60) == i + 1);
+        assert(medalFor(seconds[i] * 60 + 1) == i);
+    }
+    assert(medalFor(138 * 60) == 2);
+    finishRun(0, 160 * 60);
     assert(recordStatus == -1 && best.medals[0] == 1);
     storage = 1;
-    finishRun(0, 150 * 60);
+    finishRun(0, 145 * 60);
     assert(recordStatus == 1 && best.medals[0] == 2);
-    finishRun(1, 145 * 60);
+    finishRun(1, 134 * 60);
     assert(recordStatus == 1 && best.medals[1] == 3);
-    finishRun(0, 139 * 60);
+    finishRun(0, 125 * 60);
     assert(recordStatus == 1 && best.medals[0] == 4);
-    finishRun(0, 150 * 60);
+    finishRun(0, 145 * 60);
     assert(!recordStatus);
     memset(&best, 0, sizeof best);
     loadResults();
-    assert(best.ticks[0] == 139 * 60 && best.ticks[1] == 145 * 60);
+    assert(best.ticks[0] == 125 * 60 && best.ticks[1] == 134 * 60);
     FILE *f = fopen(savePath[saveSlot], "wb");
     assert(f && !fclose(f));
     memset(&best, 0, sizeof best);
     loadResults();
-    assert(best.ticks[0] == 150 * 60 && best.ticks[1] == 145 * 60);
-    Results old = {1, {9360, 9000, 8700, 8340}, {2, 2, 3, 4}, 0};
+    assert(best.ticks[0] == 145 * 60 && best.ticks[1] == 134 * 60);
+    Results old = {1, {9600, 8700, 8040, 7500}, {1, 3, 4, 4}, 0};
     old.check = resultCheck(&old);
     assert(!remove(savePath[0]) && !remove(savePath[1]));
     f = fopen(savePath[0], "wb");
@@ -345,7 +364,7 @@ static void testResults(void) {
     assert(!memcmp(best.ticks, old.ticks, sizeof old.ticks));
     for (int i = 0; i < 4; i++)
         assert(best.medals[i] == i + 1);
-    finishRun(1, 8999);
+    finishRun(1, 8699);
     assert(recordStatus == 1 && best.medals[0] == 1);
     assert(!remove(savePath[0]) && !remove(savePath[1]) && !chdir(cwd) && !rmdir(dir));
     free(cwd);

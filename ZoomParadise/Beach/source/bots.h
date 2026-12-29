@@ -2,6 +2,7 @@
 typedef struct {
     int penalty, speed, y, dy, slope, grind, aim, surge, charge, turbo;
     int pad, ramp, box, padsUsed, jumps, rides, high, boosts;
+    int drift, entry, locked, driftSpeed, driftTicks, releases;
 } Bot;
 static Bot bots[3];
 
@@ -36,8 +37,22 @@ static void runBot(int i) {
         goal = pad->x * M + bias;
     if (b->aim)
         goal = railX(b->aim - 1, p);
+    int bend = curveAt(m), side = (bend > 0) - (bend < 0);
+    // Leave room to steer into the next pad or ramp before committing to a slide.
+    int canTurn = side && (goal - x) * side < 160 && !b->locked && !b->grind &&
+                  !b->penalty && !b->y && !b->dy && (m < 1400 || m >= 1850);
+    if (canTurn && (b->drift || b->speed >= 36)) {
+        if (!b->drift)
+            b->entry = b->speed;
+        b->drift = addDrift(b->drift, b->entry, bend);
+    }
     if (!b->grind) {
-        x += CLAMP(goal - x, -16, 16);
+        if (b->drift && canTurn) {
+            int outward = side * 13;
+            x += CLAMP(goal - x + outward, -19, 19) - outward;
+        } else {
+            x += CLAMP(goal - x, -16, 16);
+        }
         x = CLAMP(x, -edge, edge);
     }
     // Jump only if the landing won't interfere with the next ramp.
@@ -59,11 +74,16 @@ static void runBot(int i) {
         b->charge -= 4;
         b->boosts++;
     }
-    const int pace[] = {35, 34, 33};
+    const int pace[] = {40, 38, 36};
     int cruise = pace[i] + ((elapsed / 140 + i * 5) % 7) - 3;
     int target = m < 76 ? 43 - i : cruise;
     if (b->surge || b->turbo)
         target = m < 76 ? 80 - 2 * i : 68 - i;
+    if (b->driftTicks) {
+        if (target < b->driftSpeed)
+            target = b->driftSpeed;
+        b->driftTicks--;
+    }
     if (b->grind)
         target = 86;
     if (b->penalty) {
@@ -98,7 +118,7 @@ static void runBot(int i) {
         x = railX(k, p);
         b->y = railY(k, p > end ? end : p);
         if (p >= end) {
-            b->dy = 19;
+            b->dy = dr < 30 * M ? 15 : 19;
             b->grind = 0;
             b->surge = 18;
         }
@@ -140,6 +160,22 @@ static void runBot(int i) {
             }
         }
     }
+    // A landing, jump or collision takes precedence over a release on this tick.
+    int exitBend = bend * curveAt(p / M) <= 0;
+    if (b->penalty || b->dy || b->y || b->grind) {
+        b->drift = b->driftTicks = 0;
+    } else if (exitBend || !canTurn || b->drift >= DRIFT_MAX - i * 2000) {
+        if (b->drift >= DRIFT_READY && !b->locked) {
+            driftReward(b->drift, &b->driftSpeed, &b->driftTicks);
+            if (b->speed < b->driftSpeed)
+                b->speed = b->driftSpeed;
+            b->locked = 1;
+            b->releases++;
+        }
+        b->drift = 0;
+    }
+    if (exitBend)
+        b->locked = 0;
     botX[i] = x;
     ai[i] = p >= END ? END + 36000 - CLAMP(elapsed, 0, 36000) : p;
 }

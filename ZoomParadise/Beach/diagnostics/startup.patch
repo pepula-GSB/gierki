@@ -4,7 +4,7 @@
  NAME := ParadiseBeach
  GAME_TITLE := Zoom Paradise
  GAME_SUBTITLE := ParadiseBeach
--GAME_AUTHOR := Island Run v17
+-GAME_AUTHOR := Island Run v18
 +GAME_AUTHOR := DS + DSi test
  GAME_ICON := $(BLOCKSDS)/sys/icon.bmp
  LIBDIRS := $(BLOCKSDS)/libs/maxmod

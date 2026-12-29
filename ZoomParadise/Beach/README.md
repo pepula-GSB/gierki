@@ -6,7 +6,7 @@
 
 ## Uruchamianie na DSi
 
-W v17 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v18 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
 Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli potwierdzono ekran START OK w trybie DS w starszym teście ZPTEST. Pomiary v17 poniżej dotyczą emulatora. Uruchomienie paczki przez TWiLight Menu++ i natywny tryb DSi pozostają do sprawdzenia na sprzęcie.
 
@@ -37,6 +37,10 @@ Próg skrętu wynosi 16 jednostek na metr, a próg prędkości wejścia 36. Każ
 ## Wyścig w v8
 
 Rywale celują w pola przyspieszenia i rampy. Po wybiciu kierują się na wybraną szynę, a po lądowaniu jadą po niej do końca. Na każdej parze jedna postać wybiera różową szynę. Na prostych rywale wydają energię zdobywaną na szynach i polach przyspieszenia. Nie zabierają ananasów graczowi. Próbują przeskakiwać skrzynie, a po zderzeniu zwalniają. Skrzynie pozostają na trasie dla gracza.
+
+## Drift rywali w v18
+
+Na łukach rywale ładują drift od prędkości 36. Obowiązuje ich ten sam przelicznik punktów, prędkości i czasu wystrzału co gracza. Celują w różne poziomy naładowania i mogą puścić drift wcześniej, żeby ustawić się do następnej rampy. Po skoku lub zderzeniu tracą punkty. Podczas ślizgu na wodzie i na pętli nie driftują. Ich tempo nie zależy od przewagi gracza.
 
 ## Rywale w v7
 
@@ -97,20 +101,20 @@ Panorama 1024 × 256 przewija się w oknie 512 × 256. Oba krańce panoramy maj�
 
 Trasa zawiera 165 zwykłych, 6 złotych i 3 kryształowe ananasy. Dziesięć kolejnych zwykłych daje dodatkowe 10% energii. Cztery bramki mierzą postęp. Dwa skróty prowadzą automatycznie po szybszym pasie. Kryształy dotyczą bieżącego wyścigu.
 
-## Wyniki i testy v17
+## Wyniki i testy v18
 
-Gra zapisuje najlepszy czas i medal osobno dla każdej postaci. Widać je przy wyborze zawodnika. W katalogu głównym karty powstają naprzemiennie pliki zoom_beach_a.dat i zoom_beach_b.dat. BEST IN RAM ONLY oznacza, że rekord jest dostępny tylko do wyłączenia gry. Medal przy wczytaniu wynika z czasu według aktualnych progów. Stary medal w pliku nadal wchodzi do sumy kontrolnej. Przy pierwszym tworzeniu wirtualnej karty w teście v16 w melonDS DS zapis zniknął po restarcie mimo komunikatu NEW BEST SAVED. W drugim pełnym biegu na istniejącej karcie po restarcie wrócił czas 2:44,21 i brąz. Progi wynoszą 2:19 dla platyny, 2:25 dla złota, 2:30 dla srebra i 2:55 dla brązu.
+Gra zapisuje najlepszy czas i medal osobno dla każdej postaci. Widać je przy wyborze zawodnika. W katalogu głównym karty powstają naprzemiennie pliki zoom_beach_a.dat i zoom_beach_b.dat. BEST IN RAM ONLY oznacza, że rekord jest dostępny tylko do wyłączenia gry. Medal przy wczytaniu wynika z czasu według aktualnych progów. Stary medal w pliku nadal wchodzi do sumy kontrolnej. Przy pierwszym tworzeniu wirtualnej karty w teście v16 w melonDS DS zapis zniknął po restarcie mimo komunikatu NEW BEST SAVED. W drugim pełnym biegu na istniejącej karcie po restarcie wrócił czas 2:44,21 i brąz. Progi wynoszą 2:05 dla platyny, 2:14 dla złota, 2:25 dla srebra i 2:40 dla brązu. Czas równy progowi wystarcza do zdobycia medalu.
 
-Symulacja mierzy całe przejazdy przy 60 krokach na sekundę. Dla każdej z czterech strategii sprawdza cztery warianty drogi. W próbie z boostem, ślizgiem i jednym driftem główna droga zajęła 2:22,65, sam skrót na plaży 2:20,60, sam tunel 2:20,03, oba razem 2:18,00. Rywale ukończyli trasę w 2:21,12, 2:26,67 i 2:31,10. Test wjeżdża na skróty za pomocą symulowanych naciśnięć kierunku i skoku.
+Symulacja mierzy całe przejazdy przy 60 krokach na sekundę. Dla każdej z czterech strategii sprawdza cztery warianty drogi. W próbie z boostem, ślizgiem i jednym driftem główna droga zajęła 2:22,65, sam skrót na plaży 2:20,60, sam tunel 2:20,03, oba razem 2:18,00. Przejazd w 2:18,00 oznacza srebro i trzecie miejsce. W osobnej symulacji bez ingerencji gracza rywale ukończyli trasę w 2:06,12, 2:11,88 i 2:20,08. Test wjeżdża na skróty za pomocą symulowanych naciśnięć kierunku i skoku.
 
 W pętli 2470–2580 m warstwa BG3 korzysta z obrotu sprzętowego i przeciwnej połowy panoramy. Dwa rodzaje prostokątów w przestrzeni kamery zakrywają zawinięte niebo lub morze. Paski są podmieniane podczas pełnego zasłonięcia.
 
-W melonDS DS w trybie DS porównano 27 ustawień kamery. Samo odrzucanie obiektów poza kadrem na 2500 m zmniejszyło liczbę czworokątów przesłanych przez funkcję pt z 472 do 208. Dopiero ograniczenie porównań bufora HUD do zmienianych obszarów podniosło FPS. W próbie z licznikiem i startem testowym przed pętlą odczyty na pętli wynosiły 59–60 FPS. Odczyty zależą od efektów i pozycji zawodników. Na DSi sprawdź te same miejsca, zwłaszcza spadki płynności, dźwięk i reakcję na puszczenie L. Po mecie uruchom grę ponownie i sprawdź rekord. Na molo nie dodano obiektów.
+W v17 w melonDS DS w trybie DS porównano 27 ustawień kamery. Samo odrzucanie obiektów poza kadrem na 2500 m zmniejszyło liczbę czworokątów przesłanych przez funkcję pt z 472 do 208. Dopiero ograniczenie porównań bufora HUD do zmienianych obszarów podniosło FPS. W próbie z licznikiem i startem testowym przed pętlą odczyty na pętli wynosiły 59–60 FPS. Odczyty zależą od efektów i pozycji zawodników. Na DSi sprawdź te same miejsca, zwłaszcza spadki płynności, dźwięk i reakcję na puszczenie L. Po mecie uruchom grę ponownie i sprawdź rekord. Na molo nie dodano obiektów.
 
 Dane trasy, przeszkód i progów są w source/paradise_beach.h, geometria w source/path.h. Gra odczytuje muzykę ADPCM z NitroFS stronami po 4096 bajtów. Przy braku dostępu do pliku wyścig działa bez podkładu. FINAL RUSH od 2560 m tymczasowo podnosi prędkość i tonację podkładu. Wybór tras i Sound Test pozostają do zrobienia.
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `084393bd55a32d22c753360b36992930262bb917036ce03a250736984a65f207`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `c7274806fd6748049b599c5f676a77a0648ca9623777aef87a5d2156d9b8d990`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

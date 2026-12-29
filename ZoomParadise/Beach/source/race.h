@@ -92,12 +92,19 @@ static int curveAt(int m) {
     int d = path[m - 1].yaw - path[m].yaw;
     return abs(d) >= 16 ? d : 0;
 }
-static int driftTier(void) { return drift < DRIFT_READY ? 0 : drift < 5000 ? 1 : 2; }
+static int driftTier(int points) { return points < DRIFT_READY ? 0 : points < 5000 ? 1 : 2; }
+static int addDrift(int current, int entry, int bend) {
+    int points = entry * CLAMP(abs(bend), 0, 60) / 40;
+    return CLAMP(current + points, 0, DRIFT_MAX);
+}
+static void driftReward(int points, int *speed, int *ticks) {
+    int extra = points - DRIFT_READY;
+    *speed = 58 + extra * 28 / (DRIFT_MAX - DRIFT_READY);
+    *ticks = 12 + extra * 60 / (DRIFT_MAX - DRIFT_READY);
+}
 static void fireDrift(void) {
     if (drift >= DRIFT_READY && !driftLock) {
-        int extra = drift - DRIFT_READY;
-        driftSpeed = 58 + extra * 28 / (DRIFT_MAX - DRIFT_READY);
-        driftTicks = 12 + extra * 60 / (DRIFT_MAX - DRIFT_READY);
+        driftReward(drift, &driftSpeed, &driftTicks);
         if (velocity < driftSpeed)
             velocity = driftSpeed;
         power(drift * 100 / DRIFT_MAX);
@@ -224,8 +231,7 @@ static void advance(int keys, int press) {
     } else if (!release && !driftLock && (drift || velocity >= 36)) {
         if (!drift)
             driftEntry = velocity;
-        int points = driftEntry * CLAMP(abs(bend), 0, 60) / 40;
-        drift = CLAMP(drift + points, 0, DRIFT_MAX);
+        drift = addDrift(drift, driftEntry, bend);
     }
     steer += (dir * (drift ? 19 : 17) - steer) / 4;
     if (!dir && abs(steer) < 4)

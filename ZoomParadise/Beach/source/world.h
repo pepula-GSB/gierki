@@ -243,7 +243,7 @@ static void drawWorld(void) {
             int t = (clockTick * 9 + i * 19) % 106;
             int side = i & 1 ? 1 : -1;
             V p = {side * (27 + t / 2), height + 6 + t * (106 - t) / 64, 15 + t * 2};
-            quad(hues[driftTier()], add(p, -7, 0, 0), add(p, 7, 0, 0), add(p, side * 9, 8, 36),
+            quad(hues[driftTier(drift)], add(p, -7, 0, 0), add(p, 7, 0, 0), add(p, side * 9, 8, 36),
                  add(p, side * 9 - 3, 8, 36));
         }
     } else if (velocity > 9)

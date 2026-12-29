@@ -66,7 +66,7 @@ static const Cargo cargo[] = {
 
 static const int exitLane[] = {-3, 0, 3};
 static const int shortcutSpeed[] = {73, 0, 56};
-static const int medalLimits[] = {17500, 15000, 14500, 13900};
+static const int medalLimits[] = {16000, 14500, 13400, 12500};
 static const char *medalNames[] = {"KEEP TRAINING", "BRONZE", "SILVER", "GOLD", "PLATINUM"};
 static int medalFor(int ticks) {
     int n = 0;

@@ -265,7 +265,7 @@ static void rival(int i, int crowded) {
     glEnd();
     const Bot *b = bots + i;
     glTranslatef32(0, b->y + b->slope, 0);
-    if (b->grind || b->surge || b->turbo) {
+    if (b->grind || b->surge || b->turbo || b->drift || b->driftTicks) {
         glBegin(GL_QUADS);
         for (int j = 0; j < (b->grind ? 8 : 4); j++) {
             int t = (clockTick * 9 + j * 41 + i * 25) % 112, side = j % 2 ? 1 : -1;
@@ -275,6 +275,11 @@ static void rival(int i, int crowded) {
                                     : t < 80 ? SUN
                                              : C(31, 11, 0))
                                  : (j < 2 ? TEAL : WHITE);
+            if (b->drift) {
+                const int hues[] = {TEAL, SUN, PINK};
+                color = hues[driftTier(b->drift)];
+                y = 8 + t * (112 - t) / 96;
+            }
             quad(color, (V){x - 7, y, z}, (V){x + 7, y, z}, (V){x + side * 9, y + 6, z + 44},
                  (V){x + side * 9 - 3, y + 6, z + 44});
         }
@@ -284,6 +289,11 @@ static void rival(int i, int crowded) {
         glRotateZi(1100);
     else if (b->y)
         glRotateXi(-b->dy * 38);
+    if (b->drift) {
+        int side = curveAt(m) > 0 ? 1 : -1;
+        glRotateZi(side * 840);
+        glRotateYi(-side * 2300);
+    }
     glRotateYi(16384);
     int water = m >= 1400 && m < 1850 && !b->grind;
     if (elapsed > 0 && !water)

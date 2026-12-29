@@ -268,7 +268,7 @@ static void ui(void) {
             int ready = drift >= DRIFT_READY;
             bar(76, 23, 100, 21, INK);
             const int hues[] = {ICE, YELLOW, ROSE};
-            int color = driftFade ? ORANGE : hues[driftTier()];
+            int color = driftFade ? ORANGE : hues[driftTier(drift)];
             center(24, driftFade ? "CRASH!" : ready ? "RELEASE L" : "DRIFT", color, 1);
             int points = driftFade ? driftLost * driftFade / 24 : drift;
             rect(84, 39, 1 + 83 * points / DRIFT_MAX, 3, color);
