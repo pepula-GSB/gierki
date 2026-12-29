@@ -8,6 +8,30 @@ static void testDrift(void) {
     assert(curveAt(170) == -41 && curveAt(320) == 44);
     for (int i = 2470; i < 2580; i++)
         assert(!curveAt(i));
+    for (int sign = -1; sign <= 1; sign += 2) {
+        int turn = sign > 0 ? right : left, neutral = KEY_A | KEY_L;
+        onBend(sign > 0 ? 320 : 170, 40);
+        advance(neutral, 0);
+        assert(!drift);
+        advance(turn, 0);
+        assert(drift);
+        int entry = driftEntry;
+        for (int i = 0; i < 15; i++) {
+            int oldLane = lane, oldPoints = drift;
+            advance(neutral, 0);
+            assert(driftEntry == entry && drift > oldPoints && lane == oldLane + steer - sign * 13);
+        }
+        advance(turn, 0);
+        assert(drift && driftEntry == entry);
+        advance(sign > 0 ? left : right, 0);
+        assert(!drift && !driftTicks);
+        onBend(sign > 0 ? 320 : 170, 40);
+        for (int i = 0; i < 48; i++)
+            advance(i % 5 == 4 ? neutral : turn, 0);
+        advance(neutral, 0);
+        advance(KEY_A, 0);
+        assert(driftTicks && !drift);
+    }
     onBend(10, 40);
     advance(left, 0);
     assert(!drift);

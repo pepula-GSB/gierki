@@ -299,6 +299,8 @@ static int timedRun(int style, int mask) {
 static void testBalance(void) {
     for (int style = 0; style < 4; style++) {
         int mainTime = timedRun(style, 0);
+        if (!style)
+            assert(rank == 4 && medalFor(mainTime) == 1);
         for (int mask = 1; mask <= 3; mask++) {
             int gain = mainTime - timedRun(style, mask);
             int count = mask == 3 ? 2 : 1;
@@ -317,7 +319,7 @@ static void testResults(void) {
     finishRun(0, 175 * 60);
     assert(recordStatus == -1 && best.medals[0] == 1);
     storage = 1;
-    finishRun(0, 157 * 60);
+    finishRun(0, 150 * 60);
     assert(recordStatus == 1 && best.medals[0] == 2);
     finishRun(1, 145 * 60);
     assert(recordStatus == 1 && best.medals[1] == 3);
@@ -332,7 +334,19 @@ static void testResults(void) {
     assert(f && !fclose(f));
     memset(&best, 0, sizeof best);
     loadResults();
-    assert(best.ticks[0] == 157 * 60 && best.ticks[1] == 145 * 60);
+    assert(best.ticks[0] == 150 * 60 && best.ticks[1] == 145 * 60);
+    Results old = {1, {9360, 9000, 8700, 8340}, {2, 2, 3, 4}, 0};
+    old.check = resultCheck(&old);
+    assert(!remove(savePath[0]) && !remove(savePath[1]));
+    f = fopen(savePath[0], "wb");
+    assert(f && fwrite(&old, sizeof old, 1, f) == 1 && !fclose(f));
+    memset(&best, 0, sizeof best);
+    loadResults();
+    assert(!memcmp(best.ticks, old.ticks, sizeof old.ticks));
+    for (int i = 0; i < 4; i++)
+        assert(best.medals[i] == i + 1);
+    finishRun(1, 8999);
+    assert(recordStatus == 1 && best.medals[0] == 1);
     assert(!remove(savePath[0]) && !remove(savePath[1]) && !chdir(cwd) && !rmdir(dir));
     free(cwd);
     puts("Medals, reload, slower time, RAM fallback and interrupted write OK");

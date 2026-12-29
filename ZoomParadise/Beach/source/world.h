@@ -105,6 +105,7 @@ static void scenery(int m) {
             box(add(v, s * 330, 0, 0), 20, 530, 25, C(16, 7, 2));
     }
 }
+#include "view.h"
 #include "detail.h"
 #include "coast.h"
 #include "scenery.h"
@@ -140,7 +141,10 @@ static void drawWorld(void) {
     if (m < 2469 || m >= 2580)
         pitch += (path[m + 1].pitch - f.pitch) * rem / M;
     int tilt = (pitch > 16384 ? pitch - 32768 : pitch);
-    horizon(373 - yaw / 34 + m / 6, 49 + CLAMP(tilt / 95, -32, 2) - air / 64);
+    int camX = 373 - yaw / 34 + m / 6;
+    int loopSky = m >= 2470 && m < 2580;
+    if (!loopSky)
+        horizon(camX, 49 + CLAMP(tilt / 95, -32, 2) - air / 64);
     int height = air + rampY;
     int cameraY = 324 + height * 4 / 5;
     int cameraZ = 478 + drive / 2;
@@ -152,9 +156,12 @@ static void drawWorld(void) {
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
     int fr = 66 + drive / 5 + kickFX / 3;
+    setView(m, yaw, pitch, cameraTilt, -steer * 15 + bank, cameraY, cameraZ, fr);
     glFrustumf32(-fr, fr, -fr * 3 / 4, fr * 3 / 4, 80, 30000);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
+    if (loopSky)
+        loopHorizon(camX, pitch, fr);
     glRotateZi(-steer * 15 + bank);
     glRotateXi(cameraTilt);
     glTranslatef32(-lane, -cameraY, -cameraZ);
@@ -180,7 +187,8 @@ static void drawWorld(void) {
     extras(m);
     for (int k = lo; k < m + 100;) {
         int step = k >= 2464 && k < 2584 ? 2 : 4;
-        road(k, k + step);
+        if (!hiddenRoad(k, k + step))
+            road(k, k + step);
         if (!(k % 8) && k < m + 78)
             scenery(k);
         k += step;
@@ -266,11 +274,11 @@ static void drawWorld(void) {
         glRotateXi(surf ? 1850 : drive * 10);
     drawCrew(player, 0, velocity != 0, water, NULL);
     glPopMatrix(1);
-    int visible = 0;
+    int visible = 0, show[3];
     for (int k = 0; k < 3; k++)
-        visible += rivalVisible(k);
+        visible += (show[k] = rivalVisible(k));
     for (int k = 0; k < 3; k++)
-        if (rivalVisible(k))
+        if (show[k])
             rival(k, visible > 1);
     if (stats) {
         while (GFX_BUSY) {
@@ -278,4 +286,6 @@ static void drawWorld(void) {
         polyCount = GFX_POLYGON_RAM_USAGE;
     }
     glFlush(0);
+    if (loopSky)
+        pendingSky = nextSky;
 }

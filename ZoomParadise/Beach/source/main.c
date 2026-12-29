@@ -79,7 +79,10 @@ static void init(void) {
     startRace();
 }
 static volatile unsigned frames;
-static void countFrame(void) { frames++; }
+static void countFrame(void) {
+    frames++;
+    latchSky();
+}
 int main(void) {
     init();
     int prev = 0;

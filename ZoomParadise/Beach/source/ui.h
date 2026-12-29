@@ -164,33 +164,26 @@ static void picker(void) {
     label(127, 167, "A  START RACE", SNOW, 1);
 }
 // Both bitmap banks require aligned writes. Keep the last uploaded image in RAM.
-// Compare cache lines, then commit only changed 32-bit groups to VRAM.
+// Compare only the rectangles touched by this update. X bounds in 32-bit words.
 static uint32_t lastHud[sizeof hud / 4], lastScreen[sizeof screen / 4];
-static void commitPixels(const void *src, uint32_t *prev, volatile void *bank, int size, int first,
-                         int dirty) {
+static void commitRect(const void *src, uint32_t *prev, volatile void *bank, int stride,
+                       int x0, int y0, int x1, int y1) {
     const uint32_t *pixels = src;
     volatile uint32_t *dst = bank;
-    if (first) {
-        memcpy(prev, src, size);
-        DC_FlushRange(src, size);
-        dmaCopy(src, (void *)bank, size);
-        return;
-    }
-    for (int i = 0; i < size / 4; i += 8) {
-        if (!dirty)
-            continue;
-        if (size == sizeof screen) {
-            int x = i * 2 % 256, y = i / 128;
-            int region = y < 27 ? 1 : y >= 154 ? 16 : x < 96 ? 2 : y < 121 ? 4 : 8;
-            if (!(region & dirty))
-                continue;
+    for (int y = y0; y < y1; y++) {
+        int end = stride * y + x1;
+        for (int i = stride * y + x0; i < end; i++) {
+            uint32_t v = pixels[i];
+            if (v != prev[i])
+                dst[i] = prev[i] = v;
         }
-        if (!memcmp(pixels + i, prev + i, 32))
-            continue;
-        for (int j = i; j < i + 8; j++)
-            if (pixels[j] != prev[j])
-                dst[j] = prev[j] = pixels[j];
     }
+}
+static void commitHud(int x0, int y0, int x1, int y1) {
+    commitRect(hud, lastHud, BG_BMP_RAM(8), 64, x0 / 4, y0, (x1 + 3) / 4, y1);
+}
+static void commitLower(int x0, int y0, int x1, int y1) {
+    commitRect(screen, lastScreen, BG_BMP_RAM_SUB(0), 128, x0 / 2, y0, (x1 + 1) / 2, y1);
 }
 static void ui(void) {
     static int old = -1, previous = -12, lastGallery = -1;
@@ -409,6 +402,40 @@ static void ui(void) {
                                     : BLUE);
         }
     }
-    commitPixels(hud, lastHud, BG_BMP_RAM(8), sizeof hud, first, 1);
-    commitPixels(screen, lastScreen, BG_BMP_RAM_SUB(0), sizeof screen, first, dirty);
+    static int prevRank, prevScore, prevSpeed, prevStats, prevEffects;
+    int effects = flash || kickFX || drive >= 79 || state == 1 || elapsed < 35;
+    if (changed) {
+        // Screen transitions can change every pixel, including transparent areas.
+        memcpy(lastHud, hud, sizeof hud);
+        memcpy(lastScreen, screen, sizeof screen);
+        DC_FlushRange(hud, sizeof hud);
+        DC_FlushRange(screen, sizeof screen);
+        dmaCopy(hud, BG_BMP_RAM(8), sizeof hud);
+        dmaCopy(screen, BG_BMP_RAM_SUB(0), sizeof screen);
+    } else {
+        if (effects || prevEffects) {
+            commitHud(0, 0, 256, 192);
+        } else {
+            if (rank != prevRank)
+                commitHud(0, 0, 52, 23);
+            commitHud(172, 0, 256, 23);
+            commitHud(32, 23, 224, 45);
+            if (stats || prevStats)
+                commitHud(0, 144, 148, 164);
+            if (score != prevScore)
+                commitHud(0, 169, 64, 190);
+            if (velocity != prevSpeed)
+                commitHud(164, 138, 256, 192);
+        }
+        if (dirty & 1) commitLower(186, 5, 250, 22);
+        if (dirty & 2) commitLower(4, 27, 102, 151);
+        if (dirty & 4) commitLower(104, 28, 252, 121);
+        if (dirty & 8) commitLower(104, 121, 256, 152);
+        if (dirty & 16) commitLower(2, 155, 252, 186);
+    }
+    prevRank = rank;
+    prevScore = score;
+    prevSpeed = velocity;
+    prevStats = stats;
+    prevEffects = effects;
 }

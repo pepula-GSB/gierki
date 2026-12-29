@@ -82,7 +82,7 @@ static void hoops(int m) {
     // Three luminous arches mark the run into and out of the vertical loop.
     for (int i = 0; i < 6; i++) {
         int k = (i < 3 ? 2396 : 2688) + i % 3 * 16;
-        if (!nearby(k, m, 118))
+        if (!nearby(k, m, 118) || outside(place(k, 0, 0), 1500))
             continue;
         for (int j = 0; j < 12; j++) {
             int a = 16384 * j / 12, b = 16384 * (j + 1) / 12;

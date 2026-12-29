@@ -6,9 +6,9 @@
 
 ## Uruchamianie na DSi
 
-W v16 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v17 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
-Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli potwierdzono ekran START OK w trybie DS w starszym teście ZPTEST. Pomiary v16 poniżej dotyczą emulatora. Uruchomienie paczki przez TWiLight Menu++ i natywny tryb DSi pozostają do sprawdzenia na sprzęcie.
+Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli potwierdzono ekran START OK w trybie DS w starszym teście ZPTEST. Pomiary v17 poniżej dotyczą emulatora. Uruchomienie paczki przez TWiLight Menu++ i natywny tryb DSi pozostają do sprawdzenia na sprzęcie.
 
 ## Wybór zawodnika w v14
 
@@ -30,7 +30,7 @@ Na ekranie startowym naciśnij X, potem dwukrotnie R, aby wybrać Chimpsa. Y pok
 
 Trzymaj A, żeby biec. Naciśnij X raz podczas biegu, a potem trzymaj tylko A. Boost zużywa energię do zera. Pełny pasek wystarcza na około 4,2 s bez doładowania. Puszczenie A wyłącza przyspieszenie, ale energia dalej się zużywa. Po wyczerpaniu paska zbierz energię i ponownie naciśnij X. Samo trzymanie X nie uruchamia kolejnego boostu. Lądowanie na szynie wstrzymuje zużycie energii (ON HOLD), również podczas przeskoku między szynami. Nadal możesz doładować pasek. Po zeskoku lub końcu szyny boost wznawia się automatycznie. Trzymaj A, żeby przyspieszać. Hamowanie i zderzenia blokują przyspieszenie. Niebieskie pola działają automatycznie.
 
-Do ślizgu wystarczy sam dół. Możesz sterować po skosie. Na zakręcie od około 60 km/h trzymaj L i kierunek zgodny z łukiem. Na przykład na 310 m przytrzymaj L i prawo. Gdy pojawi się RELEASE L, puść L lub dojedź do końca łuku. Na zakręt przysługuje jeden wystrzał. Na pętli drift jest wyłączony.
+Do ślizgu wystarczy sam dół. Możesz sterować po skosie. Na zakręcie od około 60 km/h trzymaj L i kierunek zgodny z łukiem. Na przykład na 310 m przytrzymaj L i prawo. Po wejściu w drift możesz puszczać samą strzałkę, żeby łuk wypchnął cię na zewnątrz. Punkty nadal rosną. Przeciwny kierunek przerywa drift. Gdy pojawi się RELEASE L, puść L lub dojedź do końca łuku. Na zakręt przysługuje jeden wystrzał. Na pętli drift jest wyłączony.
 
 Próg skrętu wynosi 16 jednostek na metr, a próg prędkości wejścia 36. Każdy krok dodaje prędkość wejścia × min(ostrość, 60) / 40 punktów i wypycha zawodnika o 13 jednostek na zewnątrz. Pasek i iskry zmieniają kolor przy 1500 i 5000 pkt. Od 1500 do 9000 pkt rośnie premia od 58 do 86 jednostek prędkości na 12–72 kroki oraz do 10% energii. Hamowanie, skok, szyna lub zderzenie kasują punkty. Po zderzeniu pasek gaśnie na czerwono.
 
@@ -97,18 +97,20 @@ Panorama 1024 × 256 przewija się w oknie 512 × 256. Oba krańce panoramy maj�
 
 Trasa zawiera 165 zwykłych, 6 złotych i 3 kryształowe ananasy. Dziesięć kolejnych zwykłych daje dodatkowe 10% energii. Cztery bramki mierzą postęp. Dwa skróty prowadzą automatycznie po szybszym pasie. Kryształy dotyczą bieżącego wyścigu.
 
-## Wyniki i testy v16
+## Wyniki i testy v17
 
-Gra zapisuje najlepszy czas i medal osobno dla każdej postaci. Widać je przy wyborze zawodnika. W katalogu głównym karty powstają naprzemiennie pliki zoom_beach_a.dat i zoom_beach_b.dat. BEST IN RAM ONLY oznacza, że rekord jest dostępny tylko do wyłączenia gry. Przy pierwszym tworzeniu wirtualnej karty w melonDS DS zapis zniknął po restarcie mimo komunikatu NEW BEST SAVED. W drugim pełnym biegu na istniejącej karcie po restarcie wrócił czas 2:44,21 i brąz. Progi wynoszą 2:19 dla platyny, 2:25 dla złota, 2:37 dla srebra i 2:55 dla brązu.
+Gra zapisuje najlepszy czas i medal osobno dla każdej postaci. Widać je przy wyborze zawodnika. W katalogu głównym karty powstają naprzemiennie pliki zoom_beach_a.dat i zoom_beach_b.dat. BEST IN RAM ONLY oznacza, że rekord jest dostępny tylko do wyłączenia gry. Medal przy wczytaniu wynika z czasu według aktualnych progów. Stary medal w pliku nadal wchodzi do sumy kontrolnej. Przy pierwszym tworzeniu wirtualnej karty w teście v16 w melonDS DS zapis zniknął po restarcie mimo komunikatu NEW BEST SAVED. W drugim pełnym biegu na istniejącej karcie po restarcie wrócił czas 2:44,21 i brąz. Progi wynoszą 2:19 dla platyny, 2:25 dla złota, 2:30 dla srebra i 2:55 dla brązu.
 
 Symulacja mierzy całe przejazdy przy 60 krokach na sekundę. Dla każdej z czterech strategii sprawdza cztery warianty drogi. W próbie z boostem, ślizgiem i jednym driftem główna droga zajęła 2:22,65, sam skrót na plaży 2:20,60, sam tunel 2:20,03, oba razem 2:18,00. Rywale ukończyli trasę w 2:21,12, 2:26,67 i 2:31,10. Test wjeżdża na skróty za pomocą symulowanych naciśnięć kierunku i skoku.
 
-W melonDS DS w trybie DS z włączonym licznikiem odczytano 38 FPS i 1378 wielokątów przy starcie, 35 FPS i 1149 na molo oraz 37 FPS i 235 na pętli. To pojedyncze odczyty. Na DSi sprawdź te same miejsca, zwłaszcza spadki płynności, dźwięk i reakcję na puszczenie L. Po mecie uruchom grę ponownie i sprawdź rekord. Na molo nie dodano obiektów.
+W pętli 2470–2580 m warstwa BG3 korzysta z obrotu sprzętowego i przeciwnej połowy panoramy. Dwa rodzaje prostokątów w przestrzeni kamery zakrywają zawinięte niebo lub morze. Paski są podmieniane podczas pełnego zasłonięcia.
+
+W melonDS DS w trybie DS porównano 27 ustawień kamery. Samo odrzucanie obiektów poza kadrem na 2500 m zmniejszyło liczbę czworokątów przesłanych przez funkcję pt z 472 do 208. Dopiero ograniczenie porównań bufora HUD do zmienianych obszarów podniosło FPS. W próbie z licznikiem i startem testowym przed pętlą odczyty na pętli wynosiły 59–60 FPS. Odczyty zależą od efektów i pozycji zawodników. Na DSi sprawdź te same miejsca, zwłaszcza spadki płynności, dźwięk i reakcję na puszczenie L. Po mecie uruchom grę ponownie i sprawdź rekord. Na molo nie dodano obiektów.
 
 Dane trasy, przeszkód i progów są w source/paradise_beach.h, geometria w source/path.h. Gra odczytuje muzykę ADPCM z NitroFS stronami po 4096 bajtów. Przy braku dostępu do pliku wyścig działa bez podkładu. FINAL RUSH od 2560 m tymczasowo podnosi prędkość i tonację podkładu. Wybór tras i Sound Test pozostają do zrobienia.
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `55200035897c0914f5454c9b86b633bc108d81d11804ccf65e8ecb9e774f17dd`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `084393bd55a32d22c753360b36992930262bb917036ce03a250736984a65f207`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

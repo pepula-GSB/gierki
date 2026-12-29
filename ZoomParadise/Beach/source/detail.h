@@ -91,6 +91,10 @@ static int surface(int lo, int m) {
     int k = lo;
     for (; k < m + 100;) {
         int step = k >= 2464 && k < 2584 ? 2 : 4, n = k + step;
+        if (hiddenRoad(k, n)) {
+            k = n;
+            continue;
+        }
         int w = width(k) * M, b = width(n) * M, kind = 0;
         while (kind < 6 && k >= ends[kind])
             kind++;
@@ -114,7 +118,8 @@ static int surface(int lo, int m) {
         }
         k = n;
     }
-    glEnd();
+    if (last != -1)
+        glEnd();
     glBindTexture(0, 0);
     return k;
 }

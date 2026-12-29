@@ -246,7 +246,10 @@ static void drawCrew(int id, int lod, int running, int water, const Bot *bot) {
     }
 }
 static int rivalVisible(int i) {
-    return ai[i] >= pos - 75 && ai[i] <= pos + 56 * M && ai[i] < END;
+    if (ai[i] < pos - 75 || ai[i] > pos + 56 * M || ai[i] >= END)
+        return 0;
+    int high = bots[i].y + bots[i].slope;
+    return !outside(place(ai[i] / M, botX[i], high / 2), 650 + abs(high) / 2);
 }
 static void rival(int i, int crowded) {
     int m = ai[i] / M;

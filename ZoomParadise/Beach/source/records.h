@@ -20,7 +20,7 @@ static int readResults(int slot, Results *r) {
     if (!ok || r->version != 1 || resultCheck(r) != r->check)
         return 0;
     for (int i = 0; i < 4; i++)
-        if (r->ticks[i] > 360000 || r->medals[i] != (r->ticks[i] ? medalFor(r->ticks[i]) : 0))
+        if (r->ticks[i] > 360000)
             return 0;
     return 1;
 }
@@ -32,7 +32,8 @@ static void loadResults(void) {
         for (int i = 0; i < 4; i++)
             if (r.ticks[i] && (!best.ticks[i] || r.ticks[i] < best.ticks[i])) {
                 best.ticks[i] = r.ticks[i];
-                best.medals[i] = r.medals[i];
+                // Preserve the v1 checksum, but use current thresholds for every PB.
+                best.medals[i] = medalFor(r.ticks[i]);
                 saveSlot = slot;
             }
     }

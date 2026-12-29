@@ -66,7 +66,7 @@ static void cargoDraw(int m) {
         int k = cargo[i].m, x = cargo[i].x * M;
         if (k > m + 130)
             break;
-        if (k < m - 5 || smashed[i])
+        if (k < m - 5 || smashed[i] || outside(place(k, x, 105), 300))
             continue;
         V a = place(k - 1, x - 110, 2), b = place(k - 1, x + 110, 2), c = place(k + 1, x + 110, 2),
           d = place(k + 1, x - 110, 2);
@@ -109,6 +109,10 @@ static void distanceRoad(int start, int stop) {
             n = 2464;
         if (k < 1296 && n > 1296)
             n = 1296;
+        if (hiddenRoad(k, n)) {
+            k = n;
+            continue;
+        }
         int w = width(k) * M, b = width(n) * M;
         if (k != 1296)
             quad(k < 400    ? C(30, 26, 22)
@@ -193,6 +197,8 @@ static void shoreline(int lo, int m) {
 // Small volcanic islands: sand shelf, faceted rock and green crown.
 static void island(int k, int x, int radius, int high) {
     V v = coastalPoint(k, x < 0 ? -1 : 1, abs(x), -70);
+    if (outside(add(v, 0, high / 2, 0), radius + high / 2))
+        return;
     V base[6], edge[6], rock[6], crown[6];
     for (int j = 0; j < 6; j++) {
         int u = mul(radius, cosLerp(5461 * j)), z = mul(radius, sinLerp(5461 * j));
@@ -282,6 +288,8 @@ static void backdrop(int m, int lo) {
     for (int k = (lo + 7) & ~7; k < m + 96; k += 8) {
         int w = width(k) * M;
         if (k >= 2350 && k < 2750) {
+            if (hiddenRoad(k, k + 1))
+                continue;
             for (int s = -1; s <= 1; s += 2) {
                 int x = w * s;
                 quad(NAVY, place(k, x, 0), place(k, x, 543), place(k + 1, x, 543),

@@ -14,20 +14,98 @@ static void loadCoast(void) {
         glColorTableEXT(0, 0, 256, 0, 0, p + 4096);
     }
 }
-static void horizon(int x, int y) {
-    x &= 1023;
-    for (int i = -1; i < 6; i++) {
-        int page = (x / 64 + i + 16) & 15, slot = page & 7;
+static void skyPages(int x, int budget, int all) {
+    // Centre pages first. A half-turn reuses the same eight VRAM slots.
+    static const int order[] = {1, 2, 0, 3, 4, -1, 5, -2};
+    for (int i = 0; i < 7 + all && budget; i++) {
+        int page = ((x & 1023) / 64 + order[i] + 16) & 15, slot = page & 7;
         if (strip[slot] == page)
             continue;
         for (int j = 0; j < 256; j++)
             memcpy((u8 *)BG_BMP_RAM(0) + j * 512 + slot * 64, sky + j * 1024 + page * 64, 64);
         strip[slot] = page;
+        budget--;
     }
+}
+
+// Latch the affine origin and sign together when the matching 3D frame swaps.
+static volatile unsigned pendingSky;
+static unsigned nextSky;
+static int inLoopSky, coveredSky;
+static void latchSky(void) {
+    unsigned v = pendingSky;
+    if (!v)
+        return;
+    pendingSky = 0;
+    REG_BG3PA = REG_BG3PD = (v & 512) ? -256 : 256;
+    REG_BG3PB = REG_BG3PC = 0;
+    REG_BG3X = (v & 511) * 256;
+    REG_BG3Y = ((int)(v >> 10) - 1024) * 256;
+}
+static void horizon(int x, int y) {
+    if (inLoopSky) {
+        pendingSky = nextSky = 0;
+        inLoopSky = coveredSky = 0;
+        REG_BG3PA = REG_BG3PD = 256;
+        REG_BG3PB = REG_BG3PC = 0;
+    }
+    skyPages(x, 8, 0);
     bgSetScroll(skyId, x & 511, CLAMP(y, 0, 64));
     bgUpdate();
 }
+
+// The projection is already active. Overscan by one scanline at the join.
+// At z=-28000 the projected half-height is 350 times the frustum half-height.
+static void skyMask(int top, int bottom, int fr, int colTop, int colBottom) {
+    int h = (fr * 3 / 4) * 350;
+    int a = CLAMP((96 - top) * h / 96, -32760, 32760);
+    int b = CLAMP((96 - bottom) * h / 96, -32760, 32760);
+    glColor(colTop);
+    pt((V){-32760, a, -28000});
+    pt((V){32760, a, -28000});
+    glColor(colBottom);
+    pt((V){32760, b, -28000});
+    pt((V){-32760, b, -28000});
+}
+static void loopHorizon(int camX, int pitch, int fr) {
+    int flipped = pitch >= 8192 && pitch <= 24576;
+    int p = pitch < 8192 ? pitch : pitch - 32768;
+    int y = 49 - air / 64 + (flipped ? 191 + (pitch - 16384) / 30 : -p / 30);
+    int sky = CLAMP(flipped ? 191 - y : -y, 0, 192);
+    int sea = CLAMP(flipped ? y - 255 : y + 192 - 256, 0, 192);
+    int hidden = sky == 192 || sea == 192;
+    // Do not touch the previous side until its last visible frame has passed.
+    // If a boost skips the end of a window, complete the load before display.
+    int side = hidden ? sky == 192 : flipped;
+    int lastChance = (sky && flipped && y >= -32) || (sea && !flipped && y <= 288);
+    if (!hidden || coveredSky || lastChance)
+        skyPages(camX + side * 512, hidden && !lastChance ? 2 : 8, 1);
+    coveredSky = hidden;
+    inLoopSky = 1;
+    int x = camX + (flipped ? 512 + 255 : 0);
+    nextSky = ((unsigned)(y + 1024) << 10) | (flipped << 9) | (x & 511);
+    if (!sky && !sea)
+        return;
+    glBindTexture(0, 0);
+    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE);
+    glBegin(GL_QUADS);
+    if (sky) {
+        int blue = BG_PALETTE[1];
+        skyMask(flipped ? 191 - sky : -1, flipped ? 193 : sky + 1, fr, blue, blue);
+    }
+    if (sea) {
+        // Fade the near edge into deep water before the 270 degree sign flip.
+        int depth = CLAMP(flipped ? y - 447 : y - 256, 0, 48);
+        int edge = C(0, 21 - depth * 9 / 48, 23 - depth * 2 / 48);
+        int deep = C(0, 12, 21);
+        skyMask(flipped ? -1 : 191 - sea, flipped ? sea + 1 : 193, fr,
+                flipped ? deep : edge, flipped ? edge : deep);
+    }
+    glEnd();
+}
 static void prop(int id, int m, int x, int y, int w, int h, int flip, int tint) {
+    if (outside(place(m, x, y + h / 2), w + h / 2))
+        return;
     glBindTexture(0, props[id]);
     glBegin(GL_QUADS);
     glColor(tint);
@@ -96,7 +174,7 @@ static void decorate(int m, int lo) {
 static void obstacles(int m) {
     for (int i = 0; i < NUM(pads); i++) {
         int k = pads[i].m, x = pads[i].x * M;
-        if (k < m - 8 || k > m + 90)
+        if (k < m - 8 || k > m + 90 || outside(place(k + 3, x, 0), 850))
             continue;
         field(k, k + 6, x - 324, x + 324, 9, NAVY);
         field(k, k + 6, x - 302, x + 302, 14, TEAL);
@@ -110,7 +188,7 @@ static void obstacles(int m) {
     }
     for (int i = 0; i < NUM(ramps); i++) {
         int k = ramps[i].m, x = ramps[i].x * M;
-        if (k < m - 6 || k > m + 92)
+        if (k < m - 6 || k > m + 92 || outside(place(k - 4, x, 100), 1200))
             continue;
         for (int a = -1; a <= 1; a += 2) {
             int e = x + a * 326;

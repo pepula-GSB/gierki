@@ -219,7 +219,7 @@ static void advance(int keys, int press) {
     int bend = curveAt(m);
     int canDrift = !air && !vy && !surf && !brake && !crash && !cut && !rail && !destination;
     int release = drift && !(keys & KEY_L);
-    if (!canDrift || (!release && (!(keys & KEY_L) || dir * bend <= 0))) {
+    if (!canDrift || (!release && (!(keys & KEY_L) || dir * bend < 0 || (!drift && !dir)))) {
         drift = driftEntry = 0;
     } else if (!release && !driftLock && (drift || velocity >= 36)) {
         if (!drift)
@@ -236,7 +236,7 @@ static void advance(int keys, int press) {
         steer = 0;
     lane += steer;
     if (drift && !release)
-        lane -= dir * 13;
+        lane -= (bend > 0 ? 1 : -1) * 13;
     lane = CLAMP(lane, -w + 65, w - 65);
     if (cut) {
         int i = cut - 1;
