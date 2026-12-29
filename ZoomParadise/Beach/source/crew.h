@@ -14,7 +14,11 @@ typedef struct {
 extern const u8 crewData[], crewUV[];
 static const RacerPart *rig[2][3][8];
 static int skin[3], gallery, turn, pose;
-static const char *names3[] = {"COOLEON", "SQUIRRY", "CHIMPS"};
+enum { PENGUIN = 3 };
+static int player = PENGUIN, picking;
+static const char *racers[] = {"COOLEON", "SQUIRRY", "CHIMPS", "PINGUINI"};
+// The human occupies slot 3. Swap identities, leaving race physics and AI slots intact.
+static int racerId(int slot) { return slot == PENGUIN ? player : slot == player ? PENGUIN : slot; }
 static void loadCrew(void) {
     const u8 *ptr = crewData;
     for (int lod = 0; lod < 2; lod++)
@@ -122,8 +126,22 @@ static void waterSteps(int phase) {
     }
     glEnd();
 }
-static void drawCrew(int id, int lod, int running, int water) {
-    int spray = gallery || (!bots[id].y && !bots[id].slope);
+static void drawCrew(int id, int lod, int running, int water, const Bot *bot) {
+    int airborne = bot ? bot->y : !gallery && air;
+    int grinding = bot ? bot->grind : !gallery && rail;
+    int spray = gallery || (!airborne && !(bot ? bot->slope : rampY));
+    if (id == PENGUIN) {
+        if (water && spray) {
+            glTranslatef32(0, 85, 0);
+            glRotateXi(7700);
+        }
+        glScalef32(128, 128, 128);
+        glPolyFmt(POLY_ALPHA(31) | POLY_CULL_BACK);
+        int frame = bot || gallery ? (clockTick / 2) % 12 : runPhase / 256;
+        pinguiniDraw(texture, !lod, running && !grinding && !(water && spray) ? frame : -1);
+        glBindTexture(0, 0);
+        return;
+    }
     int dash = water && id == 0 && spray;
     int board = water && id != 0;
     int lean = board ? sinLerp(clockTick * 340) / 9 : 0;
@@ -146,9 +164,9 @@ static void drawCrew(int id, int lod, int running, int water) {
         glRotateYi(id == 1 ? 2650 : 6820);
     }
     int swing = running ? sinLerp(phase) : 0;
-    if (!gallery && bots[id].grind)
+    if (grinding)
         swing = 600;
-    else if (!gallery && bots[id].y)
+    else if (airborne)
         swing = 2800;
     int bob = running ? abs(swing) / 275 : sinLerp(clockTick * 183) / 1330;
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_BACK | POLY_FOG);
@@ -203,6 +221,10 @@ static void drawCrew(int id, int lod, int running, int water) {
             if (j == 5 || j == 6)
                 glRotateXi((j == 5 ? -1 : 1) * swing);
             if (j == 7) {
+                if (id == 1 && !bot && !gallery) {
+                    glScalef32(3480, 3480, 3480);
+                    glRotateYi(-1650);
+                }
                 glRotateYi(sinLerp(running ? phase : clockTick * 143) / 4);
                 glRotateXi(bob * 45);
             }
@@ -223,10 +245,11 @@ static void drawCrew(int id, int lod, int running, int water) {
         glPopMatrix(1);
     }
 }
-static void rival(int i) {
+static int rivalVisible(int i) {
+    return ai[i] >= pos - 75 && ai[i] <= pos + 56 * M && ai[i] < END;
+}
+static void rival(int i, int crowded) {
     int m = ai[i] / M;
-    if (ai[i] < pos - 75 || ai[i] > pos + 56 * M || m >= 3200)
-        return;
     V a = place(m, botX[i], 0), v = rel(place(m + 1, botX[i], 0), a);
     int u = ai[i] % M;
     glPushMatrix();
@@ -262,7 +285,7 @@ static void rival(int i) {
     int water = m >= 1400 && m < 1850 && !b->grind;
     if (elapsed > 0 && !water)
         glRotateXi(670);
-    drawCrew(i, ai[i] - pos > 9 * M, elapsed > 0, water);
+    drawCrew(racerId(i), crowded || ai[i] - pos > 9 * M, elapsed > 0, water, b);
     glPopMatrix(1);
 }
 static void showroom(void) {
@@ -286,7 +309,8 @@ static void showroom(void) {
         quad(C(5, 11, 23), p, q, (V){0, 0, 0}, (V){0, 0, 0});
     }
     glEnd();
-    glRotateYi(turn + (board ? (gallery == 2 ? 4350 : -5660) : 0));
-    drawCrew(gallery - 1, 0, pose, board);
+    glRotateYi(turn + (picking ? sinLerp(clockTick * 165) / 2 : 0) +
+               (board ? (gallery == 2 ? 4350 : -5660) : 0));
+    drawCrew(gallery - 1, 0, pose, board, NULL);
     glFlush(0);
 }

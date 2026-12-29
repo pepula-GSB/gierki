@@ -202,8 +202,8 @@ static void drawWorld(void) {
             field(starts[j] - 5, starts[j] + 1, x - 170, x + 170, 14, PINK);
         }
     glEnd();
-    for (int k = 0; k < 3; k++)
-        rival(k);
+    // Reserve geometry for the full player rig before drawing the pack.
+    glPushMatrix();
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE);
     glLoadIdentity();
     glRotateZi(-steer * 15 + bank);
@@ -243,18 +243,24 @@ static void drawWorld(void) {
                  (V){x - r, y + 8, z + 10});
         }
     glEnd();
-    glTranslatef32(0, height + (surf ? 85 : 0), 0);
+    int water = player == PENGUIN ? surf
+                                  : (m >= 1400 && m < 1850 && !rail && !destination &&
+                                     (surf || (air && player != 0)));
+    glTranslatef32(0, height, 0);
     glRotateYi(16384 - steer * (drift ? 145 : 54) +
                (stunt ? (leapTicks < 30 ? leapTicks * 1092 : 0) : (rail ? 4100 : 0)));
     glRotateZi(steer * 59 + hitSide * crash * 58);
     if (crash)
         glRotateXi(-crash * 102);
-    if (!surf && !rail)
-        glRotateXi(drive * 10);
-    if (surf)
-        glRotateXi(7700);
-    glScalef32(128, 128, 128);
-    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_BACK);
-    pinguiniDraw(texture, 1, velocity && !surf && !rail ? runPhase / 256 : -1);
+    if (!water && !rail)
+        glRotateXi(surf ? 1850 : drive * 10);
+    drawCrew(player, 0, velocity != 0, water, NULL);
+    glPopMatrix(1);
+    int visible = 0;
+    for (int k = 0; k < 3; k++)
+        visible += rivalVisible(k);
+    for (int k = 0; k < 3; k++)
+        if (rivalVisible(k))
+            rival(k, visible > 1);
     glFlush(0);
 }

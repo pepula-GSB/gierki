@@ -75,6 +75,19 @@ int main(void) {
         scanKeys();
         int keys = keysHeld(), press = keys & ~prev;
         prev = keys;
+        if (picking && (press & KEY_TOUCH)) {
+            touchPosition touch;
+            touchRead(&touch);
+            int x = touch.px, y = touch.py;
+            if (y >= 33 && y <= 101 && x >= 4 && x < 252)
+                gallery = (x - 4) / 63 ? (x - 4) / 63 : 4;
+            else if (y >= 105 && y < 138)
+                press |= x < 128 ? KEY_LEFT : KEY_RIGHT;
+            else if (y >= 139 && y < 159)
+                press |= x < 128 ? KEY_X : KEY_Y;
+            else if (y >= 160)
+                press |= x < 110 ? KEY_B : KEY_A;
+        }
         unsigned now = frames, steps = now - last;
         last = now;
         if (!steps)
@@ -83,33 +96,46 @@ int main(void) {
             if (k)
                 press = 0;
             if (!state && gallery) {
-                if (press & (KEY_B | KEY_X))
-                    gallery = 0;
-                else {
-                    if (press & KEY_L)
-                        gallery = (gallery + 1) % 3 + 1;
-                    if (press & KEY_R)
-                        gallery = gallery % 3 + 1;
+                if ((press & KEY_B) || (!picking && (press & KEY_X))) {
+                    gallery = picking = 0;
+                } else if (picking && (press & (KEY_A | KEY_START))) {
+                    player = gallery - 1;
+                    gallery = picking = 0;
+                    startRace();
+                    timer = 180;
+                    state = 1;
+                    if (music >= 0)
+                        soundKill(music);
+                    music =
+                        soundPlaySample(song, SoundFormat_ADPCM, 1120664, 22050, 104, 64, true, 1);
+                } else {
+                    if (press & (KEY_L | (picking ? KEY_LEFT : 0)))
+                        gallery = (gallery + 2) % 4 + 1;
+                    if (press & (KEY_R | (picking ? KEY_RIGHT : 0)))
+                        gallery = gallery % 4 + 1;
                     if (press & KEY_Y)
                         pose = pose == 2 ? 0 : 2;
-                    if (press & KEY_A)
+                    if (press & (picking ? KEY_X : KEY_A))
                         pose = !pose;
-                    turn = (turn + ((keys & KEY_RIGHT)  ? 360
-                                    : (keys & KEY_LEFT) ? -360
-                                                        : 0)) &
-                           32767;
+                    if (!picking)
+                        turn = (turn + ((keys & KEY_RIGHT)  ? 360
+                                        : (keys & KEY_LEFT) ? -360
+                                                            : 0)) &
+                               32767;
                 }
             } else if (!state && (press & KEY_X)) {
                 gallery = 1;
-                turn = 0;
-                pose = 0;
+                turn = pose = 0;
             } else if ((state == 0 || state == 4) && (press & (KEY_A | KEY_START))) {
-                startRace();
-                timer = 180;
-                state = 1;
                 if (music >= 0)
                     soundKill(music);
-                music = soundPlaySample(song, SoundFormat_ADPCM, 1120664, 22050, 104, 64, true, 1);
+                music = -1;
+                state = 0;
+                startRace();
+                gallery = player + 1;
+                picking = 1;
+                turn = 0;
+                pose = 1;
             } else if (state == 1) {
                 if (!--timer)
                     state = 2;

@@ -6,7 +6,13 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v13 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v14 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+
+## Wybór zawodnika w v14
+
+Naciśnij A lub Start na ekranie tytułowym. Wybierz postać strzałkami lewo/prawo, przyciskami L/R albo dotknij portretu. Pomarańczowe pole 1P oznacza gracza. X przełącza bieg i postój, Y pokazuje animację na wodzie. Naciśnij A lub Start albo dotknij START RACE, aby rozpocząć odliczanie. B wraca do tytułu.
+
+Każda postać może wystartować jako gracz. Pozostałe trzy prowadzi komputer. Zawodnicy mają te same parametry ruchu i własne animacje. W Dolphin Lagoon trzymaj dół, żeby użyć ruchu na wodzie. Po mecie możesz ponownie wybrać zawodnika. Gra pamięta ostatni wybór do wyłączenia ROM-u.
 
 ## Animacje na wodzie w Dolphin Lagoon (v13)
 
@@ -16,7 +22,7 @@ Na ekranie startowym wciśnij X, a następnie Y, żeby zobaczyć animację wodn�
 
 Na odcinku 1400–1850 m Chimps surfuje na desce. Na rampach skacze z deską, a po lądowaniu na szynie chowa ją do końca ślizgu. Deska zmienia wygląd i animację rywala. Tempo wyścigu pozostaje takie samo.
 
-Na ekranie startowym naciśnij X, potem L, aby wybrać Chimpsa. Y pokazuje lub chowa deskę. Strzałkami w lewo i w prawo obrócisz model.
+Na ekranie startowym naciśnij X, potem dwukrotnie R, aby wybrać Chimpsa. Y pokazuje lub chowa deskę. Strzałkami w lewo i w prawo obrócisz model.
 
 ## Sterowanie w v11
 
@@ -52,9 +58,9 @@ Siedem tekstur nawierzchni korzysta z osobnych palet po 16 kolorów. Dzięki tem
 
 | Klawisz | Działanie |
 | --- | --- |
-| A | Start, przytrzymaj podczas biegu. Po mecie uruchamia kolejny wyścig. |
+| A | Wybór zawodnika, zatwierdzenie i bieg. Po mecie otwiera ponownie wybór zawodnika. |
 | Lewo / prawo | Ruch w poprzek trasy. Kamera prowadzi wzdłuż drogi. |
-| Dół | Ślizg na brzuchu bez A |
+| Dół | Ślizg bez A. W lagunie każda postać ma własną animację. |
 | B | Skok nad skrzyniami lub odbicie od szyny |
 | B + lewo lub prawo | Przeskok na sąsiednią szynę w kierunku podanym na ekranie |
 | X | Naciśnij raz, trzymając A. Boost zużywa cały pasek. |
@@ -88,12 +94,12 @@ Trasa zawiera 165 zwykłych, 6 złotych i 3 kryształowe ananasy. Dziesięć kol
 
 ## Stan prototypu
 
-Grywalny jest Pinguini. Pozostałą trójką steruje gra. Dekoracje są uproszczone. Nie ma jeszcze zapisu wyników, wyboru tras ani Sound Test. FINAL RUSH od 2560 m tymczasowo podnosi prędkość odtwarzania i tonację podkładu. Muzyka jest osadzona w ROM-ie w formacie ADPCM.
+Grywalni są Pinguini, Cooleon, Squirry i Chimps. Pozostałą trójką steruje gra. Dekoracje są uproszczone. Nie ma jeszcze zapisu wyników, wyboru tras ani Sound Test. FINAL RUSH od 2560 m tymczasowo podnosi prędkość odtwarzania i tonację podkładu. Muzyka jest osadzona w ROM-ie w formacie ADPCM.
 
 W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i włączaniem boostu od 25% energii 2:26,78. Czas na zegarze gry zakłada 60 kroków na sekundę. Fizyczna konsola nie została przetestowana.
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `05678697345dda51658f54b50cb71a4da3ac52acbac85679c1d876c2859d60c4`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `05e6893669b2230dfa34f5959f424c1a5a520de5ee96b15ae668ab50126fbd10`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.
