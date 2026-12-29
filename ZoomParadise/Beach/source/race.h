@@ -1,7 +1,8 @@
 // Fixed-point race simulation. Distances are in 1/128 m, speed in units per tick.
 #define M 128
 #define END (3200 * M)
-#define COUNT 159
+#define BASE_FRUIT 159
+#define COUNT (BASE_FRUIT + 5 * 3)
 #define CLAMP(x, a, b) ((x) < (a) ? (a) : ((x) > (b) ? (b) : (x)))
 static int pos, lane, velocity, steer, air, vy, energy, elapsed, rank, score, crystals, gold, chain,
     drift, boost, stunt, flash;
@@ -34,7 +35,11 @@ static const Ramp ramps[] = {{76, 0, 28},   {301, 2, 34},   {483, 4, 30},  {780,
                              {2650, 0, 43}, {2820, -3, 29}, {3056, 0, 32}};
 static const Rail rails[] = {{90, 140, 0, -3},    {499, 562, 4, 2},    {798, 865, 0, 4},
                              {1075, 1228, 2, 1},  {1495, 1565, -4, 4}, {1955, 2020, 0, 3},
-                             {2670, 2740, 0, -3}, {2835, 2910, -3, 4}, {3071, 3128, 0, 0}};
+                             {2670, 2740, 0, -3}, {2835, 2910, -3, 4}, {3071, 3128, 0, 0},
+                             {90, 158, 4, -2},    {798, 878, -4, 2},   {1075, 1206, -2, -1},
+                             {1495, 1570, 2, 2},  {2835, 2934, 3, 3}};
+enum { ALT_RAIL = 9, HOP = 24 };
+static int destination, hopAge, fromX, fromY;
 static int lockout, kickFX, railHits, launches, rampY, runPhase, drive, leapTicks;
 static int railX(int i, int at) {
     const Rail *r = &rails[i];
@@ -43,7 +48,22 @@ static int railX(int i, int at) {
 }
 static int railY(int i, int at) {
     const Rail *r = &rails[i];
-    return 132 + sinLerp((at - r->begin * M) * 128 / (r->end - r->begin)) / 56;
+    return (i >= ALT_RAIL ? 212 : 132) +
+           sinLerp((at - r->begin * M) * 128 / (r->end - r->begin)) / 56;
+}
+// Rails sharing a start form a pair. Leave room for all 24 airborne ticks.
+static int otherRail(int current, int dir) {
+    if (!current || !dir)
+        return 0;
+    for (int j = 0; j < NUM(rails); j++) {
+        if (j == current - 1 || rails[j].begin != rails[current - 1].begin)
+            continue;
+        if (pos + HOP * 94 >= rails[j].end * M)
+            continue;
+        if ((railX(j, pos) - lane) * dir > 0)
+            return j + 1;
+    }
+    return 0;
 }
 static void impulse(int speed, int duration) {
     if (velocity < speed)
@@ -96,6 +116,12 @@ static void populate(void) {
             x = -width(d) * M * 3 / 4;
         fruit[n++] = (Fruit){d, x, j < 6 ? 1 : 2, 0};
     }
+    for (int j = ALT_RAIL; j < NUM(rails); j++) {
+        for (int i = 0; i < 3; i++) {
+            int d = rails[j].end - 19 + i * 7;
+            fruit[n++] = (Fruit){d, railX(j, d * M), 0, 0};
+        }
+    }
 }
 static void tell(int id, int duration) {
     notice = id;
@@ -106,6 +132,7 @@ static void power(int k) { energy = CLAMP(energy + k, 0, 1000); }
 #include "cargo.h"
 static void startRace(void) {
     resetCargo();
+    destination = hopAge = fromX = fromY = 0;
     pos = lane = velocity = steer = air = vy = elapsed = score = crystals = gold = chain = drift =
         boost = stunt = flash = 0;
     cut = rail = notice = noticeTTL = section = checkpoint = slow = burst = surf = 0;
@@ -137,7 +164,10 @@ static void advance(int keys, int press) {
     if (kickFX)
         kickFX--;
     if (rail && (press & KEY_B)) {
-
+        destination = otherRail(rail, dir);
+        hopAge = 0;
+        fromX = lane;
+        fromY = air;
         rail = 0;
         lockout = 27;
         vy = 27;
@@ -149,7 +179,7 @@ static void advance(int keys, int press) {
         air = rampY;
         stunt = 0;
     }
-    if (air && (press & KEY_R) && !stunt && !rail) {
+    if (air && (press & KEY_R) && !stunt && !rail && !destination) {
         stunt = 1;
         leapTicks = 0;
         tell(11, 26);
@@ -162,7 +192,7 @@ static void advance(int keys, int press) {
         steer = 0;
         if (elapsed % 5 == 0)
             power(2);
-    } else if (air || vy) {
+    } else if (!destination && (air || vy)) {
         int prevY = air;
         air += vy;
         vy--;
@@ -211,7 +241,7 @@ static void advance(int keys, int press) {
         steer = 0;
     if (velocity < 8)
         steer = 0;
-    if (rail)
+    if (rail || destination)
         steer = 0;
     lane += steer;
     lane = CLAMP(lane, -w + 65, w - 65);
@@ -223,7 +253,7 @@ static void advance(int keys, int press) {
             lane = gates[i] * w * 3 / 4;
     }
     int oldBoost = boost;
-    boost = !crash && (keys & KEY_Y) && energy > 0 && velocity > 10 && !rail;
+    boost = !crash && (keys & KEY_Y) && energy > 0 && velocity > 10 && !rail && !destination;
     if (boost && !oldBoost)
         kickFX = 12;
     if (boost)
@@ -249,7 +279,7 @@ static void advance(int keys, int press) {
         target += 32;
     if (burst)
         target += 30;
-    if (rail)
+    if (rail || destination)
         target = 86;
     if (loop && target < 40)
         target = 40;
@@ -259,7 +289,7 @@ static void advance(int keys, int press) {
         target /= 2;
     if (m >= 590 && m <= 600 && lane < -w / 2 && !air && !cut)
         target /= 2;
-    if ((keys & KEY_DOWN) && !rail)
+    if ((keys & KEY_DOWN) && !rail && !destination)
         target = velocity > 8 ? 8 : 0;
     if (!(keys & KEY_A) && !rail && !loop && !cut && !burst && !boost)
         target = 0;
@@ -274,6 +304,20 @@ static void advance(int keys, int press) {
     drive += (velocity - drive) / 5;
     runPhase = (runPhase + velocity * 3) % 3072;
     pos += velocity;
+    if (destination) {
+        int t = ++hopAge, j = destination - 1;
+        int blend = t * t * (3 * HOP - 2 * t);
+        lane = fromX + (railX(j, pos) - fromX) * blend / (HOP * HOP * HOP);
+        air = fromY + (railY(j, pos) - fromY) * t / HOP + 2 * t * (HOP - t);
+        vy = 0;
+        if (t == HOP) {
+            rail = destination;
+            destination = lockout = 0;
+            railHits++;
+            impulse(89, 32);
+            tell(17, 26);
+        }
+    }
     // Snap to the new sample before rendering, even during braking or steering.
     if (rail) {
         int j = rail - 1;
@@ -310,6 +354,9 @@ static void advance(int keys, int press) {
     for (int i = 0; i < COUNT; i++) {
         Fruit *f = fruit + i;
         if (f->taken || !crossing(old, f->m))
+            continue;
+        // Bonus strings sit on the upper rails. Passing underneath does not break a combo.
+        if (i >= BASE_FRUIT && rail != ALT_RAIL + 1 + (i - BASE_FRUIT) / 3)
             continue;
         if (abs(lane - f->x) < (boost ? 300 : 222) && air < 380) {
             f->taken = 1;

@@ -6,7 +6,13 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersja v5 ukończyła przejazd w melonDS DS w 2:23,53.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v6 sprawdzono w melonDS DS.
+
+## Podwójne szyny i prędkościomierz w v6
+
+Pary zaczynają się na 90, 798, 1075, 1495 i 2835 m. Różowa szyna jest wyższa. Każda ma trzy dodatkowe ananasy, które zbierzesz tylko podczas ślizgu po niej. Na pierwszej rampie trzymaj A i biegnij środkiem. Przy komunikacie B + RIGHT naciśnij B z prawym kierunkiem. Sam kierunek nie odczepia postaci. Jeśli druga szyna kończy się za blisko, podpowiedź znika i B wykonuje zwykły skok.
+
+Prędkościomierz pokazuje 0–160 km/h z podziałką co 10 km/h i cyfrowym odczytem pod wskazówką.
 
 ## Otoczenie w v4
 
@@ -22,6 +28,7 @@ Siedem tekstur nawierzchni korzysta z osobnych palet po 16 kolorów. Dzięki tem
 | Lewo / prawo | Ruch w poprzek trasy. Kamera prowadzi wzdłuż drogi. |
 | Dół | Hamowanie |
 | B | Skok nad skrzyniami lub odbicie od szyny |
+| B + lewo lub prawo | Przeskok na sąsiednią szynę w kierunku podanym na ekranie |
 | X | Ślizg, szczególnie przydatny w lagunie i na zjeździe |
 | Y | Boost z energii ananasów |
 | L i kierunek | Drift. Puść po dłuższym poślizgu, aby dostać przyspieszenie. |
@@ -33,7 +40,7 @@ Siedem tekstur nawierzchni korzysta z osobnych palet po 16 kolorów. Dzięki tem
 
 Na drodze stoi 75 drewnianych skrzyń. Omiń je lub przeskocz przyciskiem B. Uderzenie rozbija skrzynię, przerywa serię i na około pół sekundy ogranicza prędkość oraz blokuje użycie Y. Po restarcie przeszkody wracają. Pierwsze skrzynie na 48 m zostawiają wolny środek. Po pierwszej szynie uważaj na przeszkody na 192 m.
 
-Na trasie jest 28 niebieskich pól przyspieszenia, 15 pomarańczowych ramp i 9 złotych szyn. Na starcie trzymaj A i biegnij środkiem. Rampa na 76 m wybije Cię na pierwszą szynę. W locie możesz nacisnąć R. Lądowanie z góry uruchamia ślizg z iskrami i przyspieszeniem do 145 km/h. Szyna prowadzi przez zakręt do końca albo do wybicia przyciskiem B.
+Na trasie jest 28 niebieskich pól przyspieszenia, 15 pomarańczowych ramp, 9 złotych szyn i 5 różowych szyn. Na starcie trzymaj A i biegnij środkiem. Rampa na 76 m wybije Cię na pierwszą szynę. W locie możesz nacisnąć R. Lądowanie z góry uruchamia ślizg z iskrami i przyspieszeniem do 145 km/h. Szyna prowadzi przez zakręt do końca albo do wybicia przyciskiem B.
 
 Trasa ma pagórki, łagodniejsze przejścia między stokami i dodatkową geometrię wybrzeża. Pierwsze 100 m ma teksturowaną nawierzchnię. Dalej, do około 220 m, silnik używa uproszczonych fragmentów drogi i mgły. W v5 trasa skręca w prawo przed pętlą i po niej, łącznie o około 92°. Górna część pętli biegnie pod innym kątem, dzięki czemu środki wjazdu i wyjazdu dzieli około 25 m. Kamera przechyla się wraz z zakrętem. Wyspy, skrzynie i brzegi mają geometrię 3D. Część dekoracji, w tym roślinność, łodzie i budynki, korzysta z płaskich tekstur.
 
@@ -49,7 +56,7 @@ Panorama 1024 × 256 przewija się w oknie 512 × 256. Oba krańce panoramy maj�
 | 2350–2750 m | Paradise Loop | Rozpędź się na trzech polach, przebiegnij pętlę i wykonaj trik na wybiciu |
 | 2750–3200 m | Marina Sprint | Wykorzystaj pozostałą energię na ostatniej prostej |
 
-Trasa zawiera 150 zwykłych, 6 złotych i 3 kryształowe ananasy. Dziesięć kolejnych zwykłych daje dodatkowe 10% energii. Cztery bramki mierzą postęp. Dwa skróty prowadzą automatycznie po szybszym pasie. Kryształy i medale dotyczą bieżącego wyścigu.
+Trasa zawiera 165 zwykłych, 6 złotych i 3 kryształowe ananasy. Dziesięć kolejnych zwykłych daje dodatkowe 10% energii. Cztery bramki mierzą postęp. Dwa skróty prowadzą automatycznie po szybszym pasie. Kryształy i medale dotyczą bieżącego wyścigu.
 
 ## Stan prototypu
 
@@ -59,6 +66,6 @@ W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i Y 2
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `cf401ce75b856dd0c0624bf670590080a32dc4f93ced3323160bf6d3d9bfd1d1`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `ede67ca207e06d1ab6f1873508f831a4db3ae296efe29939b5a5c89f97344e06`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

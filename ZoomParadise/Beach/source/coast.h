@@ -136,6 +136,7 @@ static void obstacles(int m) {
     }
     for (int j = 0; j < NUM(rails); j++) {
         int from = rails[j].begin, end = rails[j].end;
+        int tint = j >= ALT_RAIL ? PINK : SUN;
         if (m + 99 < from || m - 8 > end)
             continue;
         for (int a = from; a < end && a < m + 96; a += 4) {
@@ -145,7 +146,7 @@ static void obstacles(int m) {
             int x = railX(j, a * M), z = railX(j, b * M), y = railY(j, a * M), v = railY(j, b * M);
             if ((a - from) % 12 == 0)
                 box(place(a, x, 0), 15, y - 6, 16, NAVY);
-            quad(SUN, place(a, x - 31, y), place(b, z - 31, v), place(b, z + 31, v),
+            quad(tint, place(a, x - 31, y), place(b, z - 31, v), place(b, z + 31, v),
                  place(a, x + 31, y));
             quad(WHITE, place(a, x - 8, y + 2), place(b, z - 8, v + 2), place(b, z + 8, v + 2),
                  place(a, x + 8, y + 2));
@@ -153,7 +154,7 @@ static void obstacles(int m) {
                 int l = x + s * 31, r = z + s * 31;
                 quad(NAVY, place(a, l, y), place(b, r, v), place(b, r, v - 52),
                      place(a, l, y - 52));
-                quad((clockTick / 5 + a / 4) % 3 ? SUN : WHITE, place(a, l + s, y - 5),
+                quad((clockTick / 5 + a / 4) % 3 ? tint : WHITE, place(a, l + s, y - 5),
                      place(b, r + s, v - 5), place(b, r + s, v - 34), place(a, l + s, y - 34));
             }
         }

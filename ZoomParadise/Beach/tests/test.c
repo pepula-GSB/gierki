@@ -19,29 +19,30 @@ int cosLerp(int t) { return sinLerp(t + 8192); }
 #include "path.h"
 static double distance(V a, V b) {
     V d = rel(a, b);
-    return sqrt((double)d.x*d.x + (double)d.y*d.y + (double)d.z*d.z) / M;
+    return sqrt((double)d.x * d.x + (double)d.y * d.y + (double)d.z * d.z) / M;
 }
 static void testLoop(void) {
     roadInit();
     double gap = 1e6;
     for (int i = 2380; i <= 2670; i++) {
-        double step = distance(path[i].p, path[i-1].p);
+        double step = distance(path[i].p, path[i - 1].p);
         assert(step > .96 && step < 1.04);
-        assert(abs(path[i].yaw - path[i-1].yaw) < 150);
+        assert(abs(path[i].yaw - path[i - 1].yaw) < 150);
     }
     // Subtract the half-widths, including outer trim, from the closest
     // pair of centreline samples on opposite sides of the crossover.
     for (int i = 2390; i < 2490; i++)
         for (int j = 2560; j <= 2660; j++) {
-            double margin = distance(path[i].p, path[j].p) - width(i) - width(j) - 110.0/M;
-            if (margin < gap) gap = margin;
+            double margin = distance(path[i].p, path[j].p) - width(i) - width(j) - 110.0 / M;
+            if (margin < gap)
+                gap = margin;
         }
     printf("Loop entry/exit separation %.2f m, minimum sampled margin %.2f m, turn %.1f degrees\n",
            distance(path[2470].p, path[2580].p), gap,
-           (path[2380].yaw-path[2670].yaw)*360.0/32768);
+           (path[2380].yaw - path[2670].yaw) * 360.0 / 32768);
     assert(gap > 5);
     assert(path[2380].yaw > path[2470].yaw && path[2580].yaw > path[2670].yaw);
-    assert(path[2525].p.y > path[2470].p.y + 30*M);
+    assert(path[2525].p.y > path[2470].p.y + 30 * M);
 }
 static void testCargo(void) {
     for (int i = 0; i < NUM(cargo); i++) {
@@ -80,6 +81,41 @@ static void testCargo(void) {
     }
     printf("%d crates: collisions, jumps, evasion and restart OK\n", NUM(cargo));
 }
+static void testTransfer(void) {
+    int checked = 0;
+    for (int i = 0; i < ALT_RAIL; i++)
+        for (int j = ALT_RAIL; j < NUM(rails); j++) {
+            if (rails[i].begin != rails[j].begin)
+                continue;
+            for (int rev = 0; rev < 2; rev++) {
+                startRace();
+                int src = rev ? j : i, dst = rev ? i : j;
+                rail = src + 1;
+                pos = (rails[src].begin + 12) * M;
+                lane = railX(src, pos);
+                air = railY(src, pos);
+                velocity = 86;
+                int dir = railX(dst, pos) > lane ? 1 : -1;
+                assert(otherRail(rail, dir) == dst + 1 && !otherRail(rail, -dir));
+                int keys = KEY_B | (dir > 0 ? KEY_RIGHT : KEY_LEFT);
+                advance(keys, keys);
+                assert(!rail && destination == dst + 1);
+                for (int t = 1; t < HOP; t++) {
+                    assert(air > 0 && !rail);
+                    advance(KEY_A, 0);
+                }
+                assert(!destination && rail == dst + 1 && railHits == 1 && velocity >= 84);
+                assert(lane == railX(dst, pos) && air == railY(dst, pos));
+                while (rail)
+                    advance(KEY_A, 0);
+                for (int n = 0; n < 3; n++)
+                    assert(fruit[BASE_FRUIT + 3 * (j - ALT_RAIL) + n].taken == !rev);
+                checked++;
+            }
+        }
+    assert(checked == 10);
+    puts("5 rail pairs: both directions and bonus fruit OK");
+}
 static void testRails(void) {
     for (int j = 0; j < NUM(rails); j++) {
         for (int jump = 0; jump < 2; jump++) {
@@ -97,8 +133,8 @@ static void testRails(void) {
                 assert(ticks < 300);
                 assert(lane == railX(j, pos) && air == railY(j, pos) && !steer && !vy);
                 int release = jump && ticks == 12 ? KEY_B : 0;
-                advance(KEY_DOWN | KEY_L | KEY_X | KEY_Y | (ticks % 2 ? KEY_LEFT : KEY_RIGHT) |
-                            release,
+                advance(KEY_DOWN | KEY_L | KEY_X | KEY_Y |
+                            (release ? 0 : (ticks % 2 ? KEY_LEFT : KEY_RIGHT)) | release,
                         release);
                 if (release)
                     assert(!rail && vy > 0);
@@ -116,6 +152,7 @@ int main(void) {
     testLoop();
     testCargo();
     testRails();
+    testTransfer();
     for (int i = 0; i < 4; i++) {
         startRace();
         int last = 0;

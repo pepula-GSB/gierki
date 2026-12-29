@@ -66,6 +66,72 @@ static void pin(int d, int c) {
     rect(x - 3, y - 3, 7, 7, SNOW);
     rect(x - 2, y - 2, 5, 5, c);
 }
+// The dial shares the HUD palette. Cache its chrome bezel and tick marks.
+static void speedDial(void) {
+    enum { CX = 219, CY = 172, R = 33 };
+    static int ready;
+    static u8 face[R + 2][2 * R + 1];
+    if (!ready) {
+        for (int y = -R; y <= 1; y++)
+            for (int x = -R; x <= R; x++) {
+                int rr = x * x + y * y;
+                if (rr > R * R)
+                    continue;
+                int c = rr > 31 * 31   ? INK
+                        : rr > 30 * 30 ? SNOW
+                        : rr > 27 * 27 ? (y < -23   ? SKY
+                                          : y < -16 ? SNOW
+                                          : y < -10 ? ICE
+                                                    : BLUE)
+                        : rr > 26 * 26 ? ICE
+                                       : INK;
+                dot(CX + x, CY + y, c);
+            }
+        for (int i = 0; i <= 160; i++) {
+            int a = i * 16384 / 160;
+            int c = i < 96 ? ICE : i < 120 ? YELLOW : ORANGE;
+            for (int r = 22; r <= 25; r++)
+                dot(CX - mul(cosLerp(a), r), CY - mul(sinLerp(a), r), c);
+            if (i % 10 == 0)
+                for (int r = i % 20 ? 20 : 17; r <= 25; r++)
+                    dot(CX - mul(cosLerp(a), r), CY - mul(sinLerp(a), r), SNOW);
+        }
+        for (int y = 0; y < R + 2; y++)
+            memcpy(face[y], hud + (CY - R + y) * 256 + CX - R, 2 * R + 1);
+        ready = 1;
+    } else {
+        for (int y = 0; y < R + 2; y++)
+            for (int x = 0; x < 2 * R + 1; x++)
+                if (face[y][x])
+                    dot(CX - R + x, CY - R + y, face[y][x]);
+    }
+    int speed = velocity * 27 / 16;
+    int a = CLAMP(speed, 0, 160) * 16384 / 160;
+    int dx = -cosLerp(a), dy = -sinLerp(a);
+    for (int r = 0; r <= 24; r++) {
+        int x = CX + mul(dx, r), y = CY + mul(dy, r);
+        rect(x - 1, y - 1, 3, 3, ORANGE);
+    }
+    for (int r = 0; r <= 24; r++)
+        dot(CX + mul(dx, r), CY + mul(dy, r), YELLOW);
+    for (int y = -4; y <= 4; y++)
+        for (int x = -4; x <= 4; x++) {
+            int rr = x * x + y * y;
+            if (rr <= 16)
+                dot(CX + x, CY + y, rr > 8 ? SNOW : BLUE);
+        }
+    // Three swept fins recall the stripes on the title lettering.
+    for (int y = 0; y < 4; y++) {
+        rect(174 - y * 2, 167 + y, 13 + y * 2, 1, y == 0 ? SNOW : ORANGE);
+        rect(179 - y * 2, 171 + y, 12 + y * 2, 1, y == 0 ? SNOW : ICE);
+        rect(183 - y * 2, 176 + y, 9 + y * 2, 1, y == 0 ? SNOW : YELLOW);
+    }
+    bar(182, 175, 68, 15, INK);
+    char digits[8];
+    snprintf(digits, sizeof digits, "%3d", speed);
+    label(187, 175, digits, speed >= 120 ? YELLOW : SNOW, 1);
+    label(215, 175, "KM/H", ICE, 1);
+}
 static void ui(void) {
     static int old = -1, previous = -12;
     if (old == state && clockTick >= previous && clockTick - previous < 5)
@@ -113,9 +179,6 @@ static void ui(void) {
         rect(12, 172, 4, 4, LIME);
         snprintf(buf, sizeof buf, "X%03d", score);
         label(21, 172, buf, SNOW, 1);
-        bar(180, 170, 70, 18, drive > 65 ? ORANGE : BLUE);
-        snprintf(buf, sizeof buf, "%3d KM/H", velocity * 27 / 16);
-        label(184, 172, buf, YELLOW, 1);
         if (state == 2 && (kickFX > 0 || drive >= 79)) {
             for (int i = 0; i < 12; i++) {
                 int dist = 92 + (i * 19 + clockTick * 3) % 38, side = i % 2 ? 1 : -1;
@@ -126,6 +189,7 @@ static void ui(void) {
                 }
             }
         }
+        speedDial();
         if (flash)
             for (int i = 0; i < 5; i++) {
                 int x = 128 + (sinLerp(i * 6554) * (20 + 13 - flash) >> 12),
@@ -138,8 +202,12 @@ static void ui(void) {
             center(64, buf, YELLOW, 2);
         } else if (elapsed < 35)
             center(46, "GO", YELLOW, 2);
-        else if (rail || noticeTTL) {
-            const char *what = rail ? msg[17] : msg[notice];
+        else if (destination || rail || noticeTTL) {
+            const char *what = destination           ? "RAIL SWITCH"
+                               : otherRail(rail, 1)  ? "B + RIGHT"
+                               : otherRail(rail, -1) ? "B + LEFT"
+                               : rail                ? msg[17]
+                                                     : msg[notice];
             int l = strlen(what) * 8;
             bar(119 - l / 2, 23, l + 14, 17, INK);
             center(24, what, YELLOW, 1);
