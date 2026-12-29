@@ -6,7 +6,13 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v8 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v9 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+
+## Sterowanie w v9
+
+Po starcie trzymaj samo X, żeby biec z boostem. Kiedy zabraknie energii, Pinguini biegnie dalej i wykorzysta nową energię, gdy ją zbierzesz. Żeby oszczędzać energię, biegnij na A. Dolny ekran pokazuje X BOOST w gotowości i BOOST ON w trakcie przyspieszania. Pełny pasek wystarcza na około 4,2 s. Niebieskie pola działają automatycznie.
+
+Do ślizgu wystarczy sam dół. Możesz sterować po skosie. Przytrzymaj L i skręcaj podczas biegu, aż zapełnisz pasek DRIFT. Gdy zobaczysz RELEASE L, puść L. Dostaniesz krótkie przyspieszenie i 6% energii.
 
 ## Wyścig w v8
 
@@ -38,11 +44,11 @@ Siedem tekstur nawierzchni korzysta z osobnych palet po 16 kolorów. Dzięki tem
 | --- | --- |
 | A | Start, przytrzymaj podczas biegu. Po mecie uruchamia kolejny wyścig. |
 | Lewo / prawo | Ruch w poprzek trasy. Kamera prowadzi wzdłuż drogi. |
-| Dół | Hamowanie |
+| Dół | Ślizg na brzuchu bez A |
 | B | Skok nad skrzyniami lub odbicie od szyny |
 | B + lewo lub prawo | Przeskok na sąsiednią szynę w kierunku podanym na ekranie |
-| X | Ślizg, szczególnie przydatny w lagunie i na zjeździe |
-| Y | Boost z energii ananasów |
+| X | Bieg z boostem bez A |
+| Y | Hamowanie |
 | L i kierunek | Drift. Puść po dłuższym poślizgu, aby dostać przyspieszenie. |
 | R w powietrzu | Trik z premią przy lądowaniu |
 | Start | Pauza lub powrót do biegu |
@@ -50,7 +56,7 @@ Siedem tekstur nawierzchni korzysta z osobnych palet po 16 kolorów. Dzięki tem
 
 ## Trasa
 
-Na drodze stoi 75 drewnianych skrzyń. Omiń je lub przeskocz przyciskiem B. Uderzenie rozbija skrzynię, przerywa serię i na około pół sekundy ogranicza prędkość oraz blokuje użycie Y. Po restarcie przeszkody wracają. Pierwsze skrzynie na 48 m zostawiają wolny środek. Po pierwszej szynie uważaj na przeszkody na 192 m.
+Na drodze stoi 75 drewnianych skrzyń. Omiń je lub przeskocz przyciskiem B. Uderzenie rozbija skrzynię, przerywa serię i na około pół sekundy ogranicza prędkość oraz blokuje boost. Po restarcie przeszkody wracają. Pierwsze skrzynie na 48 m zostawiają wolny środek. Po pierwszej szynie uważaj na przeszkody na 192 m.
 
 Na trasie jest 28 niebieskich pól przyspieszenia, 15 pomarańczowych ramp, 9 złotych szyn i 5 różowych szyn. Na starcie trzymaj A i biegnij środkiem. Rampa na 76 m wybije Cię na pierwszą szynę. W locie możesz nacisnąć R. Lądowanie z góry uruchamia ślizg z iskrami i przyspieszeniem do 145 km/h. Szyna prowadzi przez zakręt do końca albo do wybicia przyciskiem B.
 
@@ -63,7 +69,7 @@ Panorama 1024 × 256 przewija się w oknie 512 × 256. Oba krańce panoramy maj�
 | 0–400 m | Resort Avenue | Wybieg z kurortu, pierwszy zakręt przy fontannie |
 | 400–950 m | Coconut Beach | Trzymaj się lewej strony i skocz tuż przed różowym polem przy barze na 594 m |
 | 950–1400 m | Palm Pier | Na 1060 m celuj w rampę po prawej i wyląduj na szynie |
-| 1400–1850 m | Dolphin Lagoon | Przytrzymaj X w płytkiej wodzie |
+| 1400–1850 m | Dolphin Lagoon | Przytrzymaj dół w płytkiej wodzie |
 | 1850–2350 m | Sunset Cliffs | Przy wodospadzie trzymaj lewą stronę, wlot tunelu na 2112 m |
 | 2350–2750 m | Paradise Loop | Rozpędź się na trzech polach, przebiegnij pętlę i wykonaj trik na wybiciu |
 | 2750–3200 m | Marina Sprint | Wykorzystaj pozostałą energię na ostatniej prostej |
@@ -74,10 +80,10 @@ Trasa zawiera 165 zwykłych, 6 złotych i 3 kryształowe ananasy. Dziesięć kol
 
 Grywalny jest Pinguini. Pozostałą trójką steruje gra. Dekoracje są uproszczone. Nie ma jeszcze zapisu wyników, wyboru tras ani Sound Test. FINAL RUSH od 2560 m tymczasowo podnosi prędkość odtwarzania i tonację podkładu. Muzyka jest osadzona w ROM-ie w formacie ADPCM.
 
-W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i Y 2:24,70. Czas na zegarze gry zakłada 60 kroków na sekundę. Fizyczna konsola nie została przetestowana.
+W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z samym X 2:24,70. Czas na zegarze gry zakłada 60 kroków na sekundę. Fizyczna konsola nie została przetestowana.
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `800ccc9e659f57fcb511766d649862855e9f19b9ff469719dead3a51fe81b778`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `5bde2626b89818b44b2b7b13ce0308f88b99e3d2a19c74811f57fcf1577fbf94`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

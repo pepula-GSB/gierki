@@ -244,7 +244,7 @@ static void drawWorld(void) {
         }
     glEnd();
     glTranslatef32(0, height + (surf ? 85 : 0), 0);
-    glRotateYi(16384 - steer * 54 +
+    glRotateYi(16384 - steer * (drift ? 145 : 54) +
                (stunt ? (leapTicks < 30 ? leapTicks * 1092 : 0) : (rail ? 4100 : 0)));
     glRotateZi(steer * 59 + hitSide * crash * 58);
     if (crash)

@@ -207,7 +207,12 @@ static void ui(void) {
             center(64, buf, YELLOW, 2);
         } else if (elapsed < 35)
             center(46, "GO", YELLOW, 2);
-        else if (destination || rail || noticeTTL) {
+        else if (drift) {
+            int ready = drift >= DRIFT_READY;
+            bar(76, 23, 100, 21, INK);
+            center(24, ready ? "RELEASE L" : "DRIFT", ready ? YELLOW : SNOW, 1);
+            rect(84, 39, 84 * drift / DRIFT_READY, 3, ready ? YELLOW : ICE);
+        } else if (destination || rail || noticeTTL) {
             const char *what = destination           ? "RAIL SWITCH"
                                : otherRail(rail, 1)  ? "B + RIGHT"
                                : otherRail(rail, -1) ? "B + LEFT"
@@ -246,8 +251,8 @@ static void ui(void) {
         center(109, "B   BACK", SNOW, 1);
     } else if (state == 0 || state == 3) {
         label(107, 31, "T1   3200 M", YELLOW, 1);
-        const char *help[] = {"A RUN   B JUMP", "Y BOOST X SLIDE", "L DRIFT R TRICK", "PAD STEER",
-                              "START PAUSE"};
+        const char *help[] = {"A RUN   B JUMP", "DOWN SLIDE Y BRAKE", "X BOOST   R TRICK",
+                              "L + TURN   DRIFT", "START PAUSE"};
         for (int i = 0; i < 5; i++)
             label(106, 51 + i * 19, help[i], SNOW, 1);
     } else {
@@ -270,9 +275,13 @@ static void ui(void) {
         label(106, 136, buf, ICE, 1);
     }
     bar(4, 156, 241, 28, INK);
-    label(11, 162, "BOOST", YELLOW, 1);
+    label(11, 162, boost ? "BOOST ON" : "X BOOST", boost ? ICE : YELLOW, 1);
     for (int i = 0; i < 20; i++)
-        bar(58 + i * 9, 161, 8, 18, energy >= i * 50 + 25 ? (i < 15 ? YELLOW : ORANGE) : BLUE);
+        bar(80 + i * 8, 161, 7, 18,
+            energy > i * 50 ? (boost    ? ICE
+                               : i < 15 ? YELLOW
+                                        : ORANGE)
+                            : BLUE);
     DC_FlushRange(hud, sizeof hud);
     DC_FlushRange(screen, sizeof screen);
     dmaCopy(hud, BG_BMP_RAM(8), sizeof hud);

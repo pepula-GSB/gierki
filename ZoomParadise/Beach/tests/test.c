@@ -178,7 +178,39 @@ static void testBots(void) {
         assert(finished[i] && !bots[i].speed && !bots[i].charge && !bots[i].rides);
     }
 }
+static void testControls(void) {
+    startRace();
+    for (int i = 0; i < 9; i++)
+        advance(KEY_X, 0);
+    assert(boost && velocity > 18 && energy < 300);
+    energy = 0;
+    for (int i = 0; i < 25; i++)
+        advance(KEY_X, 0);
+    assert(!boost && velocity == 40);
+    advance(KEY_Y, 0);
+    assert(velocity == 35 && !surf);
+    startRace();
+    pos = 1410 * M;
+    for (int i = 0; i < 32; i++)
+        advance(KEY_DOWN, 0);
+    assert(surf && velocity == 49 && !boost);
+    advance(KEY_DOWN | KEY_B, KEY_B);
+    assert(!surf && air);
+    for (int i = 0; i < 60; i++)
+        advance(KEY_DOWN, 0);
+    assert(surf && velocity == 49);
+    startRace();
+    velocity = 40;
+    for (int i = 0; i < DRIFT_READY; i++)
+        advance(KEY_A | KEY_L | KEY_RIGHT, 0);
+    advance(KEY_A | KEY_L, 0);
+    assert(drift == DRIFT_READY && !burst);
+    advance(KEY_A, 0);
+    assert(!drift && burst && velocity >= 65 && energy == 360);
+    puts("X solo, empty boost, Y brake, Down solo, jump and drift OK");
+}
 int main(void) {
+    testControls();
     testBots();
     testLoop();
     testCargo();
@@ -189,7 +221,7 @@ int main(void) {
         int last = 0;
         while (pos < END && elapsed < 15000) {
             int m = pos / M;
-            int keys = KEY_A | (i ? KEY_Y : 0) | (i >= 2 && m >= 1400 && m < 1850 ? KEY_X : 0);
+            int keys = (i ? KEY_X : KEY_A) | (i >= 2 && m >= 1400 && m < 1850 ? KEY_DOWN : 0);
             if (i == 3) {
                 if ((m >= 534 && m < 591) || (m >= 2055 && m < 2110))
                     keys |= KEY_LEFT;

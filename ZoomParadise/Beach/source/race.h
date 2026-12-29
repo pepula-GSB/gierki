@@ -39,6 +39,7 @@ static const Rail rails[] = {{90, 140, 0, -3},    {499, 562, 4, 2},    {798, 865
                              {90, 158, 4, -2},    {798, 878, -4, 2},   {1075, 1206, -2, -1},
                              {1495, 1570, 2, 2},  {2835, 2934, 3, 3}};
 enum { ALT_RAIL = 9, HOP = 24 };
+enum { DRIFT_READY = 21 };
 static int destination, hopAge, fromX, fromY;
 static int lockout, kickFX, railHits, launches, rampY, runPhase, drive, leapTicks;
 static int railX(int i, int at) {
@@ -73,10 +74,11 @@ static void impulse(int speed, int duration) {
     kickFX = 20;
 }
 static const int cps[] = {400, 950, 1850, 2750};
-static const char *msg[] = {
-    "",         "CHECKPOINT", "BAR DASH",  "RAIL GRIND", "HIDDEN TUNNEL", "GOLD +25",   "CRYSTAL",
-    "PERFECT",  "FINAL RUSH", "BOOST PAD", "SPLASH",     "TRICK",         "10 COMBO",   "SLIDE",
-    "LOOP 360", "WET SAND",   "TAKE OFF",  "RAIL BOOST", "KICK OFF",      "CLEAN EXIT", "CRASH!"};
+static const char *msg[] = {"",         "CHECKPOINT", "BAR DASH",   "RAIL GRIND", "HIDDEN TUNNEL",
+                            "GOLD +25", "CRYSTAL",    "PERFECT",    "FINAL RUSH", "BOOST PAD",
+                            "SPLASH",   "TRICK",      "10 COMBO",   "SLIDE",      "LOOP 360",
+                            "WET SAND", "TAKE OFF",   "RAIL BOOST", "KICK OFF",   "CLEAN EXIT",
+                            "CRASH!",   "DRIFT BOOST"};
 typedef struct {
     int m, x, type, taken;
 } Fruit;
@@ -232,16 +234,22 @@ static void advance(int keys, int press) {
             stunt = 0;
         }
     }
-    if ((keys & KEY_L) && dir && !air && velocity > 18 && abs(lane) < w - 96) {
-        drift = CLAMP(drift + 1, 0, 90);
+    int brake = (keys & KEY_Y) && !rail && !destination;
+    int slideHeld = (keys & KEY_DOWN) && !brake;
+    surf = slideHeld && !air && !vy && !rail && !destination;
+    int canDrift = !air && !vy && !surf && !brake && !crash && !cut && velocity > 18;
+    if (canDrift && (keys & KEY_L) && (dir || drift)) {
+        // Keep the charge while the player recentres the D-pad.
+        if (dir && abs(lane) < w - 96)
+            drift = CLAMP(drift + 1, 0, DRIFT_READY);
     } else {
-        if (drift > 20) {
-            burst = 23;
+        if (canDrift && !(keys & KEY_L) && drift >= DRIFT_READY) {
+            impulse(65, 23);
             power(60);
+            tell(21, 30);
         }
         drift = 0;
     }
-    surf = (keys & KEY_X) && !air;
     steer += (dir * (drift ? 23 : 17) - steer) / 4;
     if (!dir && abs(steer) < 4)
         steer = 0;
@@ -259,12 +267,15 @@ static void advance(int keys, int press) {
             lane = gates[i] * w * 3 / 4;
     }
     int oldBoost = boost;
-    boost = !crash && (keys & KEY_Y) && energy > 0 && velocity > 10 && !rail && !destination;
+    boost =
+        !brake && !crash && (keys & KEY_X) && energy > 0 && velocity > 10 && !rail && !destination;
     if (boost && !oldBoost)
         kickFX = 12;
     if (boost)
         power(-4);
-    int target = keys & KEY_A ? 40 : 0;
+    // Down supplies forward drive even across a jump. Only the ground pose slides.
+    int running = (keys & (KEY_A | KEY_X)) || slideHeld;
+    int target = running ? 40 : 0;
     if (surf && m >= 1400 && m < 1850)
         target += 9;
     else if (m >= 1400 && m < 1850 && !air)
@@ -295,16 +306,16 @@ static void advance(int keys, int press) {
         target /= 2;
     if (m >= 590 && m <= 600 && lane < -w / 2 && !air && !cut)
         target /= 2;
-    if ((keys & KEY_DOWN) && !rail && !destination)
-        target = velocity > 8 ? 8 : 0;
-    if (!(keys & KEY_A) && !rail && !loop && !cut && !burst && !boost)
+    if (brake)
+        target = running && velocity > 8 ? 8 : 0;
+    if (!running && !brake && !rail && !loop && !cut && !burst && !boost)
         target = 0;
     target = CLAMP(target, 0, 94);
     if (velocity < target) {
         int acc = boost || burst || cut || rail ? 4 : 2;
         velocity += CLAMP(target - velocity, 0, acc);
     } else if (velocity > target && (!air || rail || elapsed % 3 == 0)) {
-        int drag = (keys & KEY_DOWN) ? 5 : 1;
+        int drag = brake ? 5 : 1;
         velocity -= CLAMP(velocity - target, 0, drag);
     }
     drive += (velocity - drive) / 5;
@@ -393,6 +404,7 @@ static void advance(int keys, int press) {
         if (pos >= (r->m - 9) * M && pos < r->m * M)
             rampY = (pos - (r->m - 9) * M) / 6;
         if (crossing(old, r->m)) {
+            surf = drift = 0;
             air = 192;
             vy = r->launch;
             stunt = 0;
