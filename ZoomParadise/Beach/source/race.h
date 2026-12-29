@@ -53,10 +53,10 @@ static void impulse(int speed, int duration) {
     kickFX = 20;
 }
 static const int cps[] = {400, 950, 1850, 2750};
-static const char *msg[] = {"",         "CHECKPOINT", "BAR DASH",   "RAIL GRIND", "HIDDEN TUNNEL",
-                            "GOLD +25", "CRYSTAL",    "PERFECT",    "FINAL RUSH", "BOOST PAD",
-                            "SPLASH",   "TRICK",      "10 COMBO",   "SLIDE",      "LOOP 360",
-                            "WET SAND", "TAKE OFF",   "RAIL BOOST", "KICK OFF",   "CLEAN EXIT"};
+static const char *msg[] = {
+    "",         "CHECKPOINT", "BAR DASH",  "RAIL GRIND", "HIDDEN TUNNEL", "GOLD +25",   "CRYSTAL",
+    "PERFECT",  "FINAL RUSH", "BOOST PAD", "SPLASH",     "TRICK",         "10 COMBO",   "SLIDE",
+    "LOOP 360", "WET SAND",   "TAKE OFF",  "RAIL BOOST", "KICK OFF",      "CLEAN EXIT", "CRASH!"};
 typedef struct {
     int m, x, type, taken;
 } Fruit;
@@ -103,7 +103,9 @@ static void tell(int id, int duration) {
 }
 static int crossing(int old, int m) { return old < m * M && pos >= m * M; }
 static void power(int k) { energy = CLAMP(energy + k, 0, 1000); }
+#include "cargo.h"
 static void startRace(void) {
+    resetCargo();
     pos = lane = velocity = steer = air = vy = elapsed = score = crystals = gold = chain = drift =
         boost = stunt = flash = 0;
     cut = rail = notice = noticeTTL = section = checkpoint = slow = burst = surf = 0;
@@ -221,7 +223,7 @@ static void advance(int keys, int press) {
             lane = gates[i] * w * 3 / 4;
     }
     int oldBoost = boost;
-    boost = (keys & KEY_Y) && energy > 0 && velocity > 10 && !rail;
+    boost = !crash && (keys & KEY_Y) && energy > 0 && velocity > 10 && !rail;
     if (boost && !oldBoost)
         kickFX = 12;
     if (boost)
@@ -251,6 +253,8 @@ static void advance(int keys, int press) {
         target = 86;
     if (loop && target < 40)
         target = 40;
+    if (crash && target > 14 + (34 - crash) * 3 / 4)
+        target = 14 + (34 - crash) * 3 / 4;
     if (slow && !air)
         target /= 2;
     if (m >= 590 && m <= 600 && lane < -w / 2 && !air && !cut)
@@ -350,6 +354,7 @@ static void advance(int keys, int press) {
             tell(16, 26);
         }
     }
+    collideCargo(old);
     if (crossing(old, 1298) && !air) {
         slow = 70;
         tell(10, 32);

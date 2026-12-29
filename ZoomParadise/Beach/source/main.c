@@ -8,6 +8,22 @@
 extern const unsigned char song[], sky[], palette[], font[];
 static int chime = -1, music = -1, state = 0, timer = 0;
 #include "ui.h"
+// Short 8-bit impact, followed by two quieter splinters.
+static s8 wood[3072] __attribute__((aligned(4)));
+static void makeImpact(void) {
+    unsigned seed = 765;
+    int phase = 0;
+    for (int i = 0; i < 3072; i++) {
+        seed = 1664525u * seed + 1013904223u;
+        int noise = (int)(seed >> 24) - 128;
+        int t = i < 490 ? i : i < 1150 ? i - 490 : i - 1150;
+        int env = i < 490 ? 480 : i < 1150 ? 300 : 190;
+        int crack = noise * CLAMP(env - t, 0, env) / 830;
+        phase += 222 + CLAMP(1200 - i * 3, 0, 1200);
+        wood[i] = CLAMP(crack + sinLerp(phase) * (3072 - i) / 210000, -126, 126);
+    }
+    DC_FlushRange(wood, sizeof wood);
+}
 static void init(void) {
     videoSetMode(MODE_5_3D);
     videoSetModeSub(MODE_5_2D);
@@ -24,7 +40,12 @@ static void init(void) {
     bgSetPriority(bgInit(2, BgType_Bmp8, BgSize_B8_256x256, 8, 0), 0);
     bgInitSub(3, BgType_Bmp16, BgSize_B16_256x256, 0, 0);
     glInit();
-    glEnable(GL_TEXTURE_2D | GL_ANTIALIAS);
+    glEnable(GL_TEXTURE_2D | GL_ANTIALIAS | GL_FOG);
+    glFogColor(15, 26, 31, 31);
+    glFogShift(7);
+    glFogOffset(32512);
+    for (int i = 0; i < 32; i++)
+        glFogDensity(i, i * i * i / 292);
     REG_BG0CNT = (REG_BG0CNT & ~3) | 1;
     glClearColor(0, 0, 0, 0);
     glClearPolyID(63);
@@ -34,8 +55,10 @@ static void init(void) {
     glLoadIdentity();
     texture = pinguiniLoad();
     soundEnable();
+    makeImpact();
     makeTiles();
     loadCoast();
+    makeCargo();
     roadInit();
     startRace();
 }
@@ -76,6 +99,9 @@ int main(void) {
                 } else {
                     int before = pos, fruitBefore = score;
                     advance(keys, press);
+                    if (crash == 34)
+                        soundPlaySample(wood, SoundFormat_8Bit, sizeof wood, 16384, 112, 64, false,
+                                        0);
                     if (chime >= 0 && (!flash || flash <= 6)) {
                         soundKill(chime);
                         chime = -1;

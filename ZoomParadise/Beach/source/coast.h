@@ -43,7 +43,7 @@ static void prop(int id, int m, int x, int y, int w, int h, int flip, int tint) 
     glEnd();
 }
 static void decorate(int m, int lo) {
-    for (int k = lo; k < m + 91; k += 4) {
+    for (int k = lo; k < m + 146; k += 4) {
         int w = width(k) * M, side = k % 24 ? 1 : -1;
         if (k < 950 || k >= 2750) {
             if (k % 48 == 4 && (k < 525 || k >= 2750))
@@ -55,14 +55,14 @@ static void decorate(int m, int lo) {
             if (k % 24 == 0 && k < 950)
                 prop(3, k, w + 160, -18, 255, 360, 1, WHITE);
             if (k % 36 == 0 && k >= 2750)
-                prop(7, k, w + 1320, -45, 670, 1370, 1, WHITE);
+                prop(7, k, w + 1320, -62 - path[k].p.y, 670, 1370, 1, WHITE);
             if (k % 32 == 20 && k < 400)
                 prop(0, k, w + 180, -20, 527, 1300, 1, WHITE);
             if (k % 48 == 28 && k > 375 && k < 930)
                 prop(8, k, -w - 502, 0, 645, 786, 0, WHITE);
         } else if (k < 1400) {
             if (k % 36 == 0)
-                prop(7, k, side * 2200, -193, 687, 1230, side > 0, WHITE);
+                prop(7, k, side * 2200, -62 - path[k].p.y, 687, 1230, side > 0, WHITE);
         } else if (k < 1850) {
             if (k % 16 == 0)
                 prop(k % 48 ? 0 : 5, k, (k % 32 ? 1 : -1) * (w + 498), 10, 478, 940, k % 32 > 0,

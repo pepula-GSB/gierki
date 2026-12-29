@@ -15,6 +15,43 @@ enum {
 };
 int sinLerp(int t) { return sin(t * 6.28318530718 / 32768) * 4096; }
 #include "race.h"
+static void testCargo(void) {
+    for (int i = 0; i < NUM(cargo); i++) {
+        const Cargo *c = &cargo[i];
+        assert(!i || cargo[i - 1].m <= c->m);
+        assert(abs(c->x) < width(c->m));
+        for (int mode = 0; mode < 3; mode++) {
+            startRace();
+            assert(!smashed[i] && !breaks && !crash);
+            pos = (c->m - 8) * M;
+            lane = mode == 2 ? (c->x < 0 ? 1 : -1) * (width(c->m) - 1) * M : c->x * M;
+            velocity = 40;
+            if (mode == 2) {
+                for (int j = 0; j < NUM(cargo); j++)
+                    if (cargo[j].m == c->m && abs(cargo[j].x * M - lane) < 150)
+                        lane = 0;
+                for (int j = 0; j < NUM(cargo); j++)
+                    if (cargo[j].m == c->m && abs(cargo[j].x * M - lane) < 150)
+                        lane = -3 * M;
+            }
+            int prev = pos;
+            while (pos < (c->m + 2) * M && elapsed < 100) {
+                int jump = mode == 1 && !elapsed ? KEY_B : 0;
+                advance(KEY_A | jump, jump);
+                if (crash == 34)
+                    assert(velocity < 20);
+                assert(pos > prev);
+                prev = pos;
+            }
+            assert(pos >= (c->m + 2) * M);
+            if (!mode)
+                assert(breaks == 1 && smashed[i]);
+            else
+                assert(!breaks && !smashed[i]);
+        }
+    }
+    printf("%d crates: collisions, jumps, evasion and restart OK\n", NUM(cargo));
+}
 static void testRails(void) {
     for (int j = 0; j < NUM(rails); j++) {
         for (int jump = 0; jump < 2; jump++) {
@@ -48,6 +85,7 @@ static void testRails(void) {
     printf("%d pads, %d ramps, %d rails OK\n", NUM(pads), NUM(ramps), NUM(rails));
 }
 int main(void) {
+    testCargo();
     testRails();
     for (int i = 0; i < 4; i++) {
         startRace();

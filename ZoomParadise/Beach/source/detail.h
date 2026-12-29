@@ -10,7 +10,7 @@ static void makeTiles(void) {
             for (int x = 0; x < 64; x++) {
                 seed = seed * 1664525u + 1013904223u;
                 int t = (seed >> 30), a = y % 8, b = x % 16, q = (x + sinLerp(y * 1024) / 455) & 31;
-                int c = C(28 + t, 24 + t, 19 + t);
+                int c = C(29 + t / 2, 25 + t / 2, 20 + t / 2);
                 switch (k) {
                 case 0:
                     if (x == 0 || y == 0)
@@ -18,8 +18,9 @@ static void makeTiles(void) {
                     else if (x == 1 || y == 1)
                         c = WHITE;
                     break;
-                case 1:
-                    c = C(31, 24 + t, 12 + t);
+                case 1:;
+                    int ripple = sinLerp(y * 1024 + sinLerp(x * 512) / 2) / 2500;
+                    c = C(31, 25 + t / 2 + ripple, 14 + t / 2 + ripple);
                     if ((seed >> 26) == 0)
                         c = C(27, 18, 8);
                     else if ((y + q / 4) % 24 == 3)
@@ -63,9 +64,10 @@ static void makeTiles(void) {
                      GL_TEXTURE_WRAP_S | GL_TEXTURE_WRAP_T, pixels);
     }
 }
-static void surface(int lo, int m) {
+static int surface(int lo, int m) {
     int last = -1;
-    for (int k = lo; k < m + 100;) {
+    int k = lo;
+    for (; k < visibleEnd(m, 100);) {
         int step = k >= 2464 && k < 2584 ? 2 : 4, n = k + step;
         int w = width(k) * M, b = width(n) * M, kind = 0;
         while (kind < 6 && k >= ends[kind])
@@ -92,6 +94,7 @@ static void surface(int lo, int m) {
     }
     glEnd();
     glBindTexture(0, 0);
+    return k;
 }
 static void jewel(V v, int w, int h, int d, int col) {
     V t = add(v, 0, h, 0), b = add(v, 0, -h, 0), a = add(v, -w, 0, 0), z = add(v, 0, 0, d),
