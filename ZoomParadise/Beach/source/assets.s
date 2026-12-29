@@ -1,6 +1,8 @@
 .section .rodata
 .balign 4
-.global sky, palette, font
+.global song, songEnd, sky, palette, font
+song: .incbin "assets/music.bin"
+songEnd:
 sky: .incbin "assets/sky.bin"
 palette: .incbin "assets/palette.bin"
 font: .incbin "assets/font.bin"

@@ -6,9 +6,9 @@
 
 ## Uruchamianie na DSi
 
-W v18 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v19 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
-Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli potwierdzono ekran START OK w trybie DS w starszym teście ZPTEST. Pomiary v17 poniżej dotyczą emulatora. Uruchomienie paczki przez TWiLight Menu++ i natywny tryb DSi pozostają do sprawdzenia na sprzęcie.
+Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v19 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
 
 ## Wybór zawodnika w v14
 
@@ -111,10 +111,10 @@ W pętli 2470–2580 m warstwa BG3 korzysta z obrotu sprzętowego i przeciwnej p
 
 W v17 w melonDS DS w trybie DS porównano 27 ustawień kamery. Samo odrzucanie obiektów poza kadrem na 2500 m zmniejszyło liczbę czworokątów przesłanych przez funkcję pt z 472 do 208. Dopiero ograniczenie porównań bufora HUD do zmienianych obszarów podniosło FPS. W próbie z licznikiem i startem testowym przed pętlą odczyty na pętli wynosiły 59–60 FPS. Odczyty zależą od efektów i pozycji zawodników. Na DSi sprawdź te same miejsca, zwłaszcza spadki płynności, dźwięk i reakcję na puszczenie L. Po mecie uruchom grę ponownie i sprawdź rekord. Na molo nie dodano obiektów.
 
-Dane trasy, przeszkód i progów są w source/paradise_beach.h, geometria w source/path.h. Gra odczytuje muzykę ADPCM z NitroFS stronami po 4096 bajtów. Przy braku dostępu do pliku wyścig działa bez podkładu. FINAL RUSH od 2560 m tymczasowo podnosi prędkość i tonację podkładu. Wybór tras i Sound Test pozostają do zrobienia.
+Dane trasy, przeszkód i progów są w source/paradise_beach.h, geometria w source/path.h. Od v19 muzyka ADPCM jest wbudowana w program i zajmuje 1,1 MB RAM-u, a odtwarza ją układ dźwiękowy konsoli. Podczas biegu gra nie czyta karty. Poprzednia wersja używała maxmod, który co chwilę zerował kanały z odgłosami ananasów i skrzyń. Pauza wycisza utwór, ale go nie zatrzymuje. FINAL RUSH od 2560 m tymczasowo podnosi prędkość i tonację podkładu. Wybór tras i Sound Test pozostają do zrobienia.
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `c7274806fd6748049b599c5f676a77a0648ca9623777aef87a5d2156d9b8d990`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano przez GCC ARM 13.2.1 z libnds i ndstool ze źródeł BlocksDS 2.1.0, z kodem ARM7 z v18, dopełniono do 2 MiB. SHA-256 `70a998e00e258b1f623f11c690a0f4f897de92a59054f42089fabb5bdd270e0f`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

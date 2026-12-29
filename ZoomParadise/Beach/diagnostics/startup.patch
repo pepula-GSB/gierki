@@ -4,11 +4,11 @@
  NAME := ParadiseBeach
  GAME_TITLE := Zoom Paradise
  GAME_SUBTITLE := ParadiseBeach
--GAME_AUTHOR := Island Run v18
+-GAME_AUTHOR := Island Run v19
 +GAME_AUTHOR := DS + DSi test
  GAME_ICON := $(BLOCKSDS)/sys/icon.bmp
- LIBDIRS := $(BLOCKSDS)/libs/maxmod
- LIBS := -lmm9 -lnds9
+ NDSTOOL_ARGS := -uc 2
+ override ARCH := -marm -mcpu=arm946e-s+nofp
 --- a/source/main.c
 +++ b/source/main.c
 @@ -27,21 +27,38 @@
@@ -30,15 +30,15 @@
 +        dst[i] = screen[i];
 +}
  static void init(void) {
+-    videoSetMode(MODE_5_3D);
+-    videoSetModeSub(MODE_5_2D);
 +    setBrightness(3, 0);
-+    lcdMainOnTop();
+     lcdMainOnTop();
 +    videoSetModeSub(MODE_5_2D);
 +    vramSetBankC(VRAM_C_SUB_BG);
 +    bgInitSub(3, BgType_Bmp16, BgSize_B16_256x256, 0, 0);
 +    bootStage(1, "01 VIDEO");
-     videoSetMode(MODE_5_3D);
--    videoSetModeSub(MODE_5_2D);
--    lcdMainOnTop();
++    videoSetMode(MODE_5_3D);
      vramSetBankA(VRAM_A_TEXTURE);
      vramSetBankE(VRAM_E_TEX_PALETTE);
      vramSetBankB(VRAM_B_MAIN_BG_0x06000000);
@@ -64,9 +64,9 @@
      soundEnable();
      storage = fatInitDefault();
      if (storage) {
-@@ -71,10 +90,13 @@
+@@ -70,10 +89,13 @@
+     if (storage)
          loadResults();
-     initMusic();
      makeImpact();
 +    bootStage(5, "05 ROAD");
      makeTiles();
@@ -78,7 +78,7 @@
      roadInit();
      startRace();
  }
-@@ -84,8 +106,12 @@
+@@ -86,8 +108,12 @@
      init();
      int prev = 0;
      unsigned last = 0, fpsStart = 0, rendered = 0;

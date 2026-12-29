@@ -9,7 +9,7 @@ extern const unsigned char sky[], palette[], font[];
 static int chime = -1, state = 0, timer = 0;
 #include <fat.h>
 #include "records.h"
-#include "stream.h"
+#include "audio.h"
 #include "ui.h"
 // Short 8-bit impact, followed by two quieter splinters.
 static s8 wood[3072] __attribute__((aligned(4)));
@@ -69,7 +69,6 @@ static void init(void) {
     }
     if (storage)
         loadResults();
-    initMusic();
     makeImpact();
     makeTiles();
     loadCoast();
@@ -165,8 +164,9 @@ int main(void) {
             } else if (state == 2) {
                 if (press & KEY_START) {
                     state = 3;
+                    muteMusic(1);
                 } else {
-                    int fruitBefore = score;
+                    int before = pos, fruitBefore = score;
                     advance(keys, press);
                     if (crash == 34)
                         soundPlaySample(wood, SoundFormat_8Bit, sizeof wood, 16384, 112, 64, false,
@@ -180,6 +180,8 @@ int main(void) {
                             soundKill(chime);
                         chime = soundPlayPSG(DutyCycle_25, 880 + chain * 48, 20, 64);
                     }
+                    if (before < 2560 * M && pos >= 2560 * M)
+                        rushMusic();
                     if (pos == END) {
                         state = 4;
                         finishRun(player, elapsed);
@@ -188,6 +190,7 @@ int main(void) {
             } else if (state == 3) {
                 if (press & KEY_START) {
                     state = 2;
+                    muteMusic(0);
                 }
                 if (press & KEY_SELECT) {
                     stopMusic();
@@ -202,8 +205,6 @@ int main(void) {
             if (state != 3)
                 clockTick = (clockTick + 1) % 1000000;
         }
-        if (streaming)
-            mmStreamUpdate();
         if (gallery)
             showroom();
         else
