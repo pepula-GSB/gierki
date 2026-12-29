@@ -6,7 +6,11 @@
 
 ## Uruchamianie na DSi
 
-W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v7 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+W TWiLight Menu++ wybierz grę, naciśnij Y i ustaw tryb DS, ARM9 67 MHz (NTR) i VRAM w trybie DS. Ta konfiguracja działała na konsoli z poprzednią wersją. Wersję v8 sprawdzono w melonDS DS. W poprawce 6.1 kamera pomija fragment szyny bezpośrednio nad biegnącym pod nią zawodnikiem.
+
+## Wyścig w v8
+
+Rywale celują w pola przyspieszenia i rampy. Po wybiciu kierują się na wybraną szynę, a po lądowaniu jadą po niej do końca. Na każdej parze jedna postać wybiera różową szynę. Na prostych rywale wydają energię zdobywaną na szynach i polach przyspieszenia. Nie zabierają ananasów graczowi. Próbują przeskakiwać skrzynie, a po zderzeniu zwalniają. Skrzynie pozostają na trasie dla gracza.
 
 ## Rywale w v7
 
@@ -68,12 +72,12 @@ Trasa zawiera 165 zwykłych, 6 złotych i 3 kryształowe ananasy. Dziesięć kol
 
 ## Stan prototypu
 
-Grywalny jest Pinguini. Pozostałą trójką steruje gra według zaprogramowanego tempa. Dekoracje są uproszczone. Nie ma jeszcze zapisu wyników, wyboru tras ani Sound Test. FINAL RUSH od 2560 m tymczasowo podnosi prędkość odtwarzania i tonację podkładu. Muzyka jest osadzona w ROM-ie w formacie ADPCM.
+Grywalny jest Pinguini. Pozostałą trójką steruje gra. Dekoracje są uproszczone. Nie ma jeszcze zapisu wyników, wyboru tras ani Sound Test. FINAL RUSH od 2560 m tymczasowo podnosi prędkość odtwarzania i tonację podkładu. Muzyka jest osadzona w ROM-ie w formacie ADPCM.
 
 W symulacji na komputerze przejazd z przytrzymanym A trwał 2:36,58, a z A i Y 2:24,70. Czas na zegarze gry zakłada 60 kroków na sekundę. Fizyczna konsola nie została przetestowana.
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `7b1af4ddc39cab81d93c9e40d10465bfc873dece0fcfec63d8011523d530a932`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano bezpośrednio przez GCC ARM 14.2.1 i ndstool, dopełniono do 2 MiB. SHA-256 `800ccc9e659f57fcb511766d649862855e9f19b9ff469719dead3a51fe81b778`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.

@@ -35,6 +35,10 @@ static void loadCrew(void) {
 static void drawCrew(int id, int lod, int running) {
     int phase = (clockTick * (id == 0 ? 1930 : id == 1 ? 2040 : 1820) + id * 9600) & 32767;
     int swing = running ? sinLerp(phase) : 0;
+    if (!gallery && bots[id].grind)
+        swing = 600;
+    else if (!gallery && bots[id].y)
+        swing = 2800;
     int bob = running ? abs(swing) / 275 : sinLerp(clockTick * 183) / 1330;
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_BACK | POLY_FOG);
     for (int j = 0; j < 8; j++) {
@@ -89,6 +93,27 @@ static void rival(int i) {
     glBegin(GL_QUADS);
     quad(C(8, 10, 14), (V){-66, 6, -35}, (V){66, 6, -35}, (V){74, 6, 37}, (V){-74, 6, 37});
     glEnd();
+    const Bot *b = bots + i;
+    glTranslatef32(0, b->y + b->slope, 0);
+    if (b->grind || b->surge || b->turbo) {
+        glBegin(GL_QUADS);
+        for (int j = 0; j < (b->grind ? 8 : 4); j++) {
+            int t = (clockTick * 9 + j * 41 + i * 25) % 112, side = j % 2 ? 1 : -1;
+            int x = side * (21 + t / 2), z = 24 + t * 2;
+            int y = b->grind ? 12 + t * (112 - t) * (1 + j % 4) / 180 : 27 + j * 11;
+            int color = b->grind ? (t < 40   ? WHITE
+                                    : t < 80 ? SUN
+                                             : C(31, 11, 0))
+                                 : (j < 2 ? TEAL : WHITE);
+            quad(color, (V){x - 7, y, z}, (V){x + 7, y, z}, (V){x + side * 9, y + 6, z + 44},
+                 (V){x + side * 9 - 3, y + 6, z + 44});
+        }
+        glEnd();
+    }
+    if (b->grind)
+        glRotateZi(1100);
+    else if (b->y)
+        glRotateXi(-b->dy * 38);
     glRotateYi(16384);
     if (elapsed > 0)
         glRotateXi(670);

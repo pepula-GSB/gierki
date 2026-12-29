@@ -148,7 +148,38 @@ static void testRails(void) {
     assert(launches == 1 && railHits == 1 && !rail);
     printf("%d pads, %d ramps, %d rails OK\n", NUM(pads), NUM(ramps), NUM(rails));
 }
+static void testBots(void) {
+    startRace();
+    int finished[3] = {0};
+    unsigned touched = 0;
+    while (elapsed < 11000 && (!finished[0] || !finished[1] || !finished[2])) {
+        advance(0, 0);
+        for (int i = 0; i < 3; i++) {
+            Bot *b = &bots[i];
+            if (b->grind) {
+                int k = b->grind - 1;
+                touched |= 1u << k;
+                assert(ai[i] >= rails[k].begin * M && ai[i] < rails[k].end * M);
+                assert(botX[i] == railX(k, ai[i]) && b->y == railY(k, ai[i]));
+            }
+            if (!finished[i] && ai[i] >= END) {
+                finished[i] = elapsed;
+                printf("Bot %d: %.2f sec, %d pads, %d ramps, %d rails (%d high), %d boosts\n",
+                       i, elapsed / 60.0, b->padsUsed, b->jumps, b->rides, b->high, b->boosts);
+                assert(b->padsUsed >= 18 && b->jumps == NUM(ramps));
+                assert(b->rides == ALT_RAIL && b->high && b->boosts >= 7);
+            }
+        }
+    }
+    assert(touched == (1u << NUM(rails)) - 1);
+    assert(!pos && !score && !breaks && energy == 300);
+    startRace();
+    for (int i = 0; i < 3; i++) {
+        assert(finished[i] && !bots[i].speed && !bots[i].charge && !bots[i].rides);
+    }
+}
 int main(void) {
+    testBots();
     testLoop();
     testCargo();
     testRails();
