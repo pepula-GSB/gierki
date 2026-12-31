@@ -4,14 +4,14 @@
  NAME := ParadiseBeach
  GAME_TITLE := Zoom Paradise
  GAME_SUBTITLE := ParadiseBeach
--GAME_AUTHOR := Island Run v20
+-GAME_AUTHOR := Island Run v21
 +GAME_AUTHOR := DS + DSi test
  GAME_ICON := $(BLOCKSDS)/sys/icon.bmp
  NDSTOOL_ARGS := -uc 2
  override ARCH := -marm -mcpu=arm946e-s+nofp
 --- a/source/main.c
 +++ b/source/main.c
-@@ -27,21 +27,38 @@
+@@ -28,21 +28,38 @@
      }
      DC_FlushRange(wood, sizeof wood);
  }
@@ -54,7 +54,7 @@
      glInit();
      glEnable(GL_TEXTURE_2D | GL_ANTIALIAS | GL_FOG);
      glFogColor(15, 26, 31, 31);
-@@ -56,7 +73,9 @@
+@@ -57,7 +74,9 @@
      glViewport(0, 0, 255, 191);
      glMatrixMode(GL_TEXTURE);
      glLoadIdentity();
@@ -64,7 +64,7 @@
      soundEnable();
      storage = fatInitDefault();
      if (storage) {
-@@ -70,10 +89,13 @@
+@@ -71,10 +90,13 @@
      if (storage)
          loadResults();
      makeImpact();
@@ -78,8 +78,8 @@
      roadInit();
      buildMap();
      startRace();
-@@ -87,8 +109,12 @@
-     init();
+@@ -90,8 +112,12 @@
+     startMusic(1);
      int prev = 0;
      unsigned last = 0, fpsStart = 0, rendered = 0;
 +    bootStage(8, "08 FIRST FRAME");

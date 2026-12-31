@@ -3,6 +3,9 @@
 .global song, songEnd, sky, palette, font
 song: .incbin "assets/music.bin"
 songEnd:
+.global menuSong, menuSongEnd
+menuSong: .incbin "assets/menu.bin"
+menuSongEnd:
 sky: .incbin "assets/sky.bin"
 palette: .incbin "assets/palette.bin"
 font: .incbin "assets/font.bin"

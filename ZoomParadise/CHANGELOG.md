@@ -2,6 +2,14 @@
 
 Najnowsza wersja jest na górze. Wszystkie wpisy dotyczą trasy Paradise Beach (World 1 · T1).
 
+## v21 · 2026-12-31
+
+- Ekran tytułowy, galeria i wybór zawodnika mają wspólną, 32-sekundową pętlę muzyczną. Przejście między nimi nie przerywa utworu.
+- Zmiana zawodnika, podgląd animacji, potwierdzenie i cofnięcie mają różne dźwięki. Słychać też włączenie i wyłączenie pauzy.
+- Po zatwierdzeniu zawodnika muzyka menu cichnie. Trzy krótkie sygnały towarzyszą odliczaniu 3–2–1. Dłuższy, wyższy sygnał i muzyka trasy zaczynają się przy GO.
+- Oba utwory i efekty korzystają ze sprzętowych kanałów DS. Zachowano mapę i scenerię z v20.
+- W melonDS w trybie DS sprawdzono zapętlenie menu, zmianę postaci, odliczanie, start, pauzę, powrót do menu i kolejny start. Test na fizycznym DSi pozostaje do wykonania.
+
 ## v20 · 2026-12-29
 
 - Mapka na dolnym ekranie odpowiada prawdziwemu torowi. Gra rysuje ją z danych trasy, więc kolejne trasy dostaną własną bez rysowania.

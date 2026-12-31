@@ -10,6 +10,7 @@ static int chime = -1, state = 0, timer = 0;
 #include <fat.h>
 #include "records.h"
 #include "audio.h"
+#include "cues.h"
 #include "ui.h"
 // Short 8-bit impact, followed by two quieter splinters.
 static s8 wood[3072] __attribute__((aligned(4)));
@@ -85,6 +86,8 @@ static void countFrame(void) {
 }
 int main(void) {
     init();
+    makeCues();
+    startMusic(1);
     int prev = 0;
     unsigned last = 0, fpsStart = 0, rendered = 0;
     irqSet(IRQ_VBLANK, countFrame);
@@ -93,6 +96,7 @@ int main(void) {
         scanKeys();
         int keys = keysHeld(), press = keys & ~prev;
         prev = keys;
+        int oldGallery = gallery, oldPose = pose, oldState = state;
         if (picking && (press & KEY_TOUCH)) {
             touchPosition touch;
             touchRead(&touch);
@@ -132,7 +136,8 @@ int main(void) {
                     startRace();
                     timer = 180;
                     state = 1;
-                    startMusic();
+                    stopMusic();
+                    playCue(COUNT_IN);
                 } else {
                     if (press & (KEY_L | (picking ? KEY_LEFT : 0)))
                         gallery = (gallery + 2) % 4 + 1;
@@ -152,7 +157,8 @@ int main(void) {
                 gallery = 1;
                 turn = pose = 0;
             } else if ((state == 0 || state == 4) && (press & (KEY_A | KEY_START))) {
-                stopMusic();
+                if (state == 4)
+                    startMusic(1);
                 state = 0;
                 startRace();
                 gallery = player + 1;
@@ -160,12 +166,19 @@ int main(void) {
                 turn = 0;
                 pose = 1;
             } else if (state == 1) {
-                if (!--timer)
+                --timer;
+                if (timer == 120 || timer == 60)
+                    playCue(COUNT_IN);
+                if (!timer) {
                     state = 2;
+                    playCue(GO_TONE);
+                    startMusic(0);
+                }
             } else if (state == 2) {
                 if (press & KEY_START) {
                     state = 3;
                     muteMusic(1);
+                    playCue(BACK);
                 } else {
                     int before = pos, fruitBefore = score;
                     advance(keys, press);
@@ -192,9 +205,9 @@ int main(void) {
                 if (press & KEY_START) {
                     state = 2;
                     muteMusic(0);
-                }
-                if (press & KEY_SELECT) {
-                    stopMusic();
+                    playCue(ACCEPT);
+                } else if (press & KEY_SELECT) {
+                    startMusic(1);
                     state = 0;
                     startRace();
                 }
@@ -205,6 +218,17 @@ int main(void) {
             }
             if (state != 3)
                 clockTick = (clockTick + 1) % 1000000;
+        }
+        // One cue per change, regardless of touch, D-pad or simulation catch-up.
+        if (state == 0) {
+            if (oldState == 3 || (oldGallery && !gallery))
+                playCue(BACK);
+            else if (!oldGallery && gallery)
+                playCue(ACCEPT);
+            else if (oldGallery != gallery)
+                playCue(MOVE);
+            else if (oldPose != pose)
+                playCue(PREVIEW);
         }
         if (gallery)
             showroom();

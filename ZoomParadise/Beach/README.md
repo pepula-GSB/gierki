@@ -6,9 +6,9 @@
 
 ## Uruchamianie na DSi
 
-W v20 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v21 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
-Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v20 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
+Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v21 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
 
 ## Wybór zawodnika w v14
 
@@ -111,10 +111,10 @@ W pętli 2470–2580 m warstwa BG3 korzysta z obrotu sprzętowego i przeciwnej p
 
 W v17 w melonDS DS w trybie DS porównano 27 ustawień kamery. Samo odrzucanie obiektów poza kadrem na 2500 m zmniejszyło liczbę czworokątów przesłanych przez funkcję pt z 472 do 208. Dopiero ograniczenie porównań bufora HUD do zmienianych obszarów podniosło FPS. W próbie z licznikiem i startem testowym przed pętlą odczyty na pętli wynosiły 59–60 FPS. Odczyty zależą od efektów i pozycji zawodników. Na DSi sprawdź te same miejsca, zwłaszcza spadki płynności, dźwięk i reakcję na puszczenie L. Po mecie uruchom grę ponownie i sprawdź rekord. Na molo nie dodano obiektów.
 
-Dane trasy, przeszkód i progów są w source/paradise_beach.h, geometria w source/path.h. Od v19 muzyka ADPCM jest wbudowana w program i zajmuje 1,1 MB RAM-u, a odtwarza ją układ dźwiękowy konsoli. Podczas biegu gra nie czyta karty. Poprzednia wersja używała maxmod, który co chwilę zerował kanały z odgłosami ananasów i skrzyń. Pauza wycisza utwór, ale go nie zatrzymuje. FINAL RUSH od 2560 m tymczasowo podnosi prędkość i tonację podkładu. Wybór tras i Sound Test pozostają do zrobienia.
+Dane trasy, przeszkód i progów są w source/paradise_beach.h, geometria w source/path.h. Układ dźwiękowy konsoli odtwarza dwa utwory ADPCM z pamięci programu. Łącznie zajmują 1,41 MiB. Motyw menu ma 32 sekundy i 120 BPM. Gra płynnie przechodzi między ekranem tytułowym, galerią i wyborem postaci bez ponownego uruchamiania muzyki. Po zatwierdzeniu zawodnika słychać trzy sygnały 880 Hz, a przy GO sygnał 1760 Hz i początek utworu trasy. Podczas biegu gra nie czyta karty. Poprzednia wersja używała maxmod, który co chwilę zerował kanały z odgłosami ananasów i skrzyń. Pauza wycisza utwór, ale go nie zatrzymuje. FINAL RUSH od 2560 m tymczasowo podnosi prędkość i tonację podkładu. Wybór tras i Sound Test pozostają do zrobienia.
 
 ## Budowanie
 
-W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano przez GCC ARM 13.2.1 z libnds i ndstool ze źródeł BlocksDS 2.1.0, z kodem ARM7 z v18, dopełniono do 2 MiB. SHA-256 `ad5a5beff5f273236fb8dba719fbe7a69826f018b6e36418e33dbfe0e88cc3b5`.
+W środowisku BlocksDS 2.1.0 uruchom `make clean && make` z katalogu ZoomParadise/Beach. Paczka SD powstaje przez `make twilight` z Pythonem 3. Kod korzysta z nagłówków w ../Pinguini. Plik w repo zbudowano przez GCC ARM 14.2.1 i BlocksDS 2.1.0, dopełniono do 4 MiB. SHA-256 `d5b2b21c676815d99832acd017a02c7e5557eeaa41f759ce6923562f28f8f02b`.
 
 Test symulacji na komputerze uruchom przez `cc -O2 -Isource tests/test.c -lm -o /tmp/beach-test && /tmp/beach-test`.
