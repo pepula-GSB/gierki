@@ -2,6 +2,14 @@
 
 Najnowsza wersja jest na górze. Wszystkie wpisy dotyczą trasy Paradise Beach (World 1 · T1).
 
+## v22 · 2027-01-01
+
+- Kango jest piątą grywalną postacią. Ma własny portret, dwa poziomy szczegółowości modelu, bieg susami i skoki po wodzie. Parametry ruchu pozostają wspólne.
+- Na ekranie wyboru widać pięć portretów. W wyścigu startują gracz i trzej zawodnicy oznaczeni AI. Kango może być także rywalem.
+- Format zapisu v2 dodaje rekord i medal Kango. Gra nadal czyta oba pliki w formacie v1.
+- Tekstura wodospadu ma 64 × 32 piksele. Zwalnia to 1 KiB w banku A na tekstury zawodników.
+- W melonDS DS sprawdzono wybór, podgląd ruchu na wodzie i start z Kango jako graczem i rywalem. Testy na komputerze obejmują skład wyścigu i migrację rekordów. Wersja czeka na test sprzętowy.
+
 ## v21 · 2026-12-31
 
 - Ekran tytułowy, galeria i wybór zawodnika mają wspólną, 32-sekundową pętlę muzyczną. Przejście między nimi nie przerywa utworu.

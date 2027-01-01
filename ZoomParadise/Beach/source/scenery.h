@@ -93,16 +93,17 @@ static void makeCargo(void) {
     // Falling water: a few broad bands in five flat shades, like the painted falls.
     // Whole periods along both axes keep the scrolling loop seamless.
     static const int shades[] = {C(5, 21, 29), C(10, 25, 31), C(17, 29, 31), C(25, 31, 31), WHITE};
-    for (int j = 0; j < 64; j++)
+    // Half the vertical samples free 1 KiB for the fifth racer in bank A.
+    for (int j = 0; j < 64; j += 2)
         for (int i = 0; i < 64; i++) {
             int bend = sinLerp(j * 512) / 3;
             int v = sinLerp(i * 512 * 5 + bend) + sinLerp(i * 512 * 3 + 9000) * 3 / 4 +
                     sinLerp(i * 512 * 9 + j * 512 + 4000) / 2 +
                     sinLerp(j * 512 * 2 + i * 512 * 7) / 2;
             int level = v < -3400 ? 0 : v < -900 ? 1 : v < 2100 ? 2 : v < 4700 ? 3 : 4;
-            pixels[j * 64 + i] = shades[level] | BIT(15);
+            pixels[j / 2 * 64 + i] = shades[level] | BIT(15);
         }
-    waterTile = packTile(64, 64, GL_TEXTURE_WRAP_S | GL_TEXTURE_WRAP_T);
+    waterTile = packTile(64, 32, GL_TEXTURE_WRAP_S | GL_TEXTURE_WRAP_T);
 }
 static void plank(int col, V a, V b, V c, V d) {
     glColor(col);
@@ -255,7 +256,7 @@ static void sheet(V a, V b, V c, V d, V toward, int alpha) {
         for (int i = 0; i < 4; i++) {
             int row = i < 2 ? j + 1 : j, o = bow[row];
             glColor(row == 0 ? WHITE : row == 2 ? C(27, 30, 31) : WHITE);
-            glTexCoord2t16(i == 0 || i == 3 ? 0 : 1023, fall + drop[row] * 3 / 8);
+            glTexCoord2t16(i == 0 || i == 3 ? 0 : 1023, (fall + drop[row] * 3 / 8) / 2);
             pt(add(p[i], mul(toward.x, o), mul(toward.y, o), mul(toward.z, o)));
         }
     }

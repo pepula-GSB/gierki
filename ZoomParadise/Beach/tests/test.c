@@ -324,6 +324,7 @@ static void testBalance(void) {
 #include <stdint.h>
 #include <string.h>
 #include <unistd.h>
+#include "roster.h"
 #include "records.h"
 static void testResults(void) {
     char dir[] = "/tmp/beach-records-XXXXXX";
@@ -354,8 +355,10 @@ static void testResults(void) {
     memset(&best, 0, sizeof best);
     loadResults();
     assert(best.ticks[0] == 145 * 60 && best.ticks[1] == 134 * 60);
-    Results old = {1, {9600, 8700, 8040, 7500}, {1, 3, 4, 4}, 0};
-    old.check = resultCheck(&old);
+    LegacyResults old = {1, {9600, 8700, 8040, 7500}, {1, 3, 4, 4}, 0};
+    old.check = 0x5a503101;
+    for (int i = 0; i < 4; i++)
+        old.check = old.check * 33u + old.ticks[i] * 7u + old.medals[i];
     assert(!remove(savePath[0]) && !remove(savePath[1]));
     f = fopen(savePath[0], "wb");
     assert(f && fwrite(&old, sizeof old, 1, f) == 1 && !fclose(f));
@@ -364,6 +367,22 @@ static void testResults(void) {
     assert(!memcmp(best.ticks, old.ticks, sizeof old.ticks));
     for (int i = 0; i < 4; i++)
         assert(best.medals[i] == i + 1);
+    assert(!best.ticks[KANGO]);
+    finishRun(KANGO, 7200);
+    memset(&best, 0, sizeof best);
+    loadResults();
+    assert(best.ticks[KANGO] == 7200 && best.medals[KANGO] == 4);
+    assert(!memcmp(best.ticks, old.ticks, sizeof old.ticks));
+    for (player = 0; player < RACER_COUNT; player++) {
+        assert(nextRacer(nextRacer(player, 1), -1) == player);
+        assert(racerId(HUMAN_SLOT) == player);
+        int mask = 0;
+        for (int slot = 0; slot <= HUMAN_SLOT; slot++) {
+            int id = racerId(slot);
+            assert(id >= 0 && id < RACER_COUNT && !(mask & (1 << id)));
+            mask |= 1 << id;
+        }
+    }
     finishRun(1, 8699);
     assert(recordStatus == 1 && best.medals[0] == 1);
     assert(!remove(savePath[0]) && !remove(savePath[1]) && !chdir(cwd) && !rmdir(dir));

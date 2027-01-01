@@ -12,23 +12,19 @@ typedef struct {
     RacerFace faces[];
 } RacerPart;
 extern const u8 crewData[], crewUV[];
-static const RacerPart *rig[2][3][8];
-static int skin[3], gallery, turn, pose;
-enum { PENGUIN = 3 };
-static int player = PENGUIN, picking;
-static const char *racers[] = {"COOLEON", "SQUIRRY", "CHIMPS", "PINGUINI"};
-// The human occupies slot 3. Swap identities, leaving race physics and AI slots intact.
-static int racerId(int slot) { return slot == PENGUIN ? player : slot == player ? PENGUIN : slot; }
+#include "roster.h"
+static const RacerPart *rig[2][RACER_COUNT - 1][8];
+static int skin[RACER_COUNT - 1], gallery, turn, pose;
 static void loadCrew(void) {
     const u8 *ptr = crewData;
     for (int lod = 0; lod < 2; lod++)
-        for (int k = 0; k < 3; k++)
+        for (int k = 0; k < RACER_COUNT - 1; k++)
             for (int j = 0; j < 8; j++) {
                 const RacerPart *part = (const RacerPart *)ptr;
                 rig[lod][k][j] = part;
                 ptr += sizeof *part + part->count * sizeof(RacerFace);
             }
-    for (int k = 0; k < 3; k++) {
+    for (int k = 0; k < RACER_COUNT - 1; k++) {
         const u8 *tex = crewUV + k * 2080;
         glGenTextures(1, &skin[k]);
         glBindTexture(0, skin[k]);
@@ -108,12 +104,12 @@ static void tailSurf(int spray, int lean) {
     glEnd();
 }
 // Two footfalls per cycle. Each fan of droplets follows the planted shoe.
-static void waterSteps(int phase) {
+static void waterSteps(int phase, int paired) {
     glBindTexture(0, 0);
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE | POLY_FOG);
     glBegin(GL_QUADS);
     for (int s = -1; s <= 1; s += 2) {
-        int age = ((phase + (s > 0 ? 16384 : 0)) & 32767) / 256;
+        int age = ((phase + (!paired && s > 0 ? 16384 : 0)) & 32767) / 256;
         for (int j = 0; j < 8; j++) {
             int t = age - j * 3;
             if (t < 0 || t > 95)
@@ -143,7 +139,9 @@ static void drawCrew(int id, int lod, int running, int water, const Bot *bot) {
         return;
     }
     int dash = water && id == 0 && spray;
-    int board = water && id != 0;
+    int kangaroo = id == KANGO;
+    int model = kangaroo ? 3 : id;
+    int board = water && (id == 1 || id == 2);
     int lean = board ? sinLerp(clockTick * 340) / 9 : 0;
     int phase = (clockTick * (dash      ? 2600
                               : id == 0 ? 1930
@@ -152,7 +150,7 @@ static void drawCrew(int id, int lod, int running, int water, const Bot *bot) {
                  id * 9600) &
                 32767;
     if (dash)
-        waterSteps(phase);
+        waterSteps(phase, 0);
     if (board) {
         glTranslatef32(0, id == 1 ? 47 : 23, 0);
         glRotateYi((id == 1 ? -1470 : 1040) + lean);
@@ -168,16 +166,40 @@ static void drawCrew(int id, int lod, int running, int water, const Bot *bot) {
         swing = 600;
     else if (airborne)
         swing = 2800;
+    // A visual bound only. Collision, jump and rail height stay in race.h.
+    int bound = 0;
+    if (kangaroo && !airborne && !grinding && (running || water)) {
+        int cycle = (clockTick * (water ? 1440 : 2100)) & 32767;
+        bound = (4096 - cosLerp(cycle)) / (water ? 137 : 305);
+        if (water && spray)
+            waterSteps(cycle, 1);
+    }
     int bob = running ? abs(swing) / 275 : sinLerp(clockTick * 183) / 1330;
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_BACK | POLY_FOG);
     for (int j = 0; j < 8; j++) {
-        const RacerPart *part = rig[lod][id][j];
+        const RacerPart *part = rig[lod][model][j];
         if (!part->count || (board && j == 7))
             continue;
         if (j < 2)
-            glBindTexture(0, j == 0 ? skin[id] : 0);
+            glBindTexture(0, j == 0 ? skin[model] : 0);
         glPushMatrix();
-        if (dash) {
+        if (kangaroo) {
+            int side = j == 3 || j == 5 ? -1 : 1;
+            int tuck = airborne ? 40 : bound;
+            glTranslatef32(part->x, part->y + bound, part->z);
+            if (j < 2)
+                glRotateXi(tuck * 12 + bob * 15);
+            if (j == 3 || j == 4) {
+                glRotateZi(side * (grinding ? 5400 : 700 + tuck * 47));
+                glRotateXi(-1150 + tuck * 50);
+            }
+            if (j == 5 || j == 6)
+                glRotateXi(grinding ? side * 1150 : -tuck * 50);
+            if (j == 7) {
+                glRotateXi(400 - tuck * 18);
+                glRotateYi(sinLerp(clockTick * 430) / 4);
+            }
+        } else if (dash) {
             int side = (j == 3 || j == 5) ? -1 : 1;
             int leg = j == 5 || j == 6;
             int lift = side * cosLerp(phase);
@@ -311,7 +333,7 @@ static void showroom(void) {
     int board = pose == 2;
     glRotateXi(board ? 1960 : 670);
     glTranslatef32(0, board ? (gallery == 2 ? -328 : -296) : -173,
-                   board ? (gallery == 2 ? -456 : -418) : -353);
+                   gallery == KANGO + 1 ? (board ? -490 : -418) : board ? (gallery == 2 ? -456 : -418) : -353);
     glBindTexture(0, 0);
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE);
     glBegin(GL_QUADS);

@@ -140,15 +140,18 @@ static void picker(void) {
         center(9, line, YELLOW, 1);
     } else
         center(9, "CHOOSE YOUR RACER", YELLOW, 1);
-    for (int col = 0; col < 4; col++) {
-        int id = (col + 3) % 4, chosen = id == selected;
-        int x = 4 + col * 63, y = chosen ? 34 : 39;
-        rect(x, y, 59, 61, chosen ? YELLOW : BLUE);
-        rect(x + 2, y + 2, 55, 57, chosen ? ORANGE : INK);
+    for (int col = 0; col < RACER_COUNT; col++) {
+        int id = cards[col], chosen = id == selected;
+        int x = 4 + col * 50, y = chosen ? 34 : 39;
+        rect(x, y, 48, 61, chosen ? YELLOW : BLUE);
+        rect(x + 2, y + 2, 44, 57, chosen ? ORANGE : INK);
         for (int v = 0; v < 38; v++)
-            for (int u = 0; u < 54; u++)
-                screen[(y + 4 + v) * 256 + x + 3 + u] = raceui[id * 570 + v / 2 * 30 + (u + 3) / 2];
-        label(x + 20, y + 43, chosen ? "1P" : "AI", chosen ? SNOW : ICE, 1);
+            for (int u = 0; u < 44; u++)
+                screen[(y + 4 + v) * 256 + x + 2 + u] = raceui[id * 570 + v / 2 * 30 + (u + 8) / 2];
+        if (chosen)
+            label(x + 15, y + 43, "1P", SNOW, 1);
+        else if (id != nextRacer(selected, -1))
+            label(x + 15, y + 43, "AI", ICE, 1);
     }
     bar(21, 105, 210, 32, INK);
     center(106, racers[selected], SNOW, 2);
@@ -327,7 +330,7 @@ static void ui(void) {
             rect(5, 28, 95, 122, INK);
             for (int y = 0; y < 118; y++)
                 memcpy(screen + (30 + y) * 256 + 7, mapImage + y * MAP_W, 2 * MAP_W);
-            const int pinColor[] = {LIME, ROSE, BROWN, ICE};
+            const int pinColor[] = {LIME, ROSE, BROWN, ICE, ORANGE};
             for (int i = 0; i < 3; i++)
                 pin(ai[i], pinColor[racerId(i)], 0);
             pin(pos, ORANGE, 1);
@@ -341,6 +344,7 @@ static void ui(void) {
                    gallery == 1   ? "Y   WATER RUN"
                    : gallery == 2 ? "Y   TAIL SURF"
                    : gallery == 3 ? "Y   SURFBOARD"
+                                  : gallery == KANGO + 1 ? "Y   WATER HOP"
                                   : "Y   BELLY SLIDE",
                    YELLOW, 1);
             center(130, "B   BACK", SNOW, 1);

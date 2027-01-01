@@ -42,11 +42,11 @@ def part(pivot):
 def model(k,low):
  global parts
  parts=[]
- fur=['a2ec12','e75a14','75371f'][k];stripe=[purple,pink,gold][k];shirt=['dff533','00cbd9','147bff'][k]
+ fur=['a2ec12','e75a14','75371f','f5a13e'][k];stripe=[purple,pink,gold,'ff333b'][k];shirt=['dff533','00cbd9','147bff','e92040'][k]
  n=4 if low else 6
  part((0,140,0))
  # UV head. Goggles wrap around the skull.
- w=[81,71,68][k];h=[56,63,64][k];y=169
+ w=[81,71,68,65][k];h=[56,63,64,59][k];y=169
  rows=[(-1,0,63),(-.78,.71,54),(-.26,1,39),(.26,1,24),(.69,.85,12),(.94,.53,4),(1,0,0)]
  if low:rows=rows[:1]+rows[1:4]+rows[-2:]
  rings([(0,y+t*h,-6+t*7,w*r,60*r,uv) for t,r,uv in rows],8 if low else 12,white,True)
@@ -66,6 +66,17 @@ def model(k,low):
   blob(0,151,51,29,12,14,'fff2c9',n)
   blob(0,156,65,9,6,6,ink,5)
   if not low:blob(0,227,29,11,12,16,'039cae',5)
+ elif k==3:
+  # Tall leaf-shaped ears with dark tips and recessed coral centres.
+  for s in (-1,1):
+   tube([(s*29,200,-12,16),(s*45,242,-19,20),(s*57,273,-21,12),(s*61,289,-19,0)],n,[fur,fur,'73311f'])
+   if not low:
+    tube([(s*33,215,3,2),(s*45,241,0,10),(s*56,271,-10,0)],4,'ff886b')
+  rings([(0,123,53,0,0),(0,135,56,31,24),(0,151,61,28,26),(0,164,50,0,0)],n+2,'fff0bc')
+  blob(0,153,84,15,10,9,ink,n)
+  if not low:
+   tube([(-17,139,76,1),(0,135,82,2),(19,141,76,1)],4,ink)
+   tube([(0,212,1,16),(-5,234,-7,11),(13,245,-17,0)],5,fur)
  else:
   for s in [-1,1]:
    blob(s*68,168,-8,31,34,19,fur,n)
@@ -87,12 +98,16 @@ def model(k,low):
   for s in (-1,1):tube([(s*24,119,1,6),(s*24,78,-31,5),(s*15,66,-34,3)],4,gold)
  for s in (-1,1):
   part((s*37,110,3))
-  L=[61,62,81][k]
+  L=[61,62,81,56][k]
   tube([(s*34,112,4,13),(s*64,110-L*.59,-9,13),(s*73,123-L,17,13),(s*77,120-L,25,16)],n,[fur,fur,stripe])
   blob(s*79,117-L,34,19,19,21,fur if k!=2 else peach,n)
  for s in (-1,1):
   part((s*22,59,-4))
   x=s*28
+  if k==3:
+   tube([(s*18,66,-10,20),(x,48,13,22),(x,24,-15,11),(x,16,6,12)],n,[fur,fur,white])
+   rings([(x,0,21,0,0),(x,4,21,24,51),(x,10,21,25,51),(x,21,19,24,49),(x,30,1,13,20)],n,[navy,cyan,stripe,white])
+   continue
   tube([(s*18,64,-6,14),(x,37,4,12),(x,21,-4,14)],n,[navy if k==2 else fur,white])
   rings([(x,0,8,0,0),(x,4,8,24,38),(x,10,9,25,38),(x,22,9,24,34),(x,30,0,14,21)],n,[navy,cyan if k!=2 else gold,white,stripe])
  part((0,67,-28))
@@ -105,10 +120,12 @@ def model(k,low):
   tube(curve,4 if low else 6,[fur if j%3 else '009874' for j in range(len(curve)-1)])
  if k==1:
   tube([(0,59,-21,19),(7,60,-62,26),(27,87,-104,37),(46,146,-122,48),(65,199,-106,59),(68,235,-80,48),(59,249,-50,29),(40,252,-20,0)],5 if low else 8,['b7350c',fur,'ef681d',fur,'ff8f2d','fff1ce','fff1ce'])
+ if k==3:
+  tube([(0,66,-15,23),(0,51,-54,22),(4,43,-96,16),(12,49,-137,10),(21,66,-168,7),(28,85,-186,0)],n,[fur,fur,fur,'fff0bc','73311f'])
  return parts
 data=bytearray()
 for low in (False,True):
- for k in range(3):
+ for k in range(4):
   groups=model(k,low)
   print(k,low,sum(len(g) for p,g in groups))
   for p,g in groups:

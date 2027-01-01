@@ -102,7 +102,7 @@ int main(void) {
             touchRead(&touch);
             int x = touch.px, y = touch.py;
             if (y >= 33 && y <= 101 && x >= 4 && x < 252)
-                gallery = (x - 4) / 63 ? (x - 4) / 63 : 4;
+                gallery = cards[(x - 4) / 50] + 1;
             else if (y >= 105 && y < 138)
                 press |= x < 128 ? KEY_LEFT : KEY_RIGHT;
             else if (y >= 139 && y < 159)
@@ -140,9 +140,9 @@ int main(void) {
                     playCue(COUNT_IN);
                 } else {
                     if (press & (KEY_L | (picking ? KEY_LEFT : 0)))
-                        gallery = (gallery + 2) % 4 + 1;
+                        gallery = nextRacer(gallery - 1, -1) + 1;
                     if (press & (KEY_R | (picking ? KEY_RIGHT : 0)))
-                        gallery = gallery % 4 + 1;
+                        gallery = nextRacer(gallery - 1, 1) + 1;
                     if (press & KEY_Y)
                         pose = pose == 2 ? 0 : 2;
                     if (press & (picking ? KEY_X : KEY_A))

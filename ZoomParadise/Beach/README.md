@@ -6,15 +6,19 @@
 
 ## Uruchamianie na DSi
 
-W v21 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v22 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
-Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v21 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
+Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v22 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
 
-## Wybór zawodnika w v14
+## Wybór zawodnika w v22
 
 Naciśnij A lub Start na ekranie tytułowym. Wybierz postać strzałkami lewo/prawo, przyciskami L/R albo dotknij portretu. Pomarańczowe pole 1P oznacza gracza. X przełącza bieg i postój, Y pokazuje animację na wodzie. Naciśnij A lub Start albo dotknij START RACE, aby rozpocząć odliczanie. B wraca do tytułu.
 
-Każda postać może wystartować jako gracz. Pozostałe trzy prowadzi komputer. Zawodnicy mają te same parametry ruchu i własne animacje. W Dolphin Lagoon trzymaj dół, żeby użyć ruchu na wodzie. Po mecie możesz ponownie wybrać zawodnika. Gra pamięta ostatni wybór do wyłączenia ROM-u.
+Na starcie jest czterech zawodników z piątki. Komputer steruje trzema postaciami oznaczonymi AI. Portret bez oznaczenia pokazuje, kto pomija ten wyścig.
+
+Kango jest na ostatnim polu. Z Pinguiniego przejdziesz do niego jednym naciśnięciem w lewo. Kango biega susami, a na wodzie przy trzymaniu strzałki w dół odbija się obiema stopami. Do przeskakiwania przeszkód nadal służy B. Gra wczytuje rekordy z v21 i zapisuje osobny wynik dla Kango.
+
+Zawodnicy mają te same parametry ruchu i własne animacje. W Dolphin Lagoon trzymaj dół, żeby użyć ruchu na wodzie. Po mecie możesz ponownie wybrać zawodnika. Gra pamięta ostatni wybór do wyłączenia ROM-u.
 
 ## Animacje na wodzie w Dolphin Lagoon (v13)
 
