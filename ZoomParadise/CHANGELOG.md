@@ -2,6 +2,11 @@
 
 Najnowsza wersja jest na górze. Wersje do v25 dotyczą Paradise Beach (World 1 · T1).
 
+## v27 · 2027-01-01
+
+- Corsair Run ma własny piracki podkład w stylu mákina. Pętla ma 48 taktów przy 165 BPM (69,82 s). Muzyka startuje na GO i przyspiesza na ostatnich 200 m. Menu i Paradise Beach zachowują swoje utwory.
+- Nowy utwór zajmuje 769 748 bajtów w formacie IMA ADPCM mono 22 050 Hz. W melonDS DS sprawdzono start T2 i porównano nagranie z nowym podkładem. Wersja v27 wymaga jeszcze testu na konsoli.
+
 ## v26 · 2027-01-01
 
 - Dodano drugą trasę World 1, Corsair Run. Na ekranie tytułowym wybierz trasę strzałkami lub L/R. A otwiera wybór postaci. Każda trasa ma własną minimapę i rekordy.

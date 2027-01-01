@@ -23,3 +23,7 @@ festival: .incbin "assets/festival.bin"
 crewData: .incbin "assets/crew.bin"
 .balign 4
 crewUV: .incbin "assets/crew_uv.bin"
+.balign 4
+.global corsairSong, corsairSongEnd
+corsairSong: .incbin "assets/corsair.bin"
+corsairSongEnd:

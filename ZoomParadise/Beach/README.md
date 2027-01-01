@@ -12,11 +12,11 @@ Na ekranie tytułowym zmień trasę strzałkami ← / → albo L / R. Naciśnij 
 
 Biegnij po pokładzie pod czarnymi żaglami. Gdy pojawi się CANNON, zejdź z oznaczonego toru. Możesz też skoczyć przyciskiem B po wystrzale. Trafienie ogłusza na 0,6 s. Działa celują w gracza. Rywale omijają skrzynie i korzystają z szyn, ale ostrzał ich nie ogłusza.
 
-Na 1090 m rozpoczyna się spirala wokół masztu. Na 1400 m wybicie jest automatyczne. Naciśnij ↓ w locie, żeby po lądowaniu ślizgać się przez Shark Bay. Za zatoką przebiegnij przez Treasure Key i wróć na pokład. Obie trasy korzystają z tej samej muzyki i progów medalowych.
+Na 1090 m rozpoczyna się spirala wokół masztu. Na 1400 m wybicie jest automatyczne. Naciśnij ↓ w locie, żeby po lądowaniu ślizgać się przez Shark Bay. Za zatoką przebiegnij przez Treasure Key i wróć na pokład. Na Corsair Run po sygnale GO wchodzi piracki motyw w stylu mákina (165 BPM, 48 taktów). Obie trasy mają takie same progi medalowe.
 
 ## Uruchamianie na DSi
 
-W v26 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v27 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
 Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v26 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
 
@@ -135,7 +135,7 @@ W pętli 2470–2580 m warstwa BG3 korzysta z obrotu sprzętowego i przeciwnej p
 
 W v17 w melonDS DS w trybie DS porównano 27 ustawień kamery. Samo odrzucanie obiektów poza kadrem na 2500 m zmniejszyło liczbę czworokątów przesłanych przez funkcję pt z 472 do 208. Dopiero ograniczenie porównań bufora HUD do zmienianych obszarów podniosło FPS. W próbie z licznikiem i startem testowym przed pętlą odczyty na pętli wynosiły 59–60 FPS. Odczyty zależą od efektów i pozycji zawodników. Na DSi sprawdź te same miejsca, zwłaszcza spadki płynności, dźwięk i reakcję na puszczenie L. Po mecie uruchom grę ponownie i sprawdź rekord. Na molo nie dodano obiektów.
 
-Dane trasy, przeszkód i progów są w source/paradise_beach.h, geometria w source/path.h. Układ dźwiękowy konsoli odtwarza dwa utwory ADPCM z pamięci programu. Łącznie zajmują 1,41 MiB. Motyw menu ma 32 sekundy i 120 BPM. Gra płynnie przechodzi między ekranem tytułowym, galerią i wyborem postaci bez ponownego uruchamiania muzyki. Po zatwierdzeniu zawodnika słychać trzy sygnały 880 Hz, a przy GO sygnał 1760 Hz i początek utworu trasy. Podczas biegu gra nie czyta karty. Poprzednia wersja używała maxmod, który co chwilę zerował kanały z odgłosami ananasów i skrzyń. Pauza wycisza utwór, ale go nie zatrzymuje. FINAL RUSH od 2560 m tymczasowo podnosi prędkość i tonację podkładu. Wybór tras i Sound Test pozostają do zrobienia.
+Dane trasy, przeszkód i progów są w source/paradise_beach.h, geometria w source/path.h. Układ dźwiękowy konsoli odtwarza trzy utwory ADPCM z pamięci programu. Łącznie zajmują 2,14 MiB. Motyw menu ma 32 sekundy i 120 BPM. Gra płynnie przechodzi między ekranem tytułowym, galerią i wyborem postaci bez ponownego uruchamiania muzyki. Po zatwierdzeniu zawodnika słychać trzy sygnały 880 Hz, a przy GO sygnał 1760 Hz i początek utworu trasy. Podczas biegu gra nie czyta karty. Poprzednia wersja używała maxmod, który co chwilę zerował kanały z odgłosami ananasów i skrzyń. Pauza wycisza utwór, ale go nie zatrzymuje. FINAL RUSH od 2560 m na Paradise Beach i od 3000 m na Corsair Run tymczasowo podnosi prędkość i tonację podkładu. Sound Test pozostaje do zrobienia.
 
 ## Budowanie
 
