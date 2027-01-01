@@ -12,11 +12,11 @@ Na ekranie tytułowym zmień trasę strzałkami ← / → albo L / R. Naciśnij 
 
 Biegnij po pokładzie pod czarnymi żaglami. Gdy pojawi się CANNON, zejdź z oznaczonego toru. Możesz też skoczyć przyciskiem B po wystrzale. Trafienie ogłusza na 0,6 s. Działa celują w gracza. Rywale omijają skrzynie i korzystają z szyn, ale ostrzał ich nie ogłusza.
 
-Na 1090 m rozpoczyna się spirala wokół masztu. Na 1400 m wybicie jest automatyczne. Naciśnij ↓ w locie, żeby po lądowaniu ślizgać się przez Shark Bay. Za zatoką przebiegnij przez Treasure Key i wróć na pokład. Na Corsair Run po sygnale GO wchodzi piracki motyw w aranżacji trance i eurodance (170 BPM, 48 taktów). Obie trasy mają takie same progi medalowe.
+Na 1090 m rozpoczyna się spirala wokół masztu. Na 1400 m wybicie jest automatyczne. Naciśnij ↓ w locie, żeby po lądowaniu ślizgać się przez Shark Bay. Za zatoką przebiegnij przez Treasure Key i wróć na pokład. Na Corsair Run po sygnale GO wchodzi „Broadside Blitz” (170 BPM, 48 taktów). Obie trasy mają takie same progi medalowe.
 
 ## Uruchamianie na DSi
 
-W v29 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v30 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
 Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v26 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
 

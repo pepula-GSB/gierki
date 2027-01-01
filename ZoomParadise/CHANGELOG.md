@@ -2,6 +2,11 @@
 
 Najnowsza wersja jest na górze. Wersje do v25 dotyczą Paradise Beach (World 1 · T1).
 
+## v30 · 2027-01-01
+
+- Nowy utwór „Broadside Blitz” na Corsair Run (170 BPM, 48 taktów). Gra uruchamia go na GO. Menu i Paradise Beach zachowują swoje utwory.
+- Pełny przejazd T2 w melonDS DS z automatycznym sterowaniem Pinguinim. Wersja v30 wymaga jeszcze testu na konsoli.
+
 ## v29 · 2027-01-01
 
 - Corsair Run zachowuje melodię z v28. Nowa aranżacja trance i eurodance przyspiesza do 170 BPM. Syntezator dubluje melodię oktawę niżej, a od startu słychać elektroniczną stopę, pulsujący bas i szesnastkowe arpeggia.
