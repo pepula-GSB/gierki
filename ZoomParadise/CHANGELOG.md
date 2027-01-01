@@ -2,6 +2,11 @@
 
 Najnowsza wersja jest na górze. Wersje do v25 dotyczą Paradise Beach (World 1 · T1).
 
+## v28 · 2027-01-01
+
+- Corsair Run dostało nową aranżację z gwizdkiem, skrzypcami i krótkimi odpowiedziami smyczków. Stopa gra na każdą ćwierćnutę, a bas akcentuje słabe części taktu.
+- Pętla trwa 72 sekundy (48 taktów, 160 BPM). Wersja na DS zajmuje 793 804 bajty. Muzyka menu i Paradise Beach pozostała bez zmian.
+
 ## v27 · 2027-01-01
 
 - Corsair Run ma własny piracki podkład w stylu mákina. Pętla ma 48 taktów przy 165 BPM (69,82 s). Muzyka startuje na GO i przyspiesza na ostatnich 200 m. Menu i Paradise Beach zachowują swoje utwory.
