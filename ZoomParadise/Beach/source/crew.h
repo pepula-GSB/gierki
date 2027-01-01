@@ -267,8 +267,47 @@ static void drawCrew(int id, int lod, int running, int water, const Bot *bot) {
         glPopMatrix(1);
     }
 }
+// Racing frame, +Z trails behind the runner. No texture or extra VRAM.
+static void boostWake(void) {
+    glBindTexture(0, 0);
+    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE | POLY_FOG);
+    glBegin(GL_QUADS);
+    for (int s = -1; s <= 1; s += 2) {
+        for (int j = 0; j < 3; j++) {
+            int t = (clockTick * 11 + j * 37) % 96;
+            int x = s * (60 + j * 14), y = 24 + j * 47;
+            int z = 238 - j * 36 + t;
+            V a = {x, y, -28}, b = {x + s * 17, y + 9, 54};
+            V tip = {x + s * (42 + t / 3), y + 12, z};
+            quad(C(0, 13, 31), a, add(b, 0, 17, 0), tip, add(b, 0, -17, 0));
+            quad(C(0, 31, 31), a, add(b, 0, 11, 3), add(tip, 0, 1, 4), add(b, 0, -11, 3));
+            quad(WHITE, a, add(b, 0, 5, 6), add(tip, 0, 2, 7), add(b, 0, -5, 6));
+        }
+    }
+    glEnd();
+}
+static void flipPose(int left, int side) {
+    int t = FLIP - left;
+    glBindTexture(0, 0);
+    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE);
+    glBegin(GL_QUADS);
+    for (int j = 0; j < 9; j++) {
+        int angle = j * 3641 + t * 280;
+        int x = cosLerp(angle) * (75 + t * 7) / 4096;
+        int y = sinLerp(angle) * (75 + t * 5) / 4096;
+        int r = left / 2 + 2;
+        V a = {x, 118 + y, 56};
+        quad(j % 2 ? WHITE : SUN, add(a,-r,0,0), add(a,0,r,0),
+             add(a,r,0,0), add(a,0,-r,0));
+    }
+    glEnd();
+    glTranslatef32(0, 112 + t * left, 0);
+    glRotateZi(side * t * 32768 / FLIP);
+    glRotateXi(sinLerp(t * 16384 / FLIP) / 2);
+    glTranslatef32(0, -112, 0);
+}
 static int rivalVisible(int i) {
-    if (ai[i] < pos - 75 || ai[i] > pos + 56 * M || ai[i] >= END)
+    if (ai[i] < pos - (bots[i].tumble ? 244 : 75) || ai[i] > pos + 56 * M || ai[i] >= END)
         return 0;
     int high = bots[i].y + bots[i].slope;
     return !outside(place(ai[i] / M, botX[i], high / 2), 650 + abs(high) / 2);
@@ -287,7 +326,11 @@ static void rival(int i, int crowded) {
     glEnd();
     const Bot *b = bots + i;
     glTranslatef32(0, b->y + b->slope, 0);
-    if (b->grind || b->surge || b->turbo || b->drift || b->driftTicks) {
+    if (b->tumble)
+        flipPose(b->tumble, b->side);
+    else if (b->turbo && !b->grind)
+        boostWake();
+    else if (b->grind || b->surge || b->drift || b->driftTicks) {
         glBegin(GL_QUADS);
         for (int j = 0; j < (b->grind ? 8 : 4); j++) {
             int t = (clockTick * 9 + j * 41 + i * 25) % 112, side = j % 2 ? 1 : -1;
@@ -317,10 +360,10 @@ static void rival(int i, int crowded) {
         glRotateYi(-side * 2300);
     }
     glRotateYi(16384);
-    int water = m >= 1400 && m < 1850 && !b->grind;
+    int water = m >= 1400 && m < 1850 && !b->grind && !b->tumble;
     if (elapsed > 0 && !water)
         glRotateXi(670);
-    drawCrew(racerId(i), crowded || ai[i] - pos > 9 * M, elapsed > 0, water, b);
+    drawCrew(racerId(i), crowded || ai[i] - pos > 9 * M, elapsed > 0 && !b->tumble, water, b);
     glPopMatrix(1);
 }
 static void showroom(void) {

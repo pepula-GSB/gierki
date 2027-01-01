@@ -1,5 +1,6 @@
 // Each racer reads the same ordered course as the player, with independent cursors.
 typedef struct {
+    int tumble, immunity, side;
     int penalty, speed, y, dy, slope, grind, aim, surge, charge, turbo;
     int pad, ramp, box, padsUsed, jumps, rides, high, boosts;
     int drift, entry, locked, driftSpeed, driftTicks, releases;
@@ -25,6 +26,10 @@ static void runBot(int i) {
     int p = ai[i], x = botX[i];
     if (p >= END)
         return;
+    if (b->immunity)
+        b->immunity--;
+    if (b->tumble)
+        b->tumble--;
     int m = p / M, edge = width(m) * M - 65;
     const Pad *pad = b->pad < NUM(pads) ? pads + b->pad : NULL;
     const Ramp *r = b->ramp < NUM(ramps) ? ramps + b->ramp : NULL;
@@ -46,7 +51,9 @@ static void runBot(int i) {
             b->entry = b->speed;
         b->drift = addDrift(b->drift, b->entry, bend);
     }
-    if (!b->grind) {
+    if (b->tumble) {
+        x = CLAMP(x + b->side * 9, -edge, edge);
+    } else if (!b->grind) {
         if (b->drift && canTurn) {
             int outward = side * 13;
             x += CLAMP(goal - x + outward, -19, 19) - outward;
@@ -58,7 +65,7 @@ static void runBot(int i) {
     // Jump only if the landing won't interfere with the next ramp.
     while (b->box < NUM(cargo) && cargo[b->box].m * M < p - 145)
         b->box++;
-    if (!b->grind && !b->y && !b->dy && dr > 22 * M)
+    if (!b->tumble && !b->grind && !b->y && !b->dy && dr > 22 * M)
         for (int k = b->box; k < NUM(cargo) && cargo[k].m * M - p <= b->speed * 19; k++)
             if (!smashed[k] && abs(x - cargo[k].x * M) < 266) {
                 b->dy = 23;
@@ -68,7 +75,7 @@ static void runBot(int i) {
         b->surge--;
     if (b->turbo)
         b->turbo--;
-    if (b->charge >= 4 && !b->grind && !b->y && !b->surge && !b->turbo && dp > 22 * M &&
+    if (!b->penalty && b->charge >= 4 && !b->grind && !b->y && !b->surge && !b->turbo && dp > 22 * M &&
         dr > 25 * M) {
         b->turbo = 44 - i * 4;
         b->charge -= 4;
@@ -88,9 +95,9 @@ static void runBot(int i) {
         target = 86;
     if (b->penalty) {
         b->penalty--;
-        target = 18;
+        target = b->tumble ? 12 : 18;
     }
-    b->speed += CLAMP(target - b->speed, -2, 3);
+    b->speed += CLAMP(target - b->speed, b->tumble > FLIP - 10 ? -1 : b->tumble ? -7 : -2, 3);
     p += b->speed;
     b->slope = 0;
     if (!b->grind && (b->y || b->dy)) {
@@ -125,7 +132,7 @@ static void runBot(int i) {
     }
     if (pad && p >= pad->m * M) {
         b->pad++;
-        if (!b->y && abs(x - pad->x * M) < 322) {
+        if (!b->tumble && !b->y && abs(x - pad->x * M) < 322) {
             b->padsUsed++;
             b->charge++;
             b->surge = m < 76 ? 56 : 36;
@@ -135,7 +142,7 @@ static void runBot(int i) {
     if (r) {
         int d = r->m * M - p;
         if (!b->y && !b->dy && abs(x - r->x * M) <= 326) {
-            if (d <= 0) {
+            if (d <= 0 && !b->tumble) {
                 b->y = 192;
                 b->dy = r->launch;
                 b->aim = landingRail(i, r->m);
@@ -143,7 +150,7 @@ static void runBot(int i) {
                 b->surge = 24;
                 if (b->speed < 65)
                     b->speed = 65;
-            } else if (d < 9 * M)
+            } else if (d > 0 && d < 9 * M)
                 b->slope = (9 * M - d) / 6;
         }
         if (d <= 0)

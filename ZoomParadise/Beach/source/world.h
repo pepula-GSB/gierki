@@ -257,6 +257,11 @@ static void drawWorld(void) {
                                   : (m >= 1400 && m < 1850 && !rail && !destination &&
                                      (surf || (air && player != 0)));
     glTranslatef32(0, height, 0);
+    if (tumble) {
+        water = 0;
+        flipPose(tumble, bumpSide);
+    } else if (boost)
+        boostWake();
     glRotateYi(16384 - steer * (drift ? 145 : 54) +
                (stunt ? (leapTicks < 30 ? leapTicks * 1092 : 0) : (rail ? 4100 : 0)));
     glRotateZi(steer * 59 + hitSide * crash * 58);
@@ -264,7 +269,7 @@ static void drawWorld(void) {
         glRotateXi(-crash * 102);
     if (!water && !rail)
         glRotateXi(surf ? 1850 : drive * 10);
-    drawCrew(player, 0, velocity != 0, water, NULL);
+    drawCrew(player, 0, velocity != 0 && !tumble, water, NULL);
     glPopMatrix(1);
     int visible = 0, show[3];
     for (int k = 0; k < 3; k++)

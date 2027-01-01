@@ -2,6 +2,13 @@
 
 Najnowsza wersja jest na górze. Wszystkie wpisy dotyczą trasy Paradise Beach (World 1 · T1).
 
+## v23 · 2027-01-01
+
+- Gracz i rywale mogą przewrócić doganianego zawodnika na aktywnym booście. Trafiony robi fikołka, wypada na bok i zwalnia. Po trafieniu ma 1,4 s ochrony przed kolejnym uderzeniem.
+- Turkusowo-białe smugi pokazują aktywny boost obu stron. Trafieniu towarzyszą gwiazdki, dźwięk i komunikat BOOST HIT! lub WIPEOUT!
+- Kontakt uwzględnia odległość wzdłuż trasy, odstęp w bok, wysokość i kierunek doganiania. Dwa aktywne boosty, jazda na szynie i osobne drogi wykluczają przewrócenie.
+- Dodano testy zderzeń, odporności, powrotu do biegu i restartu.
+
 ## v22.1 · 2027-01-01
 
 - Nowy portret Kango na ekranie wyboru i w klasyfikacji wyścigu. Zbliżenie twarzy, cieniowanie i odblaski na goglach pasują do portretów pozostałej czwórki.

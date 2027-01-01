@@ -262,7 +262,7 @@ static void ui(void) {
         if (state == 1) {
             snprintf(buf, sizeof buf, "%d", 1 + (timer - 1) / 60);
             center(64, buf, YELLOW, 2);
-        } else if (elapsed < 35)
+        } else if (elapsed < 35 && notice != 22 && notice != 23)
             center(46, "GO", YELLOW, 2);
         else if (drift || driftFade) {
             int ready = drift >= DRIFT_READY;

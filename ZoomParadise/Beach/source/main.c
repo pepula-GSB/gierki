@@ -182,6 +182,8 @@ int main(void) {
                 } else {
                     int before = pos, fruitBefore = score;
                     advance(keys, press);
+                    if (impact)
+                        soundPlaySample(wood, SoundFormat_8Bit, sizeof wood, 24576, 110, 64, false, 0);
                     if (crash == 34)
                         soundPlaySample(wood, SoundFormat_8Bit, sizeof wood, 16384, 112, 64, false,
                                         0);

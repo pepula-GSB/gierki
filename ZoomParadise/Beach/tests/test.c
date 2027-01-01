@@ -273,6 +273,69 @@ static void testControls(void) {
     puts("A run, tap X, brake, slide and jump OK");
 }
 #include "drift.h"
+static void testBoostContact(void) {
+    // Real start: A + X catches the middle runner before the first pad.
+    startRace();
+    for (int t = 0; t < 25 && !impact; t++)
+        advance(KEY_A | KEY_X, t ? 0 : KEY_X);
+    assert(impact && boost && !tumble && bots[1].tumble == FLIP && notice == 22);
+    for (int t = 0; t < FLIP; t++)
+        advance(KEY_A, 0);
+    assert(!bots[1].tumble && bots[1].immunity && bots[1].speed < 24);
+
+    // A faster bot catches the human from behind.
+    startRace();
+    pos = 10 * M;
+    velocity = 40;
+    ai[1] = pos - 150;
+    botX[1] = lane;
+    bots[1].speed = 67;
+    bots[1].turbo = 40;
+    advance(KEY_A, 0);
+    assert(impact && tumble == FLIP && notice == 23 && velocity < 15);
+    assert(!bots[1].tumble && bots[1].turbo);
+    for (int t = 1; t < FLIP; t++) {
+        advance(KEY_A | KEY_X | KEY_B, KEY_X | KEY_B);
+        assert(!impact && !boost && !air);
+    }
+    advance(KEY_A, 0);
+    assert(!tumble && immunity && velocity > 12);
+    ai[1] = pos - 40;
+    botX[1] = lane;
+    boostContact(1, -70);
+    assert(!impact && !tumble);
+
+    startRace();
+    assert(!immunity && !bots[1].immunity && !impact);
+    pos = 10 * M;
+    ai[1] = pos + 50;
+    botX[1] = lane;
+    boostContact(1, 100); // no boost
+    boost = 1;
+    bots[1].turbo = 10;
+    boostContact(1, 100); // both boosted
+    bots[1].turbo = 0;
+    boostContact(1, 30); // pulling away
+    air = 250;
+    boostContact(1, 100);
+    air = 0;
+    botX[1] = 220;
+    boostContact(1, 100);
+    botX[1] = 0;
+    cut = 1;
+    boostContact(1, 100);
+    cut = 0;
+    bots[1].grind = 1;
+    boostContact(1, 100);
+    bots[1].grind = 0;
+    assert(!impact && !bots[1].tumble && !tumble);
+    ai[1] = pos - 12;
+    boostContact(1, 17); // passed within a tick
+    assert(bots[1].tumble == FLIP);
+    startRace();
+    assert(!bots[1].tumble && !bots[1].immunity);
+    puts("Boost contacts, immunity, recovery and restart OK");
+}
 static int timedRun(int style, int mask) {
     startRace();
     int last = 0, entered = 0, fired = 0;
@@ -394,6 +457,7 @@ int main(void) {
     roadInit();
     testDrift();
     testControls();
+    testBoostContact();
     testBots();
     testLoop();
     testCargo();

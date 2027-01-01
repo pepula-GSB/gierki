@@ -8,7 +8,7 @@ static void resetCargo(void) {
 static void collideCargo(int old) {
     if (crash)
         crash--;
-    if (air > 208 || rail || cut)
+    if (air > 208 || rail || cut || tumble)
         return;
     int hit = 0;
     for (int i = 0; i < NUM(cargo); i++) {

@@ -48,7 +48,7 @@ static const char *msg[] = {"",         "CHECKPOINT", "BAR DASH",   "RAIL GRIND"
                             "GOLD +25", "CRYSTAL",    "PERFECT",    "FINAL RUSH", "BOOST PAD",
                             "SPLASH",   "TRICK",      "10 COMBO",   "SLIDE",      "LOOP 360",
                             "WET SAND", "TAKE OFF",   "RAIL BOOST", "KICK OFF",   "CLEAN EXIT",
-                            "CRASH!",   "DRIFT BOOST"};
+                            "CRASH!",   "DRIFT BOOST", "BOOST HIT!", "WIPEOUT!"};
 static void populate(void) {
     const int qty[] = {15, 30, 25, 20, 25, 20, 15};
     int n = 0;
@@ -114,14 +114,53 @@ static void fireDrift(void) {
     }
     drift = driftEntry = 0;
 }
+enum { FLIP = 26, GUARD = 84 };
+static int tumble, immunity, bumpSide, impact;
 #include "cargo.h"
 #include "bots.h"
+
+// Resolve after both have moved. Use the pre-step order even if the boost
+// carried the attacker past the target. A held charge on a rail is inactive.
+static void boostContact(int i, int oldGap) {
+    Bot *b = &bots[i];
+    int gap = ai[i] - pos;
+    if (cut || rail || destination || b->grind || crash || b->penalty ||
+        pos >= END || ai[i] >= END || abs(gap) > 136 ||
+        abs(botX[i] - lane) > 128 || abs(air + rampY - b->y - b->slope) > 156)
+        return;
+    if (boost == !!b->turbo)
+        return;
+    int side = botX[i] > lane ? 1 : botX[i] < lane ? -1 : (i == 0 ? -1 : 1);
+    if (boost) {
+        if (oldGap < 0 || gap >= oldGap || b->immunity)
+            return;
+        b->tumble = FLIP;
+        b->immunity = GUARD;
+        b->side = side;
+        b->penalty = FLIP + 10;
+        b->aim = b->surge = b->drift = b->driftTicks = 0;
+        // Carry the victim forward briefly so the flip stays in view.
+        b->speed = velocity + 10;
+        tell(22, 38);
+    } else {
+        if (oldGap > 0 || gap <= oldGap || immunity)
+            return;
+        tumble = FLIP;
+        immunity = GUARD;
+        bumpSide = -side;
+        steer = drift = driftEntry = driftTicks = driftFade = burst = kickFX = stunt = surf = 0;
+        velocity = CLAMP(velocity / 3, 0, 14);
+        tell(23, 38);
+    }
+    impact = 1;
+}
 static int gridX(int i) {
     const int grid[] = {-489, -212, 380};
     return grid[i];
 }
 static void startRace(void) {
     resetCargo();
+    tumble = immunity = bumpSide = impact = 0;
     driftEntry = driftLock = driftTicks = driftSpeed = driftFade = driftLost = 0;
     destination = hopAge = fromX = fromY = 0;
     pos = lane = velocity = steer = air = vy = elapsed = score = crystals = gold = chain = drift =
@@ -141,6 +180,15 @@ static void startRace(void) {
 static void advance(int keys, int press) {
     int old = pos, m = pos / M, w = width(m) * M;
     elapsed++;
+    impact = 0;
+    if (immunity)
+        immunity--;
+    if (tumble)
+        tumble--;
+    if (tumble) {
+        keys = press = 0;
+        lane = CLAMP(lane + bumpSide * 9, -w + 65, w - 65);
+    }
     if (flash)
         flash--;
     if (noticeTTL)
@@ -188,7 +236,7 @@ static void advance(int keys, int press) {
         int prevY = air;
         air += vy;
         vy--;
-        if (vy < 0 && !lockout && !cut) {
+        if (!tumble && vy < 0 && !lockout && !cut) {
             for (int j = 0; j < NUM(rails); j++) {
                 const Rail *r = &rails[j];
                 if (pos < r->begin * M || pos >= r->end * M)
@@ -314,7 +362,7 @@ static void advance(int keys, int press) {
         target = running && velocity > 8 ? 8 : 0;
     if (!running && !brake && !rail && !loop && !cut && !burst && !boost)
         target = 0;
-    target = CLAMP(target, 0, 94);
+    target = tumble ? 12 : CLAMP(target, 0, 94);
     if (velocity < target) {
         int acc = boost || burst || cut || rail ? 4 : 2;
         velocity += CLAMP(target - velocity, 0, acc);
@@ -353,8 +401,10 @@ static void advance(int keys, int press) {
             tell(19, 28);
         }
     }
+    int gaps[3];
     for (int i = 0; i < 3; i++) {
-        if (i != 1 && crossing(old, starts[i]) && lane * gates[i] > w / 2 && (i != 0 || air > 32)) {
+        gaps[i] = ai[i] - old;
+        if (!tumble && i != 1 && crossing(old, starts[i]) && lane * gates[i] > w / 2 && (i != 0 || air > 32)) {
             cut = i + 1;
 
             tell(2 + i, 64);
@@ -396,7 +446,7 @@ static void advance(int keys, int press) {
             chain = 0;
     }
     for (int i = 0; i < NUM(pads); i++)
-        if (crossing(old, pads[i].m) && abs(lane - pads[i].x * M) < 322 && !air) {
+        if (!tumble && crossing(old, pads[i].m) && abs(lane - pads[i].x * M) < 322 && !air) {
             impulse(78, 56);
             tell(9, 24);
         }
@@ -407,7 +457,7 @@ static void advance(int keys, int press) {
             continue;
         if (pos >= (r->m - 9) * M && pos < r->m * M)
             rampY = (pos - (r->m - 9) * M) / 6;
-        if (crossing(old, r->m)) {
+        if (!tumble && crossing(old, r->m)) {
             surf = drift = 0;
             air = 192;
             vy = r->launch;
@@ -420,8 +470,10 @@ static void advance(int keys, int press) {
     // Resolve the release after contacts. A crate or ramp on the last tick wins.
     int charged = drift;
     collideCargo(old);
+    for (int i = 0; i < 3; i++)
+        boostContact(i, gaps[i]);
     int nextBend = curveAt(pos / M);
-    if (crash || air || vy || rail || destination || cut) {
+    if (tumble || crash || air || vy || rail || destination || cut) {
         if (charged && crash) {
             driftFade = 24;
             driftLost = charged;
