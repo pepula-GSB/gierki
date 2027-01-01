@@ -296,6 +296,52 @@ static void testControls(void) {
     puts("A run, tap X, brake, slide and jump OK");
 }
 #include "drift.h"
+static void testCorsair(void) {
+    pirate = 1;
+    roadInit();
+    assert(path[CREST].yaw - path[HELIX].yaw == 40960);
+    assert(path[CREST].p.y == 18 * M && path[PIER_END].p.y == 0);
+    for (int i = HELIX; i <= CREST; i++) {
+        assert(path[i].p.y >= path[i-1].p.y);
+        assert(abs(path[i].yaw-path[i-1].yaw) <= 155);
+    }
+    for (int i=0;i<NUM(cannonPos);i++) {
+        startRace();
+        gun=i;
+        pos=(cannonPos[i]-29)*M;
+        velocity=40;
+        runGuns();
+        assert(gunPhase==1);
+        lane=3*M;
+        for(int t=0;t<105;t++){
+            pos+=40;
+            runGuns();
+        }
+        assert(!stun && gun==i+1);
+    }
+    for (int evade=0;evade<2;evade++) {
+        startRace();
+        int hits=0, shots=0, flight=0, landed=0;
+        for (int tick=0;pos<END && tick<13000;tick++) {
+            int jump=evade && gunSound;
+            advance(KEY_A | (jump?KEY_B:0),jump?KEY_B:0);
+            if(gunSound) shots++;
+            if(stun==36) hits++;
+            if(stun) assert(!velocity);
+            flight |= pierFlight;
+            landed |= !!pierSpray;
+            assert(!cut && pos>=0);
+        }
+        printf("Corsair: %.2fs %d shots %d hits\n",elapsed/60.,shots,hits);
+        assert(pos==END && checkpoint==4 && flight && landed && shots==NUM(cannonPos));
+        assert(evade ? hits<4 : hits==NUM(cannonPos));
+    }
+    startRace();
+    assert(!gun && !gunPhase && !stun);
+    pirate=0;
+    roadInit();
+    assert(pads[0].m==23 && rails[0].begin==90 && PIER_DROP==3*M);
+}
 static void testPier(void) {
     assert(roadDelta(PIER_END - 1).y == 0);
     assert(deckEnd(PIER_END, 0, 0).y - place(PIER_END, 0, 0).y == PIER_DROP);
@@ -534,4 +580,5 @@ int main(void) {
     testRailBoost();
     testTransfer();
     testBalance();
+    testCorsair();
 }

@@ -120,6 +120,7 @@ static void pineapple(Fruit f) {
              add(top, i * 69, 89 - abs(i) * 31, 0), add(top, 0, 12, 0));
 }
 #include "crew.h"
+#include "ship.h"
 static int stats, polyCount, fps;
 static void drawWorld(void) {
     int m = pos / M, rem = pos % M;
@@ -127,14 +128,14 @@ static void drawWorld(void) {
     V delta = roadDelta(m);
     origin = add(f.p, delta.x * rem / M, delta.y * rem / M, delta.z * rem / M);
     int pitch = f.pitch;
-    if (m >= 2470 && m < 2580)
+    if (!pirate && m >= 2470 && m < 2580)
         pitch += rem * 298 / M;
     int yaw = f.yaw + (path[m + 1].yaw - f.yaw) * rem / M;
-    if (m < 2469 || m >= 2580)
+    if (pirate || m < 2469 || m >= 2580)
         pitch += (path[m + 1].pitch - f.pitch) * rem / M;
     int tilt = (pitch > 16384 ? pitch - 32768 : pitch);
     int camX = 373 - yaw / 34 + m / 6;
-    int loopSky = m >= 2470 && m < 2580;
+    int loopSky = !pirate && m >= 2470 && m < 2580;
     if (!loopSky)
         horizon(camX, 49 + CLAMP(tilt / 95, -32, 2) - (pierFlight ? air - CLAMP(air, 0, PIER_DROP) : air) / 64);
     int height = air + rampY;
@@ -176,21 +177,27 @@ static void drawWorld(void) {
     glEnd();
     int farStart = surface(lo, m);
     cargoDraw(m);
-    backdrop(m, lo);
-    festivalDraw(m, lo);
+    if (!pirate) {
+        backdrop(m, lo);
+        festivalDraw(m, lo);
+    }
     decorate(m, lo);
-    oceanAndCliff(lo, m);
+    if (!pirate) oceanAndCliff(lo, m);
     glBegin(GL_QUADS);
     distanceRoad(farStart, m + 220);
-    shoreline(lo, m);
-    extras(m);
-    for (int k = lo; k < m + 100;) {
-        int step = k >= 2464 && k < 2584 ? 2 : 4;
-        if (!hiddenRoad(k, k + step))
-            road(k, k + step);
-        if (!(k % 8) && k < m + 78)
-            scenery(k);
-        k += step;
+    if (pirate) {
+        shipScene(lo, m);
+    } else {
+        shoreline(lo, m);
+        extras(m);
+        for (int k = lo; k < m + 100;) {
+            int step = k >= 2464 && k < 2584 ? 2 : 4;
+            if (!hiddenRoad(k, k + step))
+                road(k, k + step);
+            if (!(k % 8) && k < m + 78)
+                scenery(k);
+            k += step;
+        }
     }
     for (int j = 0; j < 4; j++)
         if (cps[j] > m - 6 && cps[j] < m + 165)
@@ -205,7 +212,7 @@ static void drawWorld(void) {
             pineapple(fruit[k]);
 
     for (int j = 0; j < 3; j++)
-        if (j != 1 && starts[j] - m < 56 && starts[j] - m > 0) {
+        if (!pirate && j != 1 && starts[j] - m < 56 && starts[j] - m > 0) {
             int x = gates[j] * width(starts[j]) * M * 3 / 4;
             field(starts[j] - 5, starts[j] + 1, x - 170, x + 170, 14, PINK);
         }
@@ -266,6 +273,14 @@ static void drawWorld(void) {
                                   : (m >= 1400 && m < 1850 && !rail && !destination &&
                                      !pierFlight && (surf || (air && player != 0)));
     glTranslatef32(0, height, 0);
+    if (stun) {
+        glBegin(GL_QUADS);
+        for (int j=0;j<4;j++) {
+            int a=clockTick*960+j*8192;
+            jewel((V){sinLerp(a)/32,275+sinLerp(a*2)/180,cosLerp(a)/32},27,38,22,SUN);
+        }
+        glEnd();
+    }
     if (tumble) {
         water = 0;
         flipPose(tumble, bumpSide);

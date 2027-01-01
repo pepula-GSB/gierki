@@ -173,8 +173,8 @@ static void distanceRoad(int start, int stop) {
             continue;
         }
         int w = width(k) * M, b = endWidth(n);
-        if (k != 1296)
-            quad(k < 400    ? C(30, 26, 22)
+        if (pirate || k != 1296)
+            quad(pirate ? (deck(k) ? C(22,12,5) : k < 1850 ? TEAL : SUN) : k < 400    ? C(30, 26, 22)
                  : k < 950  ? C(31, 27, 15)
                  : k < 1400 ? C(25, 16, 8)
                  : k < 1850 ? TEAL

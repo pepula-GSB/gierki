@@ -186,13 +186,14 @@ static void commitLower(int x0, int y0, int x1, int y1) {
     commitRect(screen, lastScreen, BG_BMP_RAM_SUB(0), 128, x0 / 2, y0, (x1 + 1) / 2, y1);
 }
 static void ui(void) {
-    static int old = -1, previous = -12, lastGallery = -1;
+    static int oldCourse = -1, old = -1, previous = -12, lastGallery = -1;
     int first = old < 0;
-    int changed = lastGallery != gallery || old != state;
+    int changed = oldCourse != pirate || lastGallery != gallery || old != state;
     if (!changed && (state != 1 && state != 2))
         return;
     if (!changed && clockTick >= previous && clockTick - previous < 5)
         return;
+    oldCourse = pirate;
     lastGallery = gallery;
     previous = clockTick;
     old = state;
@@ -210,6 +211,8 @@ static void ui(void) {
     } else if (!state) {
         bar(13, 7, 226, 32, BLUE);
         center(8, "ZOOM PARADISE", YELLOW, 2);
+        bar(32, 127, 192, 22, INK);
+        center(130, pirate ? "< 02 CORSAIR RUN >" : "< 01 PARADISE BEACH >", YELLOW, 1);
         bar(46, 156, 160, 20, INK);
         center(159, "A  SELECT RACER", SNOW, 1);
         bar(64, 175, 124, 16, INK);
@@ -264,7 +267,10 @@ static void ui(void) {
             center(64, buf, YELLOW, 2);
         } else if (elapsed < 35 && notice != 22 && notice != 23)
             center(46, "GO", YELLOW, 2);
-        else if (drift || driftFade) {
+        else if (pirate && gunPhase && !stun && !drift && !rail) {
+            bar(57, 23, 140, 18, INK);
+            center(24, gunPhase == 1 ? (gunSide() < 0 ? "< CANNON" : "CANNON >") : "JUMP OR DODGE!", YELLOW, 1);
+        } else if (drift || driftFade) {
             int ready = drift >= DRIFT_READY;
             bar(76, 23, 100, 21, INK);
             const int hues[] = {ICE, YELLOW, ROSE};
@@ -303,8 +309,8 @@ static void ui(void) {
         if (changed) {
             bar(3, 3, 245, 21, INK);
             bar(3, 3, 33, 21, ORANGE);
-            label(12, 6, "01", SNOW, 1);
-            label(46, 6, "PARADISE BEACH", SNOW, 1);
+            label(12, 6, pirate ? "02" : "01", SNOW, 1);
+            label(46, 6, pirate ? "CORSAIR RUN" : "PARADISE BEACH", SNOW, 1);
         }
         static int meters, pins[4], order[4], info, gauge;
         if (changed || meters != pos / M) {
@@ -349,10 +355,10 @@ static void ui(void) {
                    YELLOW, 1);
             center(130, "B   BACK", SNOW, 1);
         } else if (state == 0 || state == 3) {
-            label(107, 31, "T1   3200 M", YELLOW, 1);
+            label(107, 31, pirate ? "T2   3200 M" : "T1   3200 M", YELLOW, 1);
             label(219, 31, isDSiMode() ? "DSI" : "DS", ICE, 1);
             const char *help[] = {"A RUN   B JUMP", "DOWN SLIDE Y BRAKE", "A+X BOOST R TRICK",
-                                  "L + TURN   DRIFT", "START PAUSE"};
+                                  "L + TURN   DRIFT", state == 3 ? "START RESUME" : "L/R TRACK"};
             for (int i = 0; i < 5; i++)
                 label(106, 51 + i * 19, help[i], SNOW, 1);
         } else {
@@ -380,8 +386,9 @@ static void ui(void) {
                 info = details;
                 dirty |= 8;
                 rect(105, 121, 147, 30, INK);
-                const char *title = section == 3 ? (waterSlide ? "LAGOON  SURF ON" : "LAGOON  TAP DOWN")
-                                                 : names[section];
+                const char *title = pirate && section == 3 ? (waterSlide ? "SHARK BAY SURF" : "SHARK BAY  DOWN")
+                                   : section == 3 ? (waterSlide ? "LAGOON  SURF ON" : "LAGOON  TAP DOWN")
+                                                 : pirate ? portNames[section] : names[section];
                 label(106, 121, title, YELLOW, 1);
                 snprintf(buf, sizeof buf, "CP %d/4  GEM %d/3", checkpoint, crystals);
                 label(106, 136, buf, ICE, 1);

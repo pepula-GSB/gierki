@@ -1,14 +1,24 @@
-# Paradise Beach · World 1 / T1
+# Zoom Paradise · World 1
 
 [Pobierz ParadiseBeach.nds](ParadiseBeach.nds) i uruchom w emulatorze albo z menu karty obsługującej homebrew. W repozytorium jest też osobne demo modeli. Do wyścigu wystarczy pojedynczy plik ParadiseBeach.nds.
 
 ![Rywale w melonDS DS](screens.png)
 
+## Wybór trasy
+
+Na ekranie tytułowym zmień trasę strzałkami ← / → albo L / R. Naciśnij A, wybierz zawodnika i zatwierdź przyciskiem A. Oba etapy są dostępne od razu. Pliki zoom_beach_a.dat i zoom_beach_b.dat nadal przechowują rekordy Paradise Beach. Corsair Run używa zoom_corsair_a.dat i zoom_corsair_b.dat.
+
+### 02 · Corsair Run
+
+Biegnij po pokładzie pod czarnymi żaglami. Gdy pojawi się CANNON, zejdź z oznaczonego toru. Możesz też skoczyć przyciskiem B po wystrzale. Trafienie ogłusza na 0,6 s. Działa celują w gracza. Rywale omijają skrzynie i korzystają z szyn, ale ostrzał ich nie ogłusza.
+
+Na 1090 m rozpoczyna się spirala wokół masztu. Na 1400 m wybicie jest automatyczne. Naciśnij ↓ w locie, żeby po lądowaniu ślizgać się przez Shark Bay. Za zatoką przebiegnij przez Treasure Key i wróć na pokład. Obie trasy korzystają z tej samej muzyki i progów medalowych.
+
 ## Uruchamianie na DSi
 
-W v25 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v26 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
-Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v25 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
+Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v26 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
 
 ## Wybór zawodnika w v22
 

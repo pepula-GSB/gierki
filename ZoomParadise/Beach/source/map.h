@@ -56,6 +56,7 @@ static void mapDot(int x, int y, int r, int c) {
 }
 // Distance from the road to the shore, in pixels. Negative means water beside it.
 static int landGap(int m) {
+    if (pirate) return deck(m) ? 9 : m < 1850 ? 12 : 0;
     return m < 950 ? 0 : m < 1400 ? 9 : m < 1850 ? 12 : m < 2350 ? 0 : m < 2470 ? 5 : m < 2750 ? 7 : 0;
 }
 static void mapTerrain(void) {
@@ -116,7 +117,7 @@ static void buildMap(void) {
             while (s < 6 && m >= ends[s])
                 s++;
             mapPoint(m, &x, &y);
-            mapDot(x, y, 2 - pass, pass ? surfaces[s] : NAVY);
+            mapDot(x, y, 2 - pass, pass ? (pirate && deck(m) ? SUN : surfaces[s]) : NAVY);
         }
     // Palm crowns on dry ground, clear of the road and the beach.
     for (int y = 5; y < MAP_H - 5; y += 9)
@@ -135,11 +136,11 @@ static void buildMap(void) {
         }
     // Landmarks: shortcuts, loop, checkpoints, start and chequered finish.
     for (int i = 0; i < 3; i++)
-        if (i != 1) {
+        if (!pirate && i != 1) {
             mapPoint(starts[i], &x, &y);
             mapDot(x, y, 1, PINK);
         }
-    mapPoint(2525, &x, &y);
+    mapPoint(pirate ? 1250 : 2525, &x, &y);
     mapDot(x, y, 5, NAVY);
     mapDot(x, y, 4, RED);
     mapDot(x, y, 2, WHITE);

@@ -48,7 +48,7 @@ static const char *msg[] = {"",         "CHECKPOINT", "BAR DASH",   "RAIL GRIND"
                             "GOLD +25", "CRYSTAL",    "PERFECT",    "FINAL RUSH", "BOOST PAD",
                             "SPLASH",   "TRICK",      "10 COMBO",   "SLIDE",      "LOOP 360",
                             "WET SAND", "TAKE OFF",   "RAIL BOOST", "KICK OFF",   "CLEAN EXIT",
-                            "CRASH!",   "DRIFT BOOST", "BOOST HIT!", "WIPEOUT!"};
+                            "CRASH!",   "DRIFT BOOST", "BOOST HIT!", "WIPEOUT!", "STUNNED!"};
 static void populate(void) {
     const int qty[] = {15, 30, 25, 20, 25, 20, 15};
     int n = 0;
@@ -87,7 +87,7 @@ enum { DRIFT_READY = 1500, DRIFT_MAX = 9000 };
 static int driftEntry, driftLock, driftTicks, driftSpeed, driftFade, driftLost;
 // Positive yaw points towards negative lane coordinates. Ignore pitch in the loop.
 static int curveAt(int m) {
-    if (m <= 0 || m >= END / M || (m >= 2470 && m < 2580))
+    if (m <= 0 || m >= END / M || (!pirate && m >= 2470 && m < 2580))
         return 0;
     int d = path[m - 1].yaw - path[m].yaw;
     return abs(d) >= 16 ? d : 0;
@@ -166,6 +166,7 @@ static int gridX(int i) {
 }
 static void startRace(void) {
     resetCargo();
+    gun = gunPhase = aimX = shotX = stun = gunSound = 0;
     pierFlight = pierSpray = waterSlide = 0;
     tumble = immunity = bumpSide = impact = 0;
     driftEntry = driftLock = driftTicks = driftSpeed = driftFade = driftLost = 0;
@@ -184,9 +185,50 @@ static void startRace(void) {
     }
 }
 // Each branch is lane-locked only inside its entrance and exit.
+static void runGuns(void) {
+    if (gun >= NUM(cannonPos)) return;
+    int gap = cannonPos[gun] * M - pos;
+    if (gap < -2 * M) {
+        gun++;
+        gunPhase = 0;
+        return;
+    }
+    // Lock the lane early. After ignition the ball travels independently.
+    if (!gunPhase && gap <= 30 * M) {
+        aimX = lane;
+        gunPhase = 1;
+    }
+    if (gunPhase == 1 && gap <= CLAMP(velocity, 14, 94) * SHOT_TICKS) {
+        gunPhase = 2;
+        gunSound = 1;
+        shotX = muzzleX();
+    } else if (gunPhase >= 2) {
+        int age = ++gunPhase - 2;
+        shotX = muzzleX() + (aimX - muzzleX()) * age / SHOT_TICKS;
+        if (abs(gap) <= 136 && abs(lane - shotX) < 150 && air + rampY < 185 &&
+            !rail && !destination && !tumble && !immunity && !crash) {
+            stun = 36;
+            immunity = 72;
+            velocity = steer = boost = burning = burst = kickFX = 0;
+            surf = drift = driftEntry = driftTicks = stunt = 0;
+            impact = 1;
+            tell(24, 42);
+            gun++;
+            gunPhase = 0;
+        } else if (age >= SHOT_TICKS + 8) {
+            gun++;
+            gunPhase = 0;
+        }
+    }
+}
 static void advance(int keys, int press) {
     int old = pos, m = pos / M, w = width(m) * M;
     elapsed++;
+    gunSound = 0;
+    if (stun) {
+        stun--;
+        keys = press = 0;
+    }
     if (pierSpray)
         pierSpray--;
     impact = 0;
@@ -206,7 +248,7 @@ static void advance(int keys, int press) {
         slow--;
     if (burst)
         burst--;
-    int loop = m >= 2470 && m < 2580;
+    int loop = !pirate && m >= 2470 && m < 2580;
     int dir = !!(keys & KEY_RIGHT) - !!(keys & KEY_LEFT);
     if (lockout)
         lockout--;
@@ -351,7 +393,7 @@ static void advance(int keys, int press) {
         target += 6;
     if (surf && m >= 2350 && m < 2470)
         target += 6;
-    if (m >= 400 && m < 950 && abs(lane) > w * 4 / 5)
+    if (!pirate && m >= 400 && m < 950 && abs(lane) > w * 4 / 5)
         target = target * 3 / 4;
     if (abs(lane) > w - 95 && !cut)
         target = target * 2 / 3;
@@ -374,13 +416,13 @@ static void advance(int keys, int press) {
         target = 14 + (34 - crash) * 3 / 4;
     if (slow && !air)
         target /= 2;
-    if (m >= 590 && m <= 600 && lane < -w / 2 && !air && !cut)
+    if (!pirate && m >= 590 && m <= 600 && lane < -w / 2 && !air && !cut)
         target /= 2;
     if (brake)
         target = running && velocity > 8 ? 8 : 0;
     if (!running && !brake && !rail && !loop && !cut && !burst && !boost)
         target = 0;
-    target = tumble ? 12 : CLAMP(target, 0, 94);
+    target = stun ? 0 : tumble ? 12 : CLAMP(target, 0, 94);
     if (velocity < target) {
         int acc = boost || burst || cut || rail ? 4 : 2;
         velocity += CLAMP(target - velocity, 0, acc);
@@ -431,7 +473,7 @@ static void advance(int keys, int press) {
     int gaps[3];
     for (int i = 0; i < 3; i++) {
         gaps[i] = ai[i] - old;
-        if (!tumble && i != 1 && crossing(old, starts[i]) && lane * gates[i] > w / 2 && (i != 0 || air > 32)) {
+        if (!pirate && !tumble && i != 1 && crossing(old, starts[i]) && lane * gates[i] > w / 2 && (i != 0 || air > 32)) {
             cut = i + 1;
 
             tell(2 + i, 64);
@@ -473,7 +515,7 @@ static void advance(int keys, int press) {
             chain = 0;
     }
     for (int i = 0; i < NUM(pads); i++)
-        if (!tumble && crossing(old, pads[i].m) && abs(lane - pads[i].x * M) < 322 && !air) {
+        if (!stun && !tumble && crossing(old, pads[i].m) && abs(lane - pads[i].x * M) < 322 && !air) {
             impulse(78, 56);
             tell(9, 24);
         }
@@ -511,13 +553,13 @@ static void advance(int keys, int press) {
     }
     if (bend * nextBend <= 0)
         driftLock = 0;
-    if (crossing(old, 1298) && !air) {
+    if (!pirate && crossing(old, 1298) && !air) {
         slow = 70;
         tell(10, 32);
     }
-    if (crossing(old, 2470))
+    if (!pirate && crossing(old, 2470))
         tell(14, 65);
-    if (crossing(old, 2560))
+    if (crossing(old, pirate ? 3000 : 2560))
         tell(8, 96);
     for (int i = 0; i < 4; i++)
         if (crossing(old, cps[i])) {
@@ -526,6 +568,7 @@ static void advance(int keys, int press) {
         }
     while (section < 6 && pos >= ends[section] * M)
         section++;
+    if (pirate) runGuns();
     if (pos > END)
         pos = END;
 }

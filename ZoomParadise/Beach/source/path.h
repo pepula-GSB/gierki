@@ -11,7 +11,29 @@ static inline V add(V v, int x, int y, int z) { return (V){v.x + x, v.y + y, v.z
 static inline V rel(V v, V p) { return add(v, -p.x, -p.y, -p.z); }
 static inline int mul(int a, int b) { return a * b >> 12; }
 static void roadInit(void) {
+    setCourse(pirate);
     int yaw = 0;
+    if (pirate) {
+        for (int i = 1; i < NUM(path); i++) {
+            // Alternating S bends, then 450 degrees around the mast.
+            int d = mul(87, sinLerp(i * 192));
+            if (i > 396 && i < 950) d = mul(48, sinLerp((i - 396) * 264));
+            if (i >= 950 && i < HELIX) d = mul(76, sinLerp((i - 950) * 234));
+            if (i >= HELIX && i <= CREST)
+                d = (i - HELIX) * 40960 / (CREST - HELIX) -
+                    (i == HELIX ? 0 : (i - HELIX - 1) * 40960 / (CREST - HELIX));
+            if (i > CREST && i < 1450) d = 0;
+            if (i >= 1450) d = mul(i < 2350 ? 104 : 78, sinLerp((i - 1450) * 222));
+            yaw += d;
+            int rise = CLAMP(i - HELIX, 0, CREST - HELIX);
+            int y = i < PIER_END ? PIER_DROP * rise / (CREST - HELIX) : 0;
+            int pitch = i > HELIX && i < CREST ? 335 : 0;
+            V a = path[i - 1].p;
+            path[i] = (Frame){{a.x - mul(M, sinLerp(yaw)), y, a.z - mul(M, cosLerp(yaw))},
+                               yaw, pitch, sinLerp(yaw), cosLerp(yaw), sinLerp(pitch), cosLerp(pitch)};
+        }
+        return;
+    }
     path[0].c = path[0].cp = 4096;
     for (int i = 1; i < 3460; i++) {
         int p = 0, d = 0;

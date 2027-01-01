@@ -33,7 +33,7 @@ static void setView(int m, int yaw, int pitch, int tilt, int roll, int y, int z,
     // The loop folds back over itself. Cache one test per 8 m of road for
     // both surface passes, edges and overhead supports. Keep joins visible.
     view.first = (m - 16) & ~7;
-    view.count = m >= 2250 && m < 2600 ? NUM(view.hidden) : 0;
+    view.count = !pirate && m >= 2250 && m < 2600 ? NUM(view.hidden) : 0;
     for (int i = 0; i < view.count; i++) {
         int k = view.first + 8 * i;
         // Half-span <= 530, half-width 896, supports up to 722 high.

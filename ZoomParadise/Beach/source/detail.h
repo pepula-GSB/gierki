@@ -98,6 +98,7 @@ static int surface(int lo, int m) {
         int w = width(k) * M, b = endWidth(n), kind = 0;
         while (kind < 6 && k >= ends[kind])
             kind++;
+        if (pirate) kind = deck(k) ? 2 : k < 1850 ? 3 : 1;
         if (kind != last) {
             if (last != -1)
                 glEnd();
@@ -105,7 +106,7 @@ static int surface(int lo, int m) {
             glBegin(GL_QUADS);
             last = kind;
         }
-        if (k < 1296 || k >= 1304) {
+        if (pirate || k < 1296 || k >= 1304) {
             glColor(WHITE);
             glTexCoord2t16(-w, 0);
             pt(place(k, -w, 0));

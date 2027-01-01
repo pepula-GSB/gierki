@@ -123,7 +123,13 @@ static void prop(int id, int m, int x, int y, int w, int h, int flip, int tint) 
 static void decorate(int m, int lo) {
     for (int k = lo; k < m + 146; k += 4) {
         int w = width(k) * M, side = k % 24 ? 1 : -1;
-        if (k < 950 || k >= 2750) {
+        if (pirate) {
+            if (!(k % 32) && (k < HELIX - 80 || k > PIER_END)) {
+                int x = (k % 64 ? 1 : -1) * (w + 620);
+                prop(0, k, x, -60, 593, 1290, k % 64, WHITE);
+                prop(3, k, x-100, -30, 407, 440, 0, WHITE);
+            }
+        } else if (k < 950 || k >= 2750) {
             if (k % 48 == 4 && (k < 525 || k >= 2750))
                 prop(2, k, -w - 1180, -58, 1420, 2000, k % 96 > 40, WHITE);
             if (k % 16 == 8)

@@ -1,6 +1,13 @@
 # Changelog · Zoom Paradise
 
-Najnowsza wersja jest na górze. Wszystkie wpisy dotyczą trasy Paradise Beach (World 1 · T1).
+Najnowsza wersja jest na górze. Wersje do v25 dotyczą Paradise Beach (World 1 · T1).
+
+## v26 · 2027-01-01
+
+- Dodano drugą trasę World 1, Corsair Run. Na ekranie tytułowym wybierz trasę strzałkami lub L/R. A otwiera wybór postaci. Każda trasa ma własną minimapę i rekordy.
+- Nowy przebieg 3200 m obejmuje pokład z masztami i żaglami, zakręty, spiralę 450° na wysokość 18 m, skok do Shark Bay, wyspę i powrót na pokład. Trasa ma własne rampy, szyny, skrzynie i pola przyspieszeń.
+- 19 dział celuje w tor gracza. Cel zaznaczony na deskach można ominąć lub przeskoczyć. Trafienie zatrzymuje gracza na 36 kroków symulacji i przerywa boost.
+- Testy obejmują pełne przejazdy T1 i T2, ostrzał, uniki, spiralę i lądowanie. W melonDS DS sprawdzono wybór, start, trafienie i odcinek spirali. Test sprzętowy v26 pozostaje do wykonania.
 
 ## v25 · 2027-01-01
 

@@ -28,6 +28,24 @@ static void makeImpact(void) {
     }
     DC_FlushRange(wood, sizeof wood);
 }
+static Results courseBest[2];
+static int courseSlot[2];
+static void selectTrack(int id) {
+    courseBest[pirate] = best;
+    courseSlot[pirate] = saveSlot;
+    pirate = id;
+    best = courseBest[id];
+    saveSlot = courseSlot[id];
+    if (storage) {
+        for (int i=0;i<2;i++)
+            snprintf(savePath[i],sizeof savePath[i],"%szoom_%s_%c.dat",fatGetDefaultDrive(),
+                     pirate ? "corsair" : "beach",'a'+i);
+        loadResults();
+    }
+    roadInit();
+    buildMap();
+    startRace();
+}
 static void init(void) {
     videoSetMode(MODE_5_3D);
     videoSetModeSub(MODE_5_2D);
@@ -153,6 +171,11 @@ int main(void) {
                                                             : 0)) &
                                32767;
                 }
+            } else if (!state && (press & (KEY_LEFT | KEY_RIGHT | KEY_L | KEY_R))) {
+                selectTrack(!pirate);
+                playCue(MOVE);
+                last = frames;
+                break;
             } else if (!state && (press & KEY_X)) {
                 gallery = 1;
                 turn = pose = 0;
@@ -182,6 +205,9 @@ int main(void) {
                 } else {
                     int before = pos, fruitBefore = score;
                     advance(keys, press);
+                    if (gunSound)
+                        soundPlaySample(wood, SoundFormat_8Bit, sizeof wood, 8192, 124,
+                                        gunSide() < 0 ? 20 : 108, false, 0);
                     if (impact)
                         soundPlaySample(wood, SoundFormat_8Bit, sizeof wood, 24576, 110, 64, false, 0);
                     if (crash == 34)
@@ -196,7 +222,7 @@ int main(void) {
                             soundKill(chime);
                         chime = soundPlayPSG(DutyCycle_25, 880 + chain * 48, 20, 64);
                     }
-                    if (before < 2560 * M && pos >= 2560 * M)
+                    if (before < (pirate ? 3000 : 2560) * M && pos >= (pirate ? 3000 : 2560) * M)
                         rushMusic();
                     if (pos == END) {
                         state = 4;

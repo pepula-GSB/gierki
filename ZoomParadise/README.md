@@ -1,6 +1,6 @@
 # Zoom Paradise
 
-**[World 1 · T1 · Paradise Beach](Beach/README.md)** — [grywalny ROM Nintendo DS](Beach/ParadiseBeach.nds)
+**[World 1 · Paradise Beach i Corsair Run](Beach/README.md)** — [grywalny ROM Nintendo DS](Beach/ParadiseBeach.nds)
 
 [Lista zmian](CHANGELOG.md)
 
