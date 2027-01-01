@@ -59,35 +59,19 @@ for(let k=0;k<4;k++){
 }
 fs.writeFileSync(require('path').join(__dirname,'../assets/crew_uv.bin'),Buffer.concat(out));
 
-// Append Kango's 30 x 19 RGB555 portrait to the four original HUD icons.
+// The same RGB555 portrait appears at 30x19 in the HUD and cropped to
+// its middle 22 columns in the picker. Keep the four original slots intact.
 const file=require('path').join(__dirname,'../assets/raceui.bin');
-const icons=fs.readFileSync(file).subarray(0,4*1140);
-const portrait=Buffer.alloc(1140);
-const colors={'.':'071e49',k:'241530',o:'ffac42',w:'fff3c8',p:'ff8876',r:'ff193d',c:'24ebff',b:'047bc9',s:'ffffff'};
-[
- 'kk........kk',
- 'kok......kok',
- 'kopk....kpok',
- 'kopok..kopok',
- '.kopokkopok.',
- '.koookkoook.',
- '..krrrrrrrrk',
- '..krkcccckrr',
- '.krkcsccbbkk',
- '.korkkkkkkrr',
- '.kooookkkkoo',
- '.koookssskko',
- '.koookssckko',
- '.korwkscbkko',
- '..kowwkkwwkk',
- '...kwwwwwkkk',
- '....kwwwwwww',
- '.....kkwwwww',
- '.......kkkkk'
-].forEach((row,y)=>{
- for(let x=0;x<30;x++){
-  const h=parseInt(colors[row[Math.min(x,29-x)-3]||'.'],16);
-  portrait.writeUInt16LE(32768|((h>>19)&31)|((h>>6)&992)|((h<<7)&31744),2*(30*y+x));
- }
-});
-fs.writeFileSync(file,Buffer.concat([icons,portrait]));
+const icons=fs.readFileSync(file);
+const bytes=30*19*2;
+if(icons.length!==4*bytes && icons.length!==5*bytes)
+ throw Error('Unexpected raceui.bin size');
+const portrait=Buffer.alloc(bytes);
+require('sharp')(require('path').join(__dirname,'kango.png'))
+ .removeAlpha().resize(30,19).raw().toBuffer().then(rgb=>{
+  for(let i=0;i<30*19;i++){
+   const r=rgb[i*3]>>3, g=rgb[i*3+1]>>3, b=rgb[i*3+2]>>3;
+   portrait.writeUInt16LE(0x8000 | r | g<<5 | b<<10,2*i);
+  }
+  fs.writeFileSync(file,Buffer.concat([icons.subarray(0,4*bytes),portrait]));
+ });

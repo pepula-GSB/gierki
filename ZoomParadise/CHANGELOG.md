@@ -2,6 +2,10 @@
 
 Najnowsza wersja jest na górze. Wszystkie wpisy dotyczą trasy Paradise Beach (World 1 · T1).
 
+## v22.1 · 2027-01-01
+
+- Nowy portret Kango na ekranie wyboru i w klasyfikacji wyścigu. Zbliżenie twarzy, cieniowanie i odblaski na goglach pasują do portretów pozostałej czwórki.
+
 ## v22 · 2027-01-01
 
 - Kango jest piątą grywalną postacią. Ma własny portret, dwa poziomy szczegółowości modelu, bieg susami i skoki po wodzie. Parametry ruchu pozostają wspólne.
