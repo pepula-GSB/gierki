@@ -2,6 +2,11 @@
 
 Najnowsza wersja jest na górze. Wersje do v25 dotyczą Paradise Beach (World 1 · T1).
 
+## v29 · 2027-01-01
+
+- Corsair Run zachowuje melodię z v28. Nowa aranżacja trance i eurodance przyspiesza do 170 BPM. Syntezator dubluje melodię oktawę niżej, a od startu słychać elektroniczną stopę, pulsujący bas i szesnastkowe arpeggia.
+- Pętla ma 48 taktów (67,76 s), a ścieżka w ROM-ie zajmuje 747 108 bajtów. W menu i na Paradise Beach muzyka pozostała bez zmian.
+
 ## v28 · 2027-01-01
 
 - Corsair Run dostało nową aranżację z gwizdkiem, skrzypcami i krótkimi odpowiedziami smyczków. Stopa gra na każdą ćwierćnutę, a bas akcentuje słabe części taktu.
