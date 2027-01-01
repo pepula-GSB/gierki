@@ -116,7 +116,7 @@ static void fireDrift(void) {
 }
 enum { FLIP = 26, GUARD = 84 };
 static int tumble, immunity, bumpSide, impact;
-static int pierFlight, pierSpray;
+static int pierFlight, pierSpray, waterSlide;
 static void leavePier(int *height, int *speed, int falling) {
     if (!*height && !*speed && !falling)
         *speed = PIER_KICK;
@@ -166,7 +166,7 @@ static int gridX(int i) {
 }
 static void startRace(void) {
     resetCargo();
-    pierFlight = pierSpray = 0;
+    pierFlight = pierSpray = waterSlide = 0;
     tumble = immunity = bumpSide = impact = 0;
     driftEntry = driftLock = driftTicks = driftSpeed = driftFade = driftLost = 0;
     destination = hopAge = fromX = fromY = 0;
@@ -281,7 +281,11 @@ static void advance(int keys, int press) {
         }
     }
     int brake = (keys & KEY_Y) && !rail && !destination;
-    int slideHeld = (keys & KEY_DOWN) && !brake;
+    // Keep the lagoon toggle separate from the current grounded pose.
+    int lagoon = m >= PIER_END && m < ends[3];
+    if (lagoon && (press & KEY_DOWN))
+        waterSlide = !waterSlide;
+    int slideHeld = (lagoon ? waterSlide : (keys & KEY_DOWN)) && !brake;
     surf = slideHeld && !air && !vy && !rail && !destination;
     if (driftFade)
         --driftFade;
@@ -334,7 +338,7 @@ static void advance(int keys, int press) {
         if (!energy)
             burning = 0;
     }
-    // Down supplies forward drive even across a jump. Only the ground pose slides.
+    // The slide supplies forward drive across jumps. Only the ground pose slides.
     int running = (keys & KEY_A) || slideHeld;
     int target = running ? 40 : 0;
     if (surf && m >= 1400 && m < 1850)
@@ -390,8 +394,12 @@ static void advance(int keys, int press) {
     if (crossing(old, PIER_END)) {
         leavePier(&air, &vy, tumble);
         pierFlight = 1;
+        // A direction already held at takeoff counts as the first tap.
+        waterSlide = !!(keys & KEY_DOWN);
         surf = 0;
     }
+    if (lagoon && pos >= ends[3] * M)
+        surf = waterSlide = 0;
     if (destination) {
         int t = ++hopAge, j = destination - 1;
         int blend = t * t * (3 * HOP - 2 * t);

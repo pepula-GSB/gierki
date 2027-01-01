@@ -375,12 +375,14 @@ static void ui(void) {
                            raceui + racerId(k) * 570 + y * 30, 60);
                 label(113, 32 + 23 * i, buf, SNOW, 1);
             }
-            int details = section * 100 + checkpoint * 10 + crystals;
+            int details = section * 100 + checkpoint * 10 + crystals + waterSlide * 1000;
             if (changed || info != details) {
                 info = details;
                 dirty |= 8;
                 rect(105, 121, 147, 30, INK);
-                label(106, 121, names[section], YELLOW, 1);
+                const char *title = section == 3 ? (waterSlide ? "LAGOON  SURF ON" : "LAGOON  TAP DOWN")
+                                                 : names[section];
+                label(106, 121, title, YELLOW, 1);
                 snprintf(buf, sizeof buf, "CP %d/4  GEM %d/3", checkpoint, crystals);
                 label(106, 136, buf, ICE, 1);
             }

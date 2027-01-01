@@ -6,9 +6,9 @@
 
 ## Uruchamianie na DSi
 
-W v24 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v25 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
-Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v24 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
+Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v25 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
 
 ## Wybór zawodnika w v22
 
@@ -16,9 +16,9 @@ Naciśnij A lub Start na ekranie tytułowym. Wybierz postać strzałkami lewo/pr
 
 Na starcie jest czterech zawodników z piątki. Komputer steruje trzema postaciami oznaczonymi AI. Portret bez oznaczenia pokazuje, kto pomija ten wyścig.
 
-Kango jest na ostatnim polu. Z Pinguiniego przejdziesz do niego jednym naciśnięciem w lewo. Kango biega susami, a na wodzie przy trzymaniu strzałki w dół odbija się obiema stopami. Do przeskakiwania przeszkód nadal służy B. Gra wczytuje rekordy z v21 i zapisuje osobny wynik dla Kango.
+Kango jest na ostatnim polu. Z Pinguiniego przejdziesz do niego jednym naciśnięciem w lewo. Kango biega susami, a na wodzie po naciśnięciu ↓ odbija się obiema stopami. Do przeskakiwania przeszkód nadal służy B. Gra wczytuje rekordy z v21 i zapisuje osobny wynik dla Kango.
 
-Zawodnicy mają te same parametry ruchu i własne animacje. W Dolphin Lagoon trzymaj dół, żeby użyć ruchu na wodzie. Po mecie możesz ponownie wybrać zawodnika. Gra pamięta ostatni wybór do wyłączenia ROM-u.
+Zawodnicy mają te same parametry ruchu i własne animacje. W Dolphin Lagoon naciśnij ↓ raz, żeby włączyć ruch na wodzie. Naciśnij ↓ ponownie, żeby wrócić do biegu. Po mecie możesz ponownie wybrać zawodnika. Gra pamięta ostatni wybór do wyłączenia ROM-u.
 
 ## Animacje na wodzie w Dolphin Lagoon (v13)
 
@@ -32,7 +32,7 @@ Na ekranie startowym naciśnij X, potem dwukrotnie R, aby wybrać Chimpsa. Y pok
 
 ## Skok z Palm Pier
 
-Na 1400 m pomost kończy się 3 m nad wodą. Wystarczy dobiec do krawędzi. Boost wydłuża lot, a R pozwala zrobić trik. Przytrzymaj dół przed lądowaniem, żeby od razu przejść do ślizgu na wodzie.
+Na 1400 m pomost kończy się 3 m nad wodą. Wystarczy dobiec do krawędzi. Boost wydłuża lot, a R pozwala zrobić trik. Naciśnij ↓ w locie, żeby od razu przejść do ślizgu na wodzie.
 
 ## Zderzenia na booście
 
@@ -44,7 +44,7 @@ Możesz uskoczyć w bok, przeskoczyć nad przeciwnikiem albo włączyć własny 
 
 Trzymaj A, żeby biec. Naciśnij X raz podczas biegu, a potem trzymaj tylko A. Boost zużywa energię do zera. Pełny pasek wystarcza na około 4,2 s bez doładowania. Puszczenie A wyłącza przyspieszenie, ale energia dalej się zużywa. Po wyczerpaniu paska zbierz energię i ponownie naciśnij X. Samo trzymanie X nie uruchamia kolejnego boostu. Lądowanie na szynie wstrzymuje zużycie energii (ON HOLD), również podczas przeskoku między szynami. Nadal możesz doładować pasek. Po zeskoku lub końcu szyny boost wznawia się automatycznie. Trzymaj A, żeby przyspieszać. Hamowanie i zderzenia blokują przyspieszenie. Niebieskie pola działają automatycznie.
 
-Do ślizgu wystarczy sam dół. Możesz sterować po skosie. Na zakręcie od około 60 km/h trzymaj L i kierunek zgodny z łukiem. Na przykład na 310 m przytrzymaj L i prawo. Po wejściu w drift możesz puszczać samą strzałkę, żeby łuk wypchnął cię na zewnątrz. Punkty nadal rosną. Przeciwny kierunek przerywa drift. Gdy pojawi się RELEASE L, puść L lub dojedź do końca łuku. Na zakręt przysługuje jeden wystrzał. Na pętli drift jest wyłączony.
+Na lądzie trzymaj ↓. Na wodzie po włączeniu ślizgu możesz puścić ↓ i skręcać samymi strzałkami ← i →. Nie musisz trzymać A. Po skoku lub szynie wrócisz do ślizgu przy lądowaniu. Tryb SURF ON wyłącza się na końcu laguny. Na zakręcie od około 60 km/h trzymaj L i kierunek zgodny z łukiem. Na przykład na 310 m przytrzymaj L i prawo. Po wejściu w drift możesz puszczać samą strzałkę, żeby łuk wypchnął cię na zewnątrz. Punkty nadal rosną. Przeciwny kierunek przerywa drift. Gdy pojawi się RELEASE L, puść L lub dojedź do końca łuku. Na zakręt przysługuje jeden wystrzał. Na pętli drift jest wyłączony.
 
 Próg skrętu wynosi 16 jednostek na metr, a próg prędkości wejścia 36. Każdy krok dodaje prędkość wejścia × min(ostrość, 60) / 40 punktów i wypycha zawodnika o 13 jednostek na zewnątrz. Pasek i iskry zmieniają kolor przy 1500 i 5000 pkt. Od 1500 do 9000 pkt rośnie premia od 58 do 86 jednostek prędkości na 12–72 kroki oraz do 10% energii. Hamowanie, skok, szyna lub zderzenie kasują punkty. Po zderzeniu pasek gaśnie na czerwono.
 
@@ -82,7 +82,7 @@ Siedem tekstur nawierzchni korzysta z osobnych palet po 16 kolorów. Dzięki tem
 | --- | --- |
 | A | Wybór zawodnika, zatwierdzenie i bieg. Po mecie otwiera ponownie wybór zawodnika. |
 | Lewo / prawo | Ruch w poprzek trasy. Kamera prowadzi wzdłuż drogi. |
-| Dół | Ślizg bez A. W lagunie każda postać ma własną animację. |
+| Dół | Na lądzie trzymaj. W lagunie naciśnij raz, żeby włączyć ślizg bez A, i ponownie, żeby go wyłączyć. |
 | B | Skok nad skrzyniami lub odbicie od szyny |
 | B + lewo lub prawo | Przeskok na sąsiednią szynę w kierunku podanym na ekranie |
 | X | Naciśnij raz, trzymając A. Boost zużywa cały pasek. |
@@ -108,7 +108,7 @@ Panorama 1024 × 256 przewija się w oknie 512 × 256. Oba krańce panoramy maj�
 | 0–400 m | Resort Avenue | Wybieg z kurortu, pierwszy zakręt przy fontannie |
 | 400–950 m | Coconut Beach | Trzymaj się lewej strony i skocz tuż przed różowym polem przy barze na 594 m |
 | 950–1400 m | Palm Pier | Na 1060 m celuj w rampę po prawej i wyląduj na szynie |
-| 1400–1850 m | Dolphin Lagoon | Przytrzymaj dół w płytkiej wodzie |
+| 1400–1850 m | Dolphin Lagoon | Naciśnij ↓ raz i skręcaj strzałkami ← i → |
 | 1850–2350 m | Sunset Cliffs | Trzymaj lewą stronę i wbiegnij przez wodospad, wlot tunelu na 2112 m |
 | 2350–2750 m | Paradise Loop | Rozpędź się na trzech polach, przebiegnij pętlę i wykonaj trik na wybiciu |
 | 2750–3200 m | Marina Sprint | Wykorzystaj pozostałą energię na ostatniej prostej |

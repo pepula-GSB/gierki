@@ -261,15 +261,38 @@ static void testControls(void) {
     advance(KEY_Y, 0);
     assert(velocity == 35 && !surf);
     startRace();
-    pos = 1410 * M;
-    for (int i = 0; i < 32; i++)
-        advance(KEY_DOWN, 0);
+    pos = 1600 * M;
+    advance(KEY_DOWN, KEY_DOWN);
+    for (int i = 0; i < 31; i++)
+        advance(KEY_RIGHT, i == 0 ? KEY_RIGHT : 0);
+    assert(lane > 0 && waterSlide);
     assert(surf && velocity == 49 && !boost);
-    advance(KEY_DOWN | KEY_B, KEY_B);
+    advance(KEY_B, KEY_B);
     assert(!surf && air);
     for (int i = 0; i < 60; i++)
+        advance(KEY_LEFT, 0);
+    assert(surf && velocity == 49 && lane < 0);
+    advance(KEY_DOWN, KEY_DOWN);
+    for (int i = 0; i < 6; i++)
         advance(KEY_DOWN, 0);
-    assert(surf && velocity == 49);
+    assert(!waterSlide && !surf);
+    advance(0, 0);
+    advance(KEY_DOWN, KEY_DOWN);
+    assert(waterSlide && surf);
+    pos = 1850 * M - 1;
+    advance(0, 0);
+    assert(!waterSlide && !surf);
+    advance(KEY_DOWN, KEY_DOWN);
+    assert(surf);
+    advance(0, 0);
+    assert(!surf);
+    startRace();
+    pos = PIER_END * M - 1;
+    velocity = 40;
+    advance(KEY_DOWN, KEY_DOWN);
+    assert(waterSlide && pierFlight && !surf);
+    startRace();
+    assert(!waterSlide && !surf);
     puts("A run, tap X, brake, slide and jump OK");
 }
 #include "drift.h"
@@ -285,7 +308,7 @@ static void testPier(void) {
         assert(pierFlight && air == PIER_DROP && vy == PIER_KICK && !pierSpray);
         int ticks = 0;
         while (pierFlight && ticks < 80) {
-            advance(KEY_A | KEY_DOWN, 0);
+            advance(KEY_A | (ticks == 10 ? KEY_DOWN : 0), ticks == 10 ? KEY_DOWN : 0);
             ticks++;
         }
         assert(ticks == 48 && !air && !vy && surf && pierSpray == SPRAY_TIME);

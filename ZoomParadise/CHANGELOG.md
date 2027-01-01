@@ -2,6 +2,12 @@
 
 Najnowsza wersja jest na górze. Wszystkie wpisy dotyczą trasy Paradise Beach (World 1 · T1).
 
+## v25 · 2027-01-01
+
+- W Dolphin Lagoon jedno naciśnięcie ↓ włącza ślizg, a kolejne go wyłącza. Można go włączyć już w locie z molo. Po skoku lub zjeździe z szyny ślizg wraca przy lądowaniu.
+- Dolny ekran pokazuje TAP DOWN lub SURF ON. Wyjazd z laguny i restart zerują wybór. Na lądzie nadal trzeba trzymać ↓.
+- Sprawdzono krótki nacisk w locie w melonDS DS. Testy obejmują skręcanie bez trzymania ↓, skok, ponowne naciśnięcie, opuszczenie laguny i restart.
+
 ## v24 · 2027-01-01
 
 - Ostatnie 80 m Palm Pier łagodnie unosi pomost. Na 1400 m jego krawędź jest 3 m nad Dolphin Lagoon. Woda i dalszy profil trasy pozostały na poprzedniej wysokości.
