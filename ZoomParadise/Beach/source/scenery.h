@@ -164,13 +164,15 @@ static void distanceRoad(int start, int stop) {
         int n = k + ((k >= 2464 && k < 2584) ? 2 : 8);
         if (k < 2464 && n > 2464)
             n = 2464;
+        if (k < PIER_END && n > PIER_END)
+            n = PIER_END;
         if (k < 1296 && n > 1296)
             n = 1296;
         if (hiddenRoad(k, n)) {
             k = n;
             continue;
         }
-        int w = width(k) * M, b = width(n) * M;
+        int w = width(k) * M, b = endWidth(n);
         if (k != 1296)
             quad(k < 400    ? C(30, 26, 22)
                  : k < 950  ? C(31, 27, 15)
@@ -179,11 +181,11 @@ static void distanceRoad(int start, int stop) {
                  : k < 2350 ? C(21, 17, 12)
                  : k < 2750 ? WHITE
                             : C(17, 21, 25),
-                 place(k, -w, 0), place(k, w, 0), place(n, b, 0), place(n, -b, 0));
+                 place(k, -w, 0), place(k, w, 0), deckEnd(n, b, 0), deckEnd(n, -b, 0));
         for (int s = -1; s <= 1; s += 2) {
             int h = k >= 2350 && k < 2750 ? 105 : -83;
-            quad(h > 0 ? OCEAN : TEAL, place(k, s * w, 0), place(n, s * b, 0),
-                 place(n, s * (b + 75), h), place(k, s * (w + 75), h));
+            quad(h > 0 ? OCEAN : TEAL, place(k, s * w, 0), deckEnd(n, s * b, 0),
+                 deckEnd(n, s * (b + 75), h), place(k, s * (w + 75), h));
         }
         k = n;
     }
@@ -378,8 +380,8 @@ static void shoreline(int lo, int m) {
             continue;
         for (int s = -1; s <= 1; s += 2) {
             int margin = k < 952 || k >= 2752 ? 680 : 0;
-            int w = width(k) * M + margin, b = width(n) * M + margin;
-            V a = place(k, s * w, margin ? -36 : 0), d = place(n, s * b, margin ? -36 : 0);
+            int w = width(k) * M + margin, b = endWidth(n) + margin;
+            V a = place(k, s * w, margin ? -36 : 0), d = deckEnd(n, s * b, margin ? -36 : 0);
             V c = coastalPoint(n, s, margin + 185, -66), f = coastalPoint(k, s, margin + 185, -66);
             if (k < 1848 || k >= 2352)
                 quad(k < 952 || k >= 2752 ? (s < 0 ? C(8, 19, 7) : C(31, 26, 15))

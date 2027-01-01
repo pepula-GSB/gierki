@@ -43,30 +43,30 @@ static void field(int m, int n, int left, int right, int y, int col) {
     quad(col, place(m, left, y), place(m, right, y), place(n, right, y), place(n, left, y));
 }
 static void road(int m, int n) {
-    int w = width(m) * M, b = width(n) * M, alt = (m / 4) % 2;
-    V a = place(m, -w, 0), c = place(n, -b, 0), d = place(n, b, 0), e = place(m, w, 0);
+    int w = width(m) * M, b = endWidth(n), alt = (m / 4) % 2;
+    V a = place(m, -w, 0), c = deckEnd(n, -b, 0), d = deckEnd(n, b, 0), e = place(m, w, 0);
 
     for (int s = -1; s <= 1; s += 2) {
         V f = s == 1 ? e : a, g = s == 1 ? d : c;
         quad(m >= 2350 && m < 2750 ? RED
              : alt                 ? WHITE
                                    : TEAL,
-             f, g, place(n, s * (b + 55), 0), place(m, s * (w + 55), 0));
+             f, g, deckEnd(n, s * (b + 55), 0), place(m, s * (w + 55), 0));
         if (m < 950 || m >= 2750) {
             quad(s < 0     ? GRASS
                  : m < 400 ? C(8, 24, 4)
                            : C(31, 28, 18),
-                 place(m, s * (w + 55), 0), place(n, s * (b + 55), 0), place(n, s * (b + 680), -36),
+                 place(m, s * (w + 55), 0), deckEnd(n, s * (b + 55), 0), deckEnd(n, s * (b + 680), -36),
                  place(m, s * (w + 680), -36));
         }
         if ((m >= 950 && m < 1400) || (m >= 1850 && m < 2350) || m >= 2750) {
-            quad(m < 1400 ? C(25, 15, 5) : WHITE, place(m, s * w, 96), place(n, s * b, 96),
-                 place(n, s * b, 131), place(m, s * w, 131));
+            quad(m < 1400 ? C(25, 15, 5) : WHITE, place(m, s * w, 96), deckEnd(n, s * b, 96),
+                 deckEnd(n, s * b, 131), place(m, s * w, 131));
             if (!(m % 8))
                 panel(m < 1400 ? C(14, 7, 3) : OCEAN, f, 29, 157);
         }
         if (m >= 2350 && m < 2750)
-            quad(alt ? OCEAN : TEAL, f, g, place(n, s * b, 92), place(m, s * w, 92));
+            quad(alt ? OCEAN : TEAL, f, g, deckEnd(n, s * b, 92), place(m, s * w, 92));
     }
     if (m >= 950 && m < 1400)
         field(m, m + 1, -w, w, 2, C(19, 10, 3));
@@ -124,7 +124,7 @@ static int stats, polyCount, fps;
 static void drawWorld(void) {
     int m = pos / M, rem = pos % M;
     Frame f = path[m];
-    V delta = rel(path[m + 1].p, f.p);
+    V delta = roadDelta(m);
     origin = add(f.p, delta.x * rem / M, delta.y * rem / M, delta.z * rem / M);
     int pitch = f.pitch;
     if (m >= 2470 && m < 2580)
@@ -136,15 +136,22 @@ static void drawWorld(void) {
     int camX = 373 - yaw / 34 + m / 6;
     int loopSky = m >= 2470 && m < 2580;
     if (!loopSky)
-        horizon(camX, 49 + CLAMP(tilt / 95, -32, 2) - air / 64);
+        horizon(camX, 49 + CLAMP(tilt / 95, -32, 2) - (pierFlight ? air - CLAMP(air, 0, PIER_DROP) : air) / 64);
     int height = air + rampY;
     int cameraY = 324 + height * 4 / 5;
+    // Compensate for the normal 80% jump tracking at the discontinuity.
+    if (pierFlight)
+        cameraY += CLAMP(air, 0, PIER_DROP) / 5;
     int cameraZ = 478 + drive / 2;
     int shake = crash > 21 ? (crash - 21) * sinLerp(crash * 10200) / 420 : 0;
     int bank = 0;
     if (m >= 2374 && m < 2670)
         bank = (path[m + 5].yaw - path[m].yaw) * 3 / 4;
     int cameraTilt = 1190 - steer * 2 + shake;
+    if (m >= PIER_END - 14 && m < PIER_END)
+        cameraTilt += (pos - (PIER_END - 14) * M) * 420 / (14 * M);
+    if (pierFlight)
+        cameraTilt += CLAMP(air, 0, PIER_DROP) * 420 / PIER_DROP;
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
     int fr = 66 + drive / 5 + kickFX / 3;
@@ -213,6 +220,8 @@ static void drawWorld(void) {
     glBegin(GL_QUADS);
     quad(C(8, 10, 14), (V){-86, 7, 48}, (V){86, 7, 48}, (V){68, 7, -54}, (V){-68, 7, -54});
     splinters(height);
+    if (pierSpray)
+        lagoonSpray(pierSpray);
     if (rail) {
         // Hot sparks fan out from the contact point. A wider spray marks touchdown.
         int hit = kickFX > 9;
@@ -255,7 +264,7 @@ static void drawWorld(void) {
     glEnd();
     int water = player == PENGUIN ? surf
                                   : (m >= 1400 && m < 1850 && !rail && !destination &&
-                                     (surf || (air && player != 0)));
+                                     !pierFlight && (surf || (air && player != 0)));
     glTranslatef32(0, height, 0);
     if (tumble) {
         water = 0;

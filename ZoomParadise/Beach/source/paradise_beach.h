@@ -1,3 +1,4 @@
+enum { PIER_END = 1400, PIER_DROP = 3 * M, PIER_KICK = 15, SPRAY_TIME = 24 };
 static const int ends[] = {400, 950, 1400, 1850, 2350, 2750, 3200};
 static const char *names[] = {"RESORT AVENUE", "COCONUT BEACH", "PALM PIER",    "DOLPHIN LAGOON",
                               "SUNSET CLIFFS", "PARADISE LOOP", "MARINA SPRINT"};

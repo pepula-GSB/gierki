@@ -95,7 +95,7 @@ static int surface(int lo, int m) {
             k = n;
             continue;
         }
-        int w = width(k) * M, b = width(n) * M, kind = 0;
+        int w = width(k) * M, b = endWidth(n), kind = 0;
         while (kind < 6 && k >= ends[kind])
             kind++;
         if (kind != last) {
@@ -112,9 +112,9 @@ static int surface(int lo, int m) {
             glTexCoord2t16(w, 0);
             pt(place(k, w, 0));
             glTexCoord2t16(b, 1024);
-            pt(place(n, b, 0));
+            pt(deckEnd(n, b, 0));
             glTexCoord2t16(-b, 1024);
-            pt(place(n, -b, 0));
+            pt(deckEnd(n, -b, 0));
         }
         k = n;
     }

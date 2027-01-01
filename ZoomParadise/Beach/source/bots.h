@@ -1,6 +1,6 @@
 // Each racer reads the same ordered course as the player, with independent cursors.
 typedef struct {
-    int tumble, immunity, side;
+    int tumble, immunity, side, pierFlight, pierSpray;
     int penalty, speed, y, dy, slope, grind, aim, surge, charge, turbo;
     int pad, ramp, box, padsUsed, jumps, rides, high, boosts;
     int drift, entry, locked, driftSpeed, driftTicks, releases;
@@ -26,6 +26,8 @@ static void runBot(int i) {
     int p = ai[i], x = botX[i];
     if (p >= END)
         return;
+    if (b->pierSpray)
+        b->pierSpray--;
     if (b->immunity)
         b->immunity--;
     if (b->tumble)
@@ -117,8 +119,17 @@ static void runBot(int i) {
                 }
             }
         }
-        if (b->y <= 0)
+        if (b->y <= 0) {
             b->y = b->dy = b->aim = 0;
+            if (b->pierFlight) {
+                b->pierFlight = 0;
+                b->pierSpray = SPRAY_TIME;
+            }
+        }
+    }
+    if (ai[i] < PIER_END * M && p >= PIER_END * M) {
+        leavePier(&b->y, &b->dy, b->tumble);
+        b->pierFlight = 1;
     }
     if (b->grind) {
         int k = b->grind - 1, end = rails[k].end * M;

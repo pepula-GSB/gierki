@@ -67,9 +67,29 @@ static void roadInit(void) {
                               -mul(mul(128, cosLerp(heading)), cosLerp(p))),
                           heading, p, sinLerp(heading), cosLerp(heading), sinLerp(p), cosLerp(p)};
     }
+    // Raise only the deck. Apply the offset after integrating the path so
+    // the lagoon and every later section retain their original world height.
+    for (int i = PIER_END - 80; i < PIER_END; i++) {
+        int phase = (i - PIER_END + 80) * 16384 / 80;
+        path[i].p.y += (PIER_DROP * (4096 - cosLerp(phase)) + 4096) / 8192;
+    }
+}
+// The lip and the first water sample share X/Z, but never interpolate Y.
+static V roadDelta(int m) {
+    V d = rel(path[m + 1].p, path[m].p);
+    if (m + 1 == PIER_END)
+        d.y += PIER_DROP;
+    return d;
 }
 static inline V place(int m, int x, int y) {
     Frame *f = path + m;
     int dx = mul(y, f->sp), s = f->s, c = f->c;
     return add(rel(f->p, origin), mul(x, c) + mul(dx, s), mul(y, f->cp), mul(-x, s) + mul(dx, c));
+}
+
+static inline V deckEnd(int n, int x, int h) {
+    return place(n, x, h + (n == PIER_END ? PIER_DROP : 0));
+}
+static inline int endWidth(int n) {
+    return width(n == PIER_END ? n - 1 : n) * M;
 }

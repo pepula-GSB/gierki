@@ -116,6 +116,12 @@ static void fireDrift(void) {
 }
 enum { FLIP = 26, GUARD = 84 };
 static int tumble, immunity, bumpSide, impact;
+static int pierFlight, pierSpray;
+static void leavePier(int *height, int *speed, int falling) {
+    if (!*height && !*speed && !falling)
+        *speed = PIER_KICK;
+    *height += PIER_DROP;
+}
 #include "cargo.h"
 #include "bots.h"
 
@@ -160,6 +166,7 @@ static int gridX(int i) {
 }
 static void startRace(void) {
     resetCargo();
+    pierFlight = pierSpray = 0;
     tumble = immunity = bumpSide = impact = 0;
     driftEntry = driftLock = driftTicks = driftSpeed = driftFade = driftLost = 0;
     destination = hopAge = fromX = fromY = 0;
@@ -180,6 +187,8 @@ static void startRace(void) {
 static void advance(int keys, int press) {
     int old = pos, m = pos / M, w = width(m) * M;
     elapsed++;
+    if (pierSpray)
+        pierSpray--;
     impact = 0;
     if (immunity)
         immunity--;
@@ -258,6 +267,11 @@ static void advance(int keys, int press) {
         }
         if (air <= 0) {
             air = vy = 0;
+            if (pierFlight) {
+                pierFlight = 0;
+                pierSpray = SPRAY_TIME;
+                tell(10, 24);
+            }
             if (stunt) {
                 power(130);
                 impulse(72, 35);
@@ -373,6 +387,11 @@ static void advance(int keys, int press) {
     drive += (velocity - drive) / 5;
     runPhase = (runPhase + velocity * 3) % 3072;
     pos += velocity;
+    if (crossing(old, PIER_END)) {
+        leavePier(&air, &vy, tumble);
+        pierFlight = 1;
+        surf = 0;
+    }
     if (destination) {
         int t = ++hopAge, j = destination - 1;
         int blend = t * t * (3 * HOP - 2 * t);

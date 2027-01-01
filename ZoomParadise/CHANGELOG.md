@@ -2,6 +2,12 @@
 
 Najnowsza wersja jest na górze. Wszystkie wpisy dotyczą trasy Paradise Beach (World 1 · T1).
 
+## v24 · 2027-01-01
+
+- Ostatnie 80 m Palm Pier łagodnie unosi pomost. Na 1400 m jego krawędź jest 3 m nad Dolphin Lagoon. Woda i dalszy profil trasy pozostały na poprzedniej wysokości.
+- Gracz i rywale automatycznie wybijają się z końca pomostu. Wcześniejszy skok zachowuje prędkość pionową. Po lądowaniu spod postaci rozpryskuje się woda.
+- Kamera pochyla się przed krawędzią i podąża za lotem. W melonDS DS sprawdzono skok z rozbiegu i na booście w kopii startującej przy końcu molo. Testy symulacji obejmują również wcześniejszy skok, rywali i restart.
+
 ## v23 · 2027-01-01
 
 - Gracz i rywale mogą przewrócić doganianego zawodnika na aktywnym booście. Trafiony robi fikołka, wypada na bok i zwalnia. Po trafieniu ma 1,4 s ochrony przed kolejnym uderzeniem.

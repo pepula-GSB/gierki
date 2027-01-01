@@ -273,6 +273,51 @@ static void testControls(void) {
     puts("A run, tap X, brake, slide and jump OK");
 }
 #include "drift.h"
+static void testPier(void) {
+    assert(roadDelta(PIER_END - 1).y == 0);
+    assert(deckEnd(PIER_END, 0, 0).y - place(PIER_END, 0, 0).y == PIER_DROP);
+    int distanceRun = 0;
+    for (int fast = 0; fast <= 1; fast++) {
+        startRace();
+        pos = PIER_END * M - 12;
+        velocity = fast ? 72 : 40;
+        advance(KEY_A | (fast ? KEY_X : 0), fast ? KEY_X : 0);
+        assert(pierFlight && air == PIER_DROP && vy == PIER_KICK && !pierSpray);
+        int ticks = 0;
+        while (pierFlight && ticks < 80) {
+            advance(KEY_A | KEY_DOWN, 0);
+            ticks++;
+        }
+        assert(ticks == 48 && !air && !vy && surf && pierSpray == SPRAY_TIME);
+        int length = pos - PIER_END * M;
+        printf("Pier: %d ticks, %.2f m, boost %d\n", ticks, length / (double)M, fast);
+        assert(length > distanceRun);
+        distanceRun = length;
+        for (int i = 0; i < SPRAY_TIME; i++)
+            advance(KEY_A, 0);
+        assert(!pierSpray);
+    }
+    startRace();
+    pos = PIER_END * M - 10;
+    velocity = 40;
+    air = 143;
+    vy = -6;
+    advance(KEY_A, 0);
+    assert(pierFlight && air == PIER_DROP + 137 && vy == -7);
+    startRace();
+    assert(!pierFlight && !pierSpray);
+    int jumped = 0, landed = 0;
+    for (int t = 0; t < 5500 && landed != 7; t++) {
+        advance(0, 0);
+        for (int i = 0; i < 3; i++) {
+            if (bots[i].pierFlight)
+                jumped |= 1 << i;
+            if (bots[i].pierSpray)
+                landed |= 1 << i;
+        }
+    }
+    assert(jumped == 7 && landed == 7);
+}
 static void testBoostContact(void) {
     // Real start: A + X catches the middle runner before the first pad.
     startRace();
@@ -457,6 +502,7 @@ int main(void) {
     roadInit();
     testDrift();
     testControls();
+    testPier();
     testBoostContact();
     testBots();
     testLoop();

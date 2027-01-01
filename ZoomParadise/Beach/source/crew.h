@@ -306,6 +306,18 @@ static void flipPose(int left, int side) {
     glRotateXi(sinLerp(t * 16384 / FLIP) / 2);
     glTranslatef32(0, -112, 0);
 }
+// Render in the local road frame at the point where both feet touch down.
+static void lagoonSpray(int left) {
+    int t = SPRAY_TIME - left;
+    for (int j = 0; j < 16; j++) {
+        int a = j * 2048, radius = 62 + t * (7 + j % 4);
+        int x = mul(radius, cosLerp(a)), z = mul(radius, sinLerp(a)) / 2;
+        int y = 8 + t * left * (2 + j % 3) / 4;
+        int r = left / 2 + 3;
+        quad(j & 1 ? WHITE : TEAL, (V){x-r,y,z}, (V){x,y+r*2,z},
+             (V){x+r,y,z}, (V){x*4/5,y/2,z*4/5});
+    }
+}
 static int rivalVisible(int i) {
     if (ai[i] < pos - (bots[i].tumble ? 244 : 75) || ai[i] > pos + 56 * M || ai[i] >= END)
         return 0;
@@ -314,7 +326,7 @@ static int rivalVisible(int i) {
 }
 static void rival(int i, int crowded) {
     int m = ai[i] / M;
-    V a = place(m, botX[i], 0), v = rel(place(m + 1, botX[i], 0), a);
+    V a = place(m, botX[i], 0), v = rel(deckEnd(m + 1, botX[i], 0), a);
     int u = ai[i] % M;
     glPushMatrix();
     glTranslatef32(a.x + v.x * u / M, a.y + v.y * u / M, a.z + v.z * u / M);
@@ -323,6 +335,8 @@ static void rival(int i, int crowded) {
     glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE);
     glBegin(GL_QUADS);
     quad(C(8, 10, 14), (V){-66, 6, -35}, (V){66, 6, -35}, (V){74, 6, 37}, (V){-74, 6, 37});
+    if (bots[i].pierSpray)
+        lagoonSpray(bots[i].pierSpray);
     glEnd();
     const Bot *b = bots + i;
     glTranslatef32(0, b->y + b->slope, 0);
@@ -360,7 +374,7 @@ static void rival(int i, int crowded) {
         glRotateYi(-side * 2300);
     }
     glRotateYi(16384);
-    int water = m >= 1400 && m < 1850 && !b->grind && !b->tumble;
+    int water = m >= 1400 && m < 1850 && !b->grind && !b->tumble && !b->pierFlight;
     if (elapsed > 0 && !water)
         glRotateXi(670);
     drawCrew(racerId(i), crowded || ai[i] - pos > 9 * M, elapsed > 0 && !b->tumble, water, b);

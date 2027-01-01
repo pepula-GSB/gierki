@@ -6,9 +6,9 @@
 
 ## Uruchamianie na DSi
 
-W v23 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
+W v24 pobierz [paczkę na kartę SD](ZoomParadise_DSi.zip). Rozpakuj zawartość w głównym katalogu karty, scalając foldery bez usuwania ich dotychczasowej zawartości. Otwórz w TWiLight Menu++ `roms/nds/ZoomParadise.nds`. Zachowaj nazwę pliku, bo od niej zależy odczyt profilu `_nds/TWiLightMenu/gamesettings/ZoomParadise.nds.ini`. Profil dotyczy tylko tej nazwy. Wybiera tryb DS, ARM9 67 MHz i VRAM DS. Kolejne wydania paczki mogą używać tego samego profilu.
 
-Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v23 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
+Osobny plik ParadiseBeach.nds obsługuje nagłówek DS + DSi. W prawym górnym rogu dolnego ekranu przy tytule trasy widać aktywny tryb DS lub DSI. Na konsoli sprawdzono v15 i v18 w TWiLight Menu++. W v15 muzyka i efekty działały do mety. W v18 bez profilu .ini muzyka milkła chwilę po starcie, a z profilem grała do końca, ale bez efektów. Kopiuj więc oba foldery z paczki. Test v24 na konsoli, pomiary płynności i natywny tryb DSi pozostają do wykonania.
 
 ## Wybór zawodnika w v22
 
@@ -29,6 +29,10 @@ Na ekranie startowym wciśnij X, a następnie Y, żeby zobaczyć animację wodn�
 Na odcinku 1400–1850 m Chimps surfuje na desce. Na rampach skacze z deską, a po lądowaniu na szynie chowa ją do końca ślizgu. Deska zmienia wygląd i animację rywala. Tempo wyścigu pozostaje takie samo.
 
 Na ekranie startowym naciśnij X, potem dwukrotnie R, aby wybrać Chimpsa. Y pokazuje lub chowa deskę. Strzałkami w lewo i w prawo obrócisz model.
+
+## Skok z Palm Pier
+
+Na 1400 m pomost kończy się 3 m nad wodą. Wystarczy dobiec do krawędzi. Boost wydłuża lot, a R pozwala zrobić trik. Przytrzymaj dół przed lądowaniem, żeby od razu przejść do ślizgu na wodzie.
 
 ## Zderzenia na booście
 
